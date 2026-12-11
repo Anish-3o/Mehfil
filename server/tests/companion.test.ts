@@ -6,44 +6,69 @@ jest.mock('../src/ai/claude', () => ({
   getClaude: jest.fn(),
 }));
 
-const create = jest.fn();
+const parse = jest.fn();
+const person = { name: 'Kamla', role: 'elder' as const };
 
 beforeEach(() => {
-  jest.mocked(getClaude).mockReturnValue({ beta: { messages: { create } } } as never);
+  jest.mocked(getClaude).mockReturnValue({ beta: { messages: { parse } } } as never);
 });
 
 describe('companionReply', () => {
-  it('asks Claude with the Marathi prompt, low effort and refusal fallbacks', async () => {
-    create.mockResolvedValue({
+  it('sends the history, low effort, a JSON format and refusal fallbacks', async () => {
+    parse.mockResolvedValue({
       stop_reason: 'end_turn',
-      content: [
-        { type: 'thinking', thinking: '' },
-        { type: 'text', text: 'नमस्कार आजी! ' },
-        { type: 'text', text: 'आज काय केलं?' },
-      ],
+      parsed_output: { reply: ' नमस्कार आजी! ', mood: 'good', concern: false, note: ' ' },
     });
 
-    await expect(companionReply('नमस्कार', 'mr')).resolves.toBe('नमस्कार आजी! आज काय केलं?');
+    const result = await companionReply({
+      language: 'mr',
+      person,
+      history: [
+        { role: 'assistant', text: 'old greeting' }, // dropped: must start with the user
+        { role: 'user', text: 'काल बाजारात गेले' },
+        { role: 'assistant', text: 'छान!' },
+      ],
+      text: 'नमस्कार',
+    });
 
-    const params = create.mock.calls[0][0];
+    expect(result).toEqual({ reply: 'नमस्कार आजी!', mood: 'good', concern: false, note: '' });
+    const params = parse.mock.calls[0][0];
     expect(params).toMatchObject({
       model: 'claude-opus-5-5',
       output_config: { effort: 'low' },
-      messages: [{ role: 'user', content: 'नमस्कार' }],
+      messages: [
+        { role: 'user', content: 'काल बाजारात गेले' },
+        { role: 'assistant', content: 'छान!' },
+        { role: 'user', content: 'नमस्कार' },
+      ],
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
     });
+    expect(params.output_config.format).toBeDefined();
     expect(params.system).toContain('Marathi');
+    expect(params.system).toContain('Kamla');
     expect(params.system).toContain('112');
   });
 
-  it('answers politely when the request is declined', async () => {
-    create.mockResolvedValue({ stop_reason: 'refusal', content: [] });
-    await expect(companionReply('…', 'hi')).resolves.toContain('माफ़ कीजिए');
+  it('turns an unknown mood into null', async () => {
+    parse.mockResolvedValue({
+      stop_reason: 'end_turn',
+      parsed_output: { reply: 'Hello!', mood: 'unknown', concern: false, note: '' },
+    });
+    const result = await companionReply({ language: 'en', person, history: [], text: 'hi' });
+    expect(result.mood).toBeNull();
   });
 
-  it('falls back to the error message when Claude returns no text', async () => {
-    create.mockResolvedValue({ stop_reason: 'end_turn', content: [] });
-    await expect(companionReply('hello', 'en')).resolves.toContain('Sorry');
+  it('answers politely when the request is declined', async () => {
+    parse.mockResolvedValue({ stop_reason: 'refusal', parsed_output: null });
+    const result = await companionReply({ language: 'hi', person, history: [], text: '…' });
+    expect(result.reply).toContain('माफ़ कीजिए');
+    expect(result.mood).toBeNull();
+  });
+
+  it('falls back to the error message when nothing comes back', async () => {
+    parse.mockResolvedValue({ stop_reason: 'end_turn', parsed_output: null });
+    const result = await companionReply({ language: 'en', person, history: [], text: 'hi' });
+    expect(result.reply).toContain('Sorry');
   });
 });

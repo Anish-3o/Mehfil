@@ -1,62 +1,50 @@
-import { companionReply } from '../ai/companion';
-import { isSarvamConfigured, synthesize, transcribe } from '../ai/sarvam';
+import { isSarvamConfigured, transcribe } from '../ai/sarvam';
 import { env } from '../config/env';
 import { t, type Language } from '../i18n/messages';
-import { downloadMedia, sendAudio, sendText } from '../whatsapp/client';
+import { User } from '../models/User';
+import { downloadMedia, sendText } from '../whatsapp/client';
 import type { IncomingMessage } from '../whatsapp/parser';
 import { claimMessage } from './dedupe';
+import { sendReplies } from './reply';
+import { route } from './router';
 
 /**
- * Stage 0: one friendly reply per message.
- * - Text → Claude replies with text.
- * - Voice note → Sarvam turns it into text → Claude replies → text + a voice note back.
- * Games, onboarding and families come in Stage 1.
+ * One incoming WhatsApp message: ignore repeats, find (or create) the person, turn a voice
+ * note into text, decide the replies, and send them. When someone speaks to us, replies
+ * marked `speak` are also sent back as audio.
  */
 export async function handleMessage(msg: IncomingMessage): Promise<void> {
   if (!(await claimMessage(msg.id))) return; // already answered this one
 
-  // Until onboarding (Stage 1) stores each person's choice, everyone gets the default.
-  const language: Language = env.DEFAULT_LANGUAGE;
+  // Upsert: safe even if two first messages from a new person arrive at the same moment.
+  const user = await User.findOneAndUpdate(
+    { waId: msg.waId },
+    { $setOnInsert: { waId: msg.waId } },
+    { upsert: true, new: true },
+  );
+  const language: Language = (user.language as Language | undefined) ?? env.DEFAULT_LANGUAGE;
 
-  if (msg.type === 'text' && msg.text?.trim()) {
-    await sendText(msg.waId, await companionReply(msg.text, language));
-    return;
-  }
-
+  let text = msg.text;
+  let viaVoice = false;
   if (msg.type === 'audio' && msg.mediaId) {
-    await handleVoiceNote(msg.waId, msg.mediaId, language);
+    if (!isSarvamConfigured()) {
+      await sendText(msg.waId, t(language, 'voiceNotSetUp'));
+      return;
+    }
+    const { data, mimeType } = await downloadMedia(msg.mediaId);
+    text = await transcribe({ audio: data, mimeType, language });
+    if (!text) {
+      await sendText(msg.waId, t(language, 'didntHear'));
+      return;
+    }
+    viaVoice = true;
+  } else if (msg.type !== 'text') {
+    await sendText(msg.waId, t(language, 'unsupported'));
     return;
   }
 
-  await sendText(msg.waId, t(language, 'unsupported'));
-}
-
-async function handleVoiceNote(to: string, mediaId: string, language: Language): Promise<void> {
-  if (!isSarvamConfigured()) {
-    await sendText(to, t(language, 'voiceNotSetUp'));
-    return;
-  }
-
-  const { data, mimeType } = await downloadMedia(mediaId);
-  const heard = await transcribe({ audio: data, mimeType, language });
-  if (!heard) {
-    await sendText(to, t(language, 'didntHear'));
-    return;
-  }
-
-  const reply = await companionReply(heard, language);
-  // Text first: it always arrives, even if making the voice note fails.
-  await sendText(to, reply);
-  await sendVoiceReply(to, reply, language);
-}
-
-/** Reads the reply aloud as an audio message. Never throws: the text is already sent. */
-async function sendVoiceReply(to: string, text: string, language: Language): Promise<void> {
-  try {
-    // Sarvam returns MP3, which WhatsApp shows as an audio file. A true voice-note look
-    // needs OGG/Opus; that can be added later if elders find the audio file confusing.
-    await sendAudio(to, await synthesize(text, language), 'audio/mpeg');
-  } catch (err) {
-    console.error('Voice reply failed; the text reply was already sent:', err);
-  }
+  const replies = await route(user, { text, buttonId: msg.buttonId });
+  // The language may have just been chosen or changed; speak in the new one.
+  const replyLanguage: Language = (user.language as Language | undefined) ?? language;
+  await sendReplies(msg.waId, replies, viaVoice ? { language: replyLanguage } : null);
 }

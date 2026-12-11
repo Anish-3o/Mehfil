@@ -6,15 +6,22 @@ Elders play, share and laugh every day, families feel close, and care happens qu
 - **The full plan:** [MEHFIL_PLAN.md](MEHFIL_PLAN.md)
 - **Old Python code** (Doctor Ki Baat, kept as a reference while porting): [legacy/python/](legacy/python/)
 
-## Status: Stage 0
+## Status: Stage 1, part A
 
-The bot answers on WhatsApp:
+The bot on WhatsApp:
 
-- **Text message** → a short, warm reply in Marathi (written by Claude).
-- **Voice note** → Sarvam turns it into text → Claude replies → you get the reply as **text and as audio**.
-- Repeat deliveries from WhatsApp are ignored, so nobody gets two replies.
+- **Setup:** choose a language (मराठी, हिंदी, English) → agree to the privacy note → name → "for me" or "for my parent".
+- **Families:** every elder gets a 6-letter family code. A son or daughter can add a parent by phone number;
+  the parent is greeted by name when they first write. Others join with `JOIN <code>`.
+- **Games:** 🪷 **Kodi** (riddles) and **Mhani** (finish the proverb). Two tries, a first-letter hint, points.
+  Answers can be typed or spoken; spelling slips are forgiven.
+- **Chat with memory:** Claude remembers the last 10 messages, and quietly notes an elder's mood
+  (good, okay, low) for the family summary that comes in Stage 2.
+- **Voice:** speak to it and it speaks back (text + audio).
+- **Words that always work:** `मेनू` / menu, `कोडे`, `म्हण`, `कोड` (family code), `भाषा`, `मदत`,
+  and `माहिती पुसा` / `delete my data` (erases everything after a confirmation).
 
-Games, onboarding, families and reminders come in the next stages.
+Next (part B): Antakshari, Ukhane and Voice Tambola.
 
 ## Tech stack
 
@@ -40,10 +47,13 @@ mehfil/
 │   │   ├── config/           env.ts (Zod-checked settings), db.ts
 │   │   ├── routes/           webhook (GET verify, POST messages), health
 │   │   ├── whatsapp/         signature check, webhook parser, Cloud API client
-│   │   ├── bot/              handleMessage (Stage 0 flow), dedupe
+│   │   ├── bot/              handleMessage → router → onboarding, commands, family, menu, delete
+│   │   ├── features/         games (kodi, mhani), chat (memory + mood note)
+│   │   ├── culture/          riddles and proverbs for each language
+│   │   ├── domain/           answer matching (fuzzy, phonetic)
 │   │   ├── ai/               claude, sarvam, companion reply, prompts
 │   │   ├── i18n/             fixed messages in Marathi, Hindi, English
-│   │   ├── models/           ProcessedMessage (repeat-delivery guard)
+│   │   ├── models/           User, Family, ChatTurn, GameResult, MoodNote, ProcessedMessage
 │   │   └── middleware/, utils/
 │   └── tests/
 ├── public/                   placeholder home page
@@ -82,6 +92,8 @@ Fill in `server/.env`:
 - **WhatsApp** (developers.facebook.com → create an app with the WhatsApp use case → **WhatsApp → API Setup**):
   `WHATSAPP_TOKEN`, `PHONE_NUMBER_ID`, and `APP_SECRET` (App settings → Basic). Choose any `VERIFY_TOKEN`.
   Add your own phone number as a test recipient.
+- **Optional:** `BOT_PHONE_NUMBER` (the bot's number, digits only, e.g. `919876543210`) adds a
+  wa.me link to the message a family member gets after adding a parent.
 
 ### 4. Start
 
@@ -105,10 +117,12 @@ In Meta's dashboard → **WhatsApp → Configuration**:
 - Verify token: your `VERIFY_TOKEN`
 - Subscribe to the **messages** field.
 
-### 6. Try the milestone
+### 6. Try it
 
-From your phone, send the test number a **Marathi voice note**, for example _"नमस्कार, आज खूप छान हवा आहे"_.
-You should get a Marathi text reply and an audio reply.
+1. Send **नमस्कार** to the test number and finish setup.
+2. Send **कोडे** and answer the riddle, by text or by a voice note.
+3. Chat a little, then ask something about what you said earlier: it should remember.
+4. Choose "for my parent" with a second phone to try adding a parent.
 
 **Also test with elderly voices:** ask 3–5 Aaji/Ajoba to send a voice note (slow speech, dialect, background TV).
 Note how often Sarvam hears them correctly. This decides whether voice works for real users.
@@ -116,7 +130,7 @@ Note how often Sarvam hears them correctly. This decides whether voice works for
 ## Checks
 
 ```bash
-npm test            # server tests (no keys or database needed)
+npm test            # server tests (no keys needed; MongoDB runs in memory)
 npm run lint
 npm run typecheck
 ```
@@ -130,12 +144,12 @@ npm run typecheck
 
 Vercel's free Hobby plan is for non-commercial use only. Move to a paid plan before charging users.
 
-## Known limits (Stage 0)
+## Known limits
 
-- **No memory yet:** each message gets a fresh reply. Conversation memory comes in Stage 1.
-- **One language for everyone:** `DEFAULT_LANGUAGE` (Marathi). Each person chooses in Stage 1.
+- **Memory is short:** the last 10 messages, kept for 30 days.
+- **The bot cannot write first:** a parent added by family is greeted only after they message the bot.
+  Messages the bot starts (morning riddle, reminders) need approved WhatsApp templates (later stage).
 - **Audio file, not voice-note look:** replies are MP3. A true WhatsApp voice note needs OGG/Opus.
 - **Long voice notes:** very long recordings may be slow or rejected by speech-to-text. Test real lengths.
-- **Free-form replies only:** the bot only answers within WhatsApp's 24-hour window. Messages the bot
-  starts (morning riddle, reminders) need approved templates, in Stage 1 onwards.
-- Marathi and Hindi bot messages in `server/src/i18n/messages.ts` must be checked by a native speaker.
+- **Native speaker check needed:** the Marathi and Hindi messages (`server/src/i18n/messages.ts`) and
+  the riddles and proverbs (`server/src/culture/content.ts`), before real users see them.

@@ -44,8 +44,11 @@ const envSchema = z.object({
       .default('shubh'),
   ),
 
-  // Language used until onboarding (Stage 1) lets each person choose.
+  // Language for the very first messages, before a person chooses theirs.
   DEFAULT_LANGUAGE: z.enum(['mr', 'hi', 'en']).default('mr'),
+  // The bot's own WhatsApp number (country code + number, digits only). Optional: used for
+  // the wa.me link a family member forwards to their parent.
+  BOT_PHONE_NUMBER: optional(z.string().regex(/^\d{10,15}$/, 'digits only, with country code')),
 });
 
 const parsed = envSchema.safeParse(process.env);

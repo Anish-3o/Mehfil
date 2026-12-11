@@ -1,0 +1,24 @@
+[project]
+name = "mehfil"
+version = "0.1.0"
+description = "Mehfil: a WhatsApp helper for elders and their families (doctor summaries and medicine reminders today; games, voice and family features planned)."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.117.1",
+    "httpx>=0.27",
+    "psycopg[binary]>=3.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+    "uvicorn>=0.30",
+]
+
+# Tells Vercel which FastAPI app to load (module:variable).
+[tool.vercel]
+entrypoint = "app.main:app"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

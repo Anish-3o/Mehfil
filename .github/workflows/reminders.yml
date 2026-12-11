@@ -1,0 +1,25 @@
+# Free scheduler for medicine reminders: calls the app every 15 minutes.
+# Add two repository secrets (Settings -> Secrets and variables -> Actions):
+#   APP_URL      e.g. https://your-project.vercel.app
+#   CRON_SECRET  the same value as the CRON_SECRET environment variable on Vercel
+#
+# Note: GitHub may delay scheduled runs at busy times. For more punctual reminders,
+# use cron-job.org instead (see README) and disable this workflow.
+
+name: Medicine reminders
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  send-reminders:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Call the reminders endpoint
+        run: |
+          curl --fail --silent --show-error --max-time 300 \
+            -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" \
+            "${{ secrets.APP_URL }}/cron/reminders"

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehfil</title>
+<meta name="description" content="A WhatsApp helper for families caring for elderly parents: doctor visit summaries, prescription reading and medicine reminders, in Hindi and English.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE tender, everyday family care; warm and calm, never clinical
+   IDEA the WhatsApp chat itself, plus the haldi-yellow of an Indian home and the parchi (prescription slip)
+   PICTURE a phone showing a real Mehfil conversation: voice note, "Who is this for?", Papa's summary, a reminder
+   COLOUR haldi yellow field, deep plum ink and support, hibiscus accent for actions; plum night in dark mode
+   TYPE Mukta 800 display + Mukta (Devanagari and Latin in one family)
+   LAYOUT laptop: title and actions over the yellow field, phone beside it; phone: title, phone, button */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16101a);--ink:light-dark(#1f1622,#f6eef7);--soft:light-dark(#5a4a5e,#c9b8cc);--field:light-dark(#ffd23f,#3a1d40);--fieldink:light-dark(#2a1630,#ffe9a8);--plum:light-dark(#4a1d52,#e7b6ee);--accent:light-dark(#d81b60,#ff6f9f);--card:light-dark(#fff8e6,#22172a);--line:light-dark(#ecdcc0,#3d2c45);--chat:light-dark(#efe6dd,#0f0b12);--in:light-dark(#ffffff,#2a1f31);--out:light-dark(#f3d8f5,#4a2a52)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,16px);background:var(--field);color:var(--fieldink)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none}
+.mark{width:34px;height:34px;flex:none}
+.navlinks{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;font-weight:500}
+.navlinks a{text-decoration:none}
+.navlinks a:hover{text-decoration:underline}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:10px 22px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:17px;text-decoration:none;border:0}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.btn.small{min-height:44px;padding:8px 18px;font-size:16px}
+.ghost{background:transparent;color:var(--fieldink);box-shadow:inset 0 0 0 2px currentColor}
+.hero{background:var(--field);color:var(--fieldink);padding-top:clamp(20px,3vw,40px);padding-bottom:0}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:end}
+.herotext{padding-bottom:clamp(36px,5vw,72px);align-self:center}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.02;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.hindi{font-size:clamp(24px,3vw,32px);line-height:1.2;font-weight:700;margin:0 0 14px}
+.lead{font-size:clamp(18px,2vw,20px);max-width:34em;margin:0 0 26px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.phone{justify-self:center;width:min(100%,370px);background:#1b1320;border-radius:44px 44px 0 0;padding:12px 12px 0;box-shadow:0 0 0 2px #3b2a42 inset}
+.screen{background:var(--chat);border-radius:34px 34px 0 0;overflow:hidden}
+.chathead{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--plum);color:var(--bg)}
+.chathead b{display:block;font-size:16px;line-height:1.2}
+.chathead small{font-size:13px;opacity:.85}
+.av{width:38px;height:38px;border-radius:50%;background:var(--field);display:grid;place-items:center;flex:none}
+.msgs{display:flex;flex-direction:column;gap:9px;padding:14px 12px 18px;font-size:14.5px;line-height:1.4;color:light-dark(#1f1622,#f6eef7)}
+.m{max-width:86%;padding:8px 11px;border-radius:14px;background:var(--in);box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.m.out{align-self:flex-end;background:var(--out);border-bottom-right-radius:4px}
+.m.inb{align-self:flex-start;border-bottom-left-radius:4px}
+.m time{display:block;text-align:right;font-size:11.5px;opacity:.6;margin-top:2px}
+.voice{display:flex;align-items:center;gap:8px;min-width:200px}
+.play{width:28px;height:28px;border-radius:50%;background:var(--plum);flex:none;position:relative}
+.play::after{content:"";position:absolute;left:11px;top:8px;border:6px solid transparent;border-left:9px solid var(--bg);border-right:0}
+.wave{display:flex;align-items:center;gap:2px;height:26px;flex:1}
+.wave i{display:block;width:3px;border-radius:2px;background:var(--plum);opacity:.75}
+.chips{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.chip{flex:1 0 auto;text-align:center;padding:6px 8px;border-radius:9px;background:light-dark(#f6eef7,#3a2b42);color:var(--plum);font-weight:700;font-size:14px}
+.chip.on{background:var(--plum);color:var(--bg)}
+.card b{display:block}
+.slot{margin-top:6px}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.02em;margin:0 0 12px;font-weight:800;text-wrap:balance}
+.sub{font-size:19px;color:var(--soft);max-width:40em;margin:0 0 30px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.steps h3,.feat h3{margin:12px 0 6px;font-size:21px;line-height:1.2}
+.steps p,.feat p{margin:0;color:var(--soft)}
+.ico{width:56px;height:56px}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.feat{border-top:3px solid var(--plum);padding-top:16px}
+.who{background:var(--plum);color:var(--bg)}
+.who .sub{color:inherit;opacity:.88}
+.whogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.people{display:flex;gap:14px;flex-wrap:wrap}
+.person{flex:1 1 140px;background:color-mix(in srgb,var(--bg) 12%,transparent);border-radius:20px;padding:18px}
+.person b{display:block;font-size:20px}
+.safe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;list-style:none;padding:0;margin:0}
+.safe li{padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.safe b{display:block;font-size:18px;margin-bottom:4px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:19px;list-style-position:outside}
+details p{margin:8px 0 0;color:var(--soft);max-width:46em}
+.faq{max-width:820px}
+.cta{background:var(--field);color:var(--fieldink);text-align:left}
+.ctagrid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.ctagrid h2{margin:0}
+footer{padding:28px max(5vw,16px);font-size:15px;color:var(--soft);display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+footer nav{all:unset;display:flex;gap:18px;flex-wrap:wrap}
+@keyframes pulse{50%{transform:scaleY(.55)}}
+.wave i{animation:pulse 1.4s ease-in-out infinite;transform-origin:center}
+@media(prefers-reduced-motion:reduce){.wave i{animation:none}}
+@media(max-width:860px){.herogrid,.whogrid{grid-template-columns:minmax(0,1fr)}.herotext{padding-bottom:8px}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.navlinks a.hide{display:none}h1{font-size:40px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a class="logo" href="./">
+    <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 6h28a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H17l-8 7v-7H6a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z" fill="#4a1d52"/><path d="M20 24s-7-4.2-7-9a3.6 3.6 0 0 1 7-1.4A3.6 3.6 0 0 1 27 15c0 4.8-7 9-7 9z" fill="#ff6f9f"/></svg>
+    Mehfil
+  </a>
+  <div class="navlinks">
+    <a class="hide" href="#how">How it works</a>
+    <a class="hide" href="#safety">Safety</a>
+    <a class="hide" href="privacy.html">Privacy</a>
+    <a class="btn small" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi">Chat on WhatsApp</a>
+  </div>
+</nav>
+
+<header class="band hero">
+  <div class="wrap herogrid">
+    <div class="herotext">
+      <h1>Mehfil</h1>
+      <p class="hindi" lang="hi">डॉक्टर ने क्या कहा, अब याद रहेगा।</p>
+      <p class="lead">A WhatsApp helper for families caring for elderly parents. Record the doctor, get a simple summary in Hindi or English, scan the prescription, and get a message when it's time for Papa's medicine.</p>
+      <div class="actions">
+        <a class="btn" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi">Start on WhatsApp</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <p class="note" style="color:inherit;opacity:.8">No app to download. Your parents don't need a smartphone.</p>
+    </div>
+
+    <div class="phone" role="img" aria-label="Example WhatsApp chat with Mehfil: a voice note of the doctor, a question asking who it is for, Papa's summary with morning and night medicines, and a medicine reminder with a Given button">
+      <div class="screen">
+        <div class="chathead">
+          <span class="av"><svg width="24" height="24" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 30s-11-6.6-11-14a5.7 5.7 0 0 1 11-2.2A5.7 5.7 0 0 1 31 16c0 7.4-11 14-11 14z" fill="#d81b60"/></svg></span>
+          <span><b>Mehfil</b><small>online</small></span>
+        </div>
+        <div class="msgs" aria-hidden="true">
+          <div class="m out"><div class="voice"><span class="play"></span><span class="wave" id="wave1"></span><span>2:14</span></div><time>11:02</time></div>
+          <div class="m inb">Who is this for?<div class="chips"><span class="chip on">Papa</span><span class="chip">Mummy</span></div></div>
+          <div class="m inb card"><b>📝 Papa's doctor visit summary</b>
+            <div class="slot">☀️ Morning (8:00 AM)<br>• Metformin (500 mg) – after food, 30 days</div>
+            <div class="slot">🌙 Night (9:00 PM)<br>• Metformin (500 mg) – after food</div>
+            <div class="slot">🍽️ Less salt · 📅 Next visit: 10 Dec</div>
+            <time>11:03</time></div>
+          <div class="m inb"><div class="voice"><span class="play"></span><span class="wave" id="wave2"></span><span>0:41</span></div></div>
+          <div class="m inb">⏰ Time for Papa's morning medicines: Metformin 500 mg (after food)<div class="chips"><span class="chip on">✅ Given</span></div><time>8:00</time></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>Three things you already do, made easier</h2>
+    <p class="sub">You go to the doctor with Papa or Mummy. Mehfil remembers everything for you, in your language.</p>
+    <ol class="steps">
+      <li>
+        <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><rect x="20" y="6" width="16" height="28" rx="8" fill="var(--plum)"/><path d="M12 26a16 16 0 0 0 32 0" fill="none" stroke="var(--plum)" stroke-width="4" stroke-linecap="round"/><path d="M28 42v8M20 50h16" stroke="var(--plum)" stroke-width="4" stroke-linecap="round"/><circle cx="44" cy="12" r="5" fill="var(--accent)"/></svg>
+        <h3>Record the doctor</h3>
+        <p>Ask the doctor if you may record, then send a WhatsApp voice note. You get a clear summary card and the same summary as a voice note. The recording is saved so you can listen again.</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><path d="M12 6h24l8 8v36H12z" fill="var(--card)" stroke="var(--plum)" stroke-width="3" stroke-linejoin="round"/><path d="M36 6v8h8" fill="none" stroke="var(--plum)" stroke-width="3" stroke-linejoin="round"/><path d="M19 22h18M19 30h18M19 38h11" stroke="var(--plum)" stroke-width="3" stroke-linecap="round"/><path d="M33 40l4 4 8-9" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Send the prescription</h3>
+        <p>Take a photo of the parchi. Mehfil shows which medicine to give in the morning, afternoon and night, and marks anything it couldn't read clearly.</p>
+      </li>
+      <li>
+        <svg class="ico" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="30" r="19" fill="var(--card)" stroke="var(--plum)" stroke-width="3"/><path d="M28 19v12l8 5" fill="none" stroke="var(--plum)" stroke-width="4" stroke-linecap="round"/><path d="M10 12l7-5M46 12l-7-5" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/></svg>
+        <h3>Get medicine reminders</h3>
+        <p>After you confirm the schedule, you get a WhatsApp message at each medicine time. Tap ✅ Given once Papa has taken it. If a dose is missed, your brother or sister can be told.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Everything stays in one chat</h2>
+    <div class="feats">
+      <div class="feat"><h3>Ask any time</h3><p>"Can Papa eat bananas?" Answers come only from what Papa's own doctor said or wrote. If the doctor never mentioned it, Mehfil says so.</p></div>
+      <div class="feat"><h3>More than one parent</h3><p>Add Papa, Mummy and Dadi. Each person's visits, medicines and reminders are kept separate, and the bot asks "Who is this for?" when needed.</p></div>
+      <div class="feat"><h3>Your language</h3><p>Hindi, English, Tamil, Telugu, Marathi and Bengali summaries. A family member in another city can get copies in their own language.</p></div>
+      <div class="feat"><h3>Listen again</h3><p>Send LISTEN to hear the last doctor recording, or MY VISITS to see every past visit with the date and the person's name.</p></div>
+      <div class="feat"><h3>Your own times</h3><p>Morning reminder at 7:30 instead of 8? Send TIMES, tap a slot, tap a time. Done.</p></div>
+      <div class="feat"><h3>Nothing to install</h3><p>It's a WhatsApp number. Save it, send Hi, choose your language and you're set up in about a minute.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band who">
+  <div class="wrap whogrid">
+    <div>
+      <h2>Made for the person who goes to the doctor with them</h2>
+      <p class="sub">Many parents use a basic phone, or none at all. So Mehfil works through you: the son, daughter, grandchild or caretaker who looks after them.</p>
+    </div>
+    <div class="people">
+      <div class="person"><b>You</b>Record, ask questions, get reminders</div>
+      <div class="person"><b>Papa and Mummy</b>Just go to the doctor. No phone needed</div>
+      <div class="person"><b>Family far away</b>Get summaries and missed-dose alerts</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="safety">
+  <div class="wrap">
+    <h2>Careful with health, careful with data</h2>
+    <p class="sub">Mehfil helps you remember. It does not replace the doctor.</p>
+    <ul class="safe">
+      <li><b>Only the doctor's words</b>Summaries and answers repeat only what the doctor said or wrote. Unclear parts are listed, never guessed.</li>
+      <li><b>You confirm first</b>Prescription readings show a "please check with your chemist" note, and reminders start only after you tap Yes.</li>
+      <li><b>Delete any time</b>Send DELETE MY DATA and every recording, summary and reminder is removed.</li>
+      <li><b>Not medical advice</b>For anything unclear or urgent, please call the doctor. In an emergency, call 112.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap faq">
+    <h2>Questions</h2>
+    <details><summary>Is it free?</summary><p>Mehfil is in a free pilot with a small group of families. You only need WhatsApp.</p></details>
+    <details><summary>Will the doctor allow recording?</summary><p>Always ask first. Many doctors are happy for family to record their advice. If not, you can still send the prescription photo and get reminders.</p></details>
+    <details><summary>Who can see our recordings?</summary><p>Only you, through your WhatsApp number, and the family member you invite. Read the <a href="privacy.html">privacy policy</a> for details.</p></details>
+    <details><summary>What if the summary is wrong?</summary><p>Speech and handwriting can be misread. Always check medicine names and doses with the prescription or your chemist, and ask the doctor when in doubt.</p></details>
+  </div>
+</section>
+
+<section class="band cta">
+  <div class="wrap ctagrid">
+    <h2>Never forget what the doctor said.</h2>
+    <a class="btn" href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi">Chat on WhatsApp</a>
+  </div>
+</section>
+
+<footer>
+  <span>© Mehfil · {{CONTACT_EMAIL}}</span>
+  <nav aria-label="Footer"><a href="privacy.html">Privacy policy</a><a href="#safety">Safety</a><a href="https://wa.me/{{WHATSAPP_NUMBER}}?text=Hi">WhatsApp</a></nav>
+</footer>
+
+<script>
+{
+  const bars = (id, n, seed) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    let s = seed, html = "";
+    for (let i = 0; i < n; i++) {
+      s = s * 16807 % 2147483647;
+      const h = 6 + (s % 18);
+      html += `<i style="height:${h}px;animation-delay:${(i % 7) * 0.12}s"></i>`;
+    }
+    el.innerHTML = html;
+  };
+  bars("wave1", 26, 7);
+  bars("wave2", 20, 11);
+}
+</script>
+</body>
+</html>

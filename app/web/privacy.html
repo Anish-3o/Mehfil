@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehfil Privacy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;700;800&display=swap" rel="stylesheet">
+<!--
+  TEMPLATE: review this policy before publishing. It describes how the Mehfil code
+  works by default. Change it if you change the code, the services you use, or how long you
+  keep data. It is not legal advice; for a public launch, have it checked against India's
+  Digital Personal Data Protection Act, 2023 and its rules.
+-->
+<style>
+/* VOICE calm, plain document; easy to read for families
+   IDEA a well-set notice: conclusion first, short sections, one summary table
+   PICTURE the "at a glance" table of what is kept and why
+   COLOUR white with plum ink and the haldi-yellow header band from the home page
+   TYPE Mukta 800 + Mukta
+   LAYOUT one readable column, max 760px; table scrolls on small screens */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16101a);--ink:light-dark(#1f1622,#f6eef7);--soft:light-dark(#5a4a5e,#c9b8cc);--field:light-dark(#ffd23f,#3a1d40);--fieldink:light-dark(#2a1630,#ffe9a8);--plum:light-dark(#4a1d52,#e7b6ee);--line:light-dark(#ecdcc0,#3d2c45);--card:light-dark(#fff8e6,#22172a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--plum)}
+a:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+.top{background:var(--field);color:var(--fieldink);padding:14px max(5vw,16px)}
+.top a{color:inherit;font-weight:800;text-decoration:none;font-size:20px}
+main{max-width:760px;margin:0 auto;padding:clamp(28px,5vw,56px) max(5vw,16px) 56px}
+h1{font-size:clamp(34px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+h2{font-size:24px;line-height:1.2;margin:34px 0 8px}
+.meta{color:var(--soft);margin:0 0 20px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin:0 0 10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:8px}
+th,td{text-align:left;vertical-align:top;padding:10px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+ul{padding-left:1.2em}
+li{margin:4px 0}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}}
+</style>
+</head>
+<body>
+<div class="top"><a href="./">← Mehfil</a></div>
+<main>
+  <h1>Privacy policy</h1>
+  <p class="meta">Last updated: 1 December 2026</p>
+
+  <div class="summary">
+    <b>In short:</b> we keep only what is needed to remember your family's doctor visits and send medicine reminders. We never sell your data or use it for ads. You can delete everything at any time by sending <b>DELETE MY DATA</b> on WhatsApp.
+  </div>
+
+  <h2>Who we are</h2>
+  <p>Mehfil is a WhatsApp helper for families caring for elderly relatives. It turns a doctor's spoken advice and prescriptions into simple summaries and medicine reminders. Contact: {{CONTACT_EMAIL}}.</p>
+
+  <h2>What we keep, and why</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Information</th><th>Why we need it</th></tr></thead>
+    <tbody>
+      <tr><td>Your WhatsApp number, name and language</td><td>To reply to you in your language</td></tr>
+      <tr><td>Names of the people you look after (e.g. "Papa")</td><td>To keep each person's visits and medicines separate</td></tr>
+      <tr><td>Doctor recordings you send, their text and summaries</td><td>To make summaries, let you listen again and answer later questions</td></tr>
+      <tr><td>What was read from prescription photos</td><td>To show the medicine schedule and send reminders. The photo itself is not kept</td></tr>
+      <tr><td>Medicines, reminder times and "Given" taps</td><td>To send reminders and tell your chosen family member about missed doses</td></tr>
+      <tr><td>The number of a family member you invite</td><td>To send them copies and alerts, only after they join with your code</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Your consent</h2>
+  <p>We ask for your consent on WhatsApp before saving anything. Please ask the doctor before recording, and only add family members who are happy for their health information to be kept for them.</p>
+
+  <h2>Services that process data for us</h2>
+  <ul>
+    <li><b>WhatsApp (Meta)</b> delivers messages between you and Mehfil.</li>
+    <li><b>An AI provider</b> turns recordings into text, writes summaries, reads prescriptions and creates voice notes. It processes the content to give the answer.</li>
+    <li><b>Our database and file storage</b> (Neon or Supabase) keep the information above.</li>
+    <li><b>Our hosting</b> (Vercel) runs the service.</li>
+  </ul>
+  <p>Some of these services may store or process data outside India.</p>
+
+  <h2>How long we keep it</h2>
+  <p>We keep your information while you use Mehfil, so you can look back at past visits. Message records used to avoid duplicate replies are deleted after 2 days. When you send DELETE MY DATA, we delete your recordings, summaries, people, medicines and reminders.</p>
+
+  <h2>Your choices</h2>
+  <ul>
+    <li>Send <b>DELETE MY DATA</b> to delete everything.</li>
+    <li>Send <b>STOP REMINDERS</b> to stop all reminders.</li>
+    <li>Email {{CONTACT_EMAIL}} to ask what we hold about you, to correct it, or with any complaint.</li>
+  </ul>
+
+  <h2>Health information</h2>
+  <p>Mehfil repeats what the doctor said or wrote. It does not give medical advice, and speech or handwriting can be misread. Always check medicines with the prescription or your chemist, and call the doctor when in doubt. In an emergency, call 112.</p>
+
+  <h2>Changes</h2>
+  <p>If we change this policy, we will update the date above and tell you on WhatsApp when the change matters.</p>
+</main>
+</body>
+</html>

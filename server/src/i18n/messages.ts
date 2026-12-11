@@ -151,6 +151,24 @@ const MESSAGES = {
     hi: 'पुरानी कहावतें याद करें',
     en: 'Remember old sayings',
   },
+  menuAntakshari: { mr: '🎵 अंताक्षरी', hi: '🎵 अंताक्षरी', en: '🎵 Antakshari' },
+  menuAntakshariDesc: {
+    mr: 'गाण्याच्या शेवटच्या अक्षरावरून गाणं',
+    hi: 'आख़िरी अक्षर से अगला गाना',
+    en: 'Sing a song from the last letter',
+  },
+  menuUkhane: { mr: '💍 उखाणा', hi: '💍 उखाणा', en: '💍 Ukhana' },
+  menuUkhaneDesc: {
+    mr: 'उखाणा घ्या आणि गुण मिळवा',
+    hi: 'नाम वाली तुकबंदी सुनाएँ, अंक पाएँ',
+    en: 'Say a rhyming name couplet, get points',
+  },
+  menuTambola: { mr: '🎱 तंबोला', hi: '🎱 तंबोला', en: '🎱 Tambola' },
+  menuTambolaDesc: {
+    mr: 'तिकीट घ्या, नंबर ऐका, दावा करा',
+    hi: 'टिकट लें, नंबर सुनें, दावा करें',
+    en: 'Get a ticket, hear numbers, claim prizes',
+  },
   menuAdd: { mr: '👵 आई/बाबांना जोडा', hi: '👵 माता/पिता को जोड़ें', en: '👵 Add a parent' },
   menuAddDesc: {
     mr: 'कुटुंबात ज्येष्ठ व्यक्ती जोडा',
@@ -166,9 +184,9 @@ const MESSAGES = {
   menuLanguage: { mr: '🌐 भाषा बदला', hi: '🌐 भाषा बदलें', en: '🌐 Change language' },
   menuHelp: { mr: '❓ मदत', hi: '❓ मदद', en: '❓ Help' },
   help: {
-    mr: 'कसं वापरायचं:\n💬 काहीही लिहा किंवा बोला — गप्पा मारूया\n🪷 "कोडे" — एक कोडं\n📜 "म्हण" — म्हण पूर्ण करा\n📋 "मेनू" — सगळे पर्याय\n👪 "कोड" — कुटुंबाचा कोड\n🌐 "भाषा" — भाषा बदला\n🗑️ "माहिती पुसा" — सगळी माहिती पुसा',
-    hi: 'कैसे इस्तेमाल करें:\n💬 कुछ भी लिखें या बोलें — बातें करेंगे\n🪷 "पहेली" — एक पहेली\n📜 "कहावत" — कहावत पूरी करें\n📋 "मेनू" — सारे विकल्प\n👪 "कोड" — परिवार का कोड\n🌐 "भाषा" — भाषा बदलें\n🗑️ "डेटा हटाओ" — सारी जानकारी मिटाएँ',
-    en: 'How to use Mehfil:\n💬 Type or say anything — let\'s chat\n🪷 "riddle" — a riddle\n📜 "proverb" — finish a proverb\n📋 "menu" — all options\n👪 "code" — your family code\n🌐 "language" — change language\n🗑️ "delete my data" — erase everything',
+    mr: 'कसं वापरायचं:\n💬 काहीही लिहा किंवा बोला — गप्पा मारूया\n🪷 "कोडे" — एक कोडं\n📜 "म्हण" — म्हण पूर्ण करा\n🎵 "अंताक्षरी" — गाण्यांचा खेळ\n💍 "उखाणा" — उखाणा घ्या\n🎱 "तंबोला" — तंबोला खेळा\n📋 "मेनू" — सगळे पर्याय\n👪 "कोड" — कुटुंबाचा कोड\n🌐 "भाषा" — भाषा बदला\n🗑️ "माहिती पुसा" — सगळी माहिती पुसा',
+    hi: 'कैसे इस्तेमाल करें:\n💬 कुछ भी लिखें या बोलें — बातें करेंगे\n🪷 "पहेली" — एक पहेली\n📜 "कहावत" — कहावत पूरी करें\n🎵 "अंताक्षरी" — गानों का खेल\n💍 "उखाणा" — नाम वाली तुकबंदी\n🎱 "तंबोला" — तंबोला खेलें\n📋 "मेनू" — सारे विकल्प\n👪 "कोड" — परिवार का कोड\n🌐 "भाषा" — भाषा बदलें\n🗑️ "डेटा हटाओ" — सारी जानकारी मिटाएँ',
+    en: 'How to use Mehfil:\n💬 Type or say anything — let\'s chat\n🪷 "riddle" — a riddle\n📜 "proverb" — finish a proverb\n🎵 "antakshari" — the song game\n💍 "ukhana" — a rhyming name couplet\n🎱 "tambola" — play Tambola\n📋 "menu" — all options\n👪 "code" — your family code\n🌐 "language" — change language\n🗑️ "delete my data" — erase everything',
   },
 
   // --- games ---
@@ -200,6 +218,146 @@ const MESSAGES = {
   playAgain: { mr: 'आणखी एक खेळूया?', hi: 'एक और खेलें?', en: 'Play another?' },
   btnMore: { mr: 'आणखी एक', hi: 'एक और', en: 'Another one' },
   btnMenu: { mr: 'मेनू', hi: 'मेनू', en: 'Menu' },
+  btnStop: { mr: 'खेळ थांबवा', hi: 'खेल रोकें', en: 'Stop game' },
+  gameStopped: {
+    mr: 'ठीक आहे, खेळ थांबवला. या खेळात {score} गुण मिळाले. एकूण गुण: {total} 🌼',
+    hi: 'ठीक है, खेल रोक दिया। इस खेल में {score} अंक मिले। कुल अंक: {total} 🌼',
+    en: 'Okay, game stopped. You got {score} points this game. Total: {total} 🌼',
+  },
+
+  // Antakshari. {song} is a song title, {letter} the letter the next song must start with.
+  antakshariStart: {
+    mr: '🎵 अंताक्षरी सुरू!\nमाझं गाणं: «{song}»\n\nआता तुमची पाळी: «{letter}» ने सुरू होणारं गाणं लिहा किंवा गाऊन पाठवा 🎤',
+    hi: '🎵 अंताक्षरी शुरू!\nमेरा गाना: «{song}»\n\nअब आपकी बारी: «{letter}» से शुरू होने वाला गाना लिखें या गाकर भेजें 🎤',
+    en: '🎵 Antakshari begins!\nMy song: «{song}»\n\nYour turn: type or sing a song starting with «{letter}» 🎤',
+  },
+  antakshariNext: {
+    mr: 'वा! 👏 +5 गुण\nमाझं गाणं: «{song}»\n\nतुमचं अक्षर: «{letter}»',
+    hi: 'वाह! 👏 +5 अंक\nमेरा गाना: «{song}»\n\nआपका अक्षर: «{letter}»',
+    en: 'Wonderful! 👏 +5 points\nMy song: «{song}»\n\nYour letter: «{letter}»',
+  },
+  antakshariWrongLetter: {
+    mr: 'हं, हे गाणं «{letter}» ने सुरू होत नाही. आणखी एकदा प्रयत्न करा 🙂',
+    hi: 'हम्म, यह गाना «{letter}» से शुरू नहीं होता। एक बार और कोशिश करें 🙂',
+    en: "Hmm, that song doesn't start with «{letter}». Try once more 🙂",
+  },
+  antakshariTooShort: {
+    mr: 'गाण्याची पूर्ण ओळ लिहा किंवा गाऊन पाठवा 🙂 (अक्षर: «{letter}»)',
+    hi: 'गाने की पूरी पंक्ति लिखें या गाकर भेजें 🙂 (अक्षर: «{letter}»)',
+    en: 'Please type or sing a full line of the song 🙂 (letter: «{letter}»)',
+  },
+  antakshariRepeat: {
+    mr: 'हे गाणं आधीच झालं! दुसरं गाणं आठवा 🙂 (अक्षर: «{letter}»)',
+    hi: 'यह गाना पहले ही हो गया! कोई दूसरा याद कीजिए 🙂 (अक्षर: «{letter}»)',
+    en: 'That one was already sung! Think of another 🙂 (letter: «{letter}»)',
+  },
+  antakshariBotStuck: {
+    mr: '«{letter}» वरून मला एकही गाणं आठवत नाही! 😅 तुम्ही जिंकलात! 🏆\nया खेळात {score} गुण. एकूण गुण: {total}',
+    hi: '«{letter}» से मुझे कोई गाना याद नहीं आ रहा! 😅 आप जीत गए! 🏆\nइस खेल में {score} अंक। कुल अंक: {total}',
+    en: "I can't think of a single song with «{letter}»! 😅 You win! 🏆\n{score} points this game. Total: {total}",
+  },
+  antakshariChampion: {
+    mr: 'वा! तुम्ही {turns} गाणी म्हटलीत! तुम्ही अंताक्षरीचे विजेते! 🏆\nया खेळात {score} गुण. एकूण गुण: {total}',
+    hi: 'वाह! आपने {turns} गाने गाए! आप अंताक्षरी के विजेता हैं! 🏆\nइस खेल में {score} अंक। कुल अंक: {total}',
+    en: 'Wow! You sang {turns} songs! You are the Antakshari champion! 🏆\n{score} points this game. Total: {total}',
+  },
+  antakshariOver: {
+    mr: 'या वेळी «{letter}» वर अडकलो! {example}\nया खेळात {score} गुण. एकूण गुण: {total} 🌼',
+    hi: 'इस बार «{letter}» पर अटक गए! {example}\nइस खेल में {score} अंक। कुल अंक: {total} 🌼',
+    en: 'Stuck on «{letter}» this time! {example}\n{score} points this game. Total: {total} 🌼',
+  },
+  antakshariExample: {
+    mr: 'उदा. «{song}»',
+    hi: 'जैसे «{song}»',
+    en: 'For example «{song}»',
+  },
+
+  // Ukhane
+  ukhaneStart: {
+    mr: '💍 उखाणा घ्या!\nनाव घेण्याची आपली जुनी गोड परंपरा. उदाहरण:\n\n{example}\n\nआता तुमचा उखाणा लिहा किंवा बोलून पाठवा 🎤',
+    hi: '💍 उखाणा!\nमहाराष्ट्र की प्यारी परंपरा: एक छोटी तुकबंदी, जिसमें जीवनसाथी का नाम आता है। उदाहरण (मराठी में):\n\n{example}\n\nअब अपना उखाणा किसी भी भाषा में लिखें या बोलकर भेजें 🎤',
+    en: "💍 Ukhana!\nA sweet Maharashtrian tradition: a short rhyming couplet with your spouse's name in it. An example (in Marathi):\n\n{example}\n\nNow type or say your own, in any language 🎤",
+  },
+  ukhaneScore: {
+    mr: '{comment}\n\n⭐ गुण: {score}/10. एकूण गुण: {total}',
+    hi: '{comment}\n\n⭐ अंक: {score}/10। कुल अंक: {total}',
+    en: '{comment}\n\n⭐ Score: {score}/10. Total: {total}',
+  },
+  ukhaneTryAgain: {
+    mr: '{comment}\n\nपुन्हा प्रयत्न करा 🙂',
+    hi: '{comment}\n\nफिर से कोशिश करें 🙂',
+    en: '{comment}\n\nGive it another try 🙂',
+  },
+  ukhaneNoJudge: {
+    mr: 'माफ करा, आत्ता उखाणा तपासता आला नाही. पुन्हा पाठवून पाहा.',
+    hi: 'माफ़ कीजिए, अभी उखाणा जाँच नहीं पाए। फिर से भेजकर देखें।',
+    en: "Sorry, I couldn't judge that just now. Please send it again.",
+  },
+
+  // Tambola. {ticket} is the ticket drawn as three rows.
+  tambolaStart: {
+    mr: '🎱 तंबोला! हे तुमचं तिकीट:\n\n{ticket}\n\n"पुढचे नंबर" दाबा, नंबर ऐका, आणि पूर्ण झालं की "दावा करा"!',
+    hi: '🎱 तंबोला! यह आपका टिकट है:\n\n{ticket}\n\n"अगले नंबर" दबाएँ, नंबर सुनें, और पूरा होते ही "दावा करें"!',
+    en: '🎱 Tambola! Here is your ticket:\n\n{ticket}\n\nTap "Next numbers", listen, and "Claim" when you complete a prize!',
+  },
+  tambolaRowTop: { mr: 'वरची ओळ', hi: 'ऊपर की लाइन', en: 'Top line' },
+  tambolaRowMiddle: { mr: 'मधली ओळ', hi: 'बीच की लाइन', en: 'Middle line' },
+  tambolaRowBottom: { mr: 'खालची ओळ', hi: 'नीचे की लाइन', en: 'Bottom line' },
+  tambolaMarked: {
+    mr: '✂️ कापलेले नंबर: {marked}/15',
+    hi: '✂️ कटे हुए नंबर: {marked}/15',
+    en: '✂️ Numbers cut: {marked}/15',
+  },
+  tambolaCalled: { mr: '🎱 नंबर: {numbers}', hi: '🎱 नंबर: {numbers}', en: '🎱 Numbers: {numbers}' },
+  tambolaHits: {
+    mr: '✅ यातले {count} तुमच्या तिकिटावर!',
+    hi: '✅ इनमें से {count} आपके टिकट पर!',
+    en: '✅ {count} of these on your ticket!',
+  },
+  tambolaNoHits: {
+    mr: 'यातला एकही तुमच्या तिकिटावर नाही.',
+    hi: 'इनमें से कोई भी आपके टिकट पर नहीं।',
+    en: 'None of these on your ticket.',
+  },
+  tambolaClaimAsk: { mr: 'कशाचा दावा करायचा?', hi: 'किसका दावा करना है?', en: 'What do you claim?' },
+  tambolaClaimButton: { mr: 'दावे', hi: 'दावे', en: 'Prizes' },
+  tambolaClaimOk: {
+    mr: '🎉 बरोबर! {claim} पूर्ण! +{points} गुण',
+    hi: '🎉 सही! {claim} पूरी! +{points} अंक',
+    en: '🎉 Yes! {claim} complete! +{points} points',
+  },
+  tambolaClaimTooEarly: {
+    mr: 'अजून नाही! {claim} पूर्ण झालेली नाही. पुढचे नंबर ऐका 🙂',
+    hi: 'अभी नहीं! {claim} पूरी नहीं हुई। अगले नंबर सुनें 🙂',
+    en: 'Not yet! {claim} is not complete. Listen to the next numbers 🙂',
+  },
+  tambolaAlreadyClaimed: {
+    mr: '{claim} चा दावा आधीच झाला आहे.',
+    hi: '{claim} का दावा पहले ही हो गया है।',
+    en: '{claim} was already claimed.',
+  },
+  tambolaFullHouse: {
+    mr: '🏆 फुल हाऊस! अभिनंदन!\nया खेळात {score} गुण. एकूण गुण: {total}',
+    hi: '🏆 फुल हाउस! बधाई हो!\nइस खेल में {score} अंक। कुल अंक: {total}',
+    en: '🏆 Full House! Congratulations!\n{score} points this game. Total: {total}',
+  },
+  tambolaAllCalled: {
+    mr: 'सगळे ९० नंबर झाले! या खेळात {score} गुण. एकूण गुण: {total} 🌼',
+    hi: 'सारे 90 नंबर हो गए! इस खेल में {score} अंक। कुल अंक: {total} 🌼',
+    en: 'All 90 numbers are out! {score} points this game. Total: {total} 🌼',
+  },
+  claimJaldi5: { mr: 'जलदी ५', hi: 'जल्दी 5', en: 'Jaldi Five' },
+  claimJaldi5Desc: {
+    mr: 'कोणतेही ५ नंबर कापले',
+    hi: 'कोई भी 5 नंबर कटे',
+    en: 'Any 5 numbers cut',
+  },
+  claimFull: { mr: 'फुल हाऊस', hi: 'फुल हाउस', en: 'Full House' },
+  claimFullDesc: { mr: 'सगळे १५ नंबर कापले', hi: 'सारे 15 नंबर कटे', en: 'All 15 numbers cut' },
+  btnNextNumbers: { mr: 'पुढचे नंबर', hi: 'अगले नंबर', en: 'Next numbers' },
+  btnClaim: { mr: 'दावा करा', hi: 'दावा करें', en: 'Claim' },
+  btnTicket: { mr: 'माझं तिकीट', hi: 'मेरा टिकट', en: 'My ticket' },
+
   btnReveal: { mr: 'उत्तर सांगा', hi: 'जवाब बताओ', en: 'Show answer' },
 
   // --- delete my data ---

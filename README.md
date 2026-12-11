@@ -6,22 +6,29 @@ Elders play, share and laugh every day, families feel close, and care happens qu
 - **The full plan:** [MEHFIL_PLAN.md](MEHFIL_PLAN.md)
 - **Old Python code** (Doctor Ki Baat, kept as a reference while porting): [legacy/python/](legacy/python/)
 
-## Status: Stage 1, part A
+## Status: Stage 1 (fun core)
 
 The bot on WhatsApp:
 
 - **Setup:** choose a language (मराठी, हिंदी, English) → agree to the privacy note → name → "for me" or "for my parent".
 - **Families:** every elder gets a 6-letter family code. A son or daughter can add a parent by phone number;
   the parent is greeted by name when they first write. Others join with `JOIN <code>`.
-- **Games:** 🪷 **Kodi** (riddles) and **Mhani** (finish the proverb). Two tries, a first-letter hint, points.
-  Answers can be typed or spoken; spelling slips are forgiven.
+- **Games** (typed or spoken; all give points):
+  - 🪷 **Kodi** (riddles) and 📜 **Mhani** (finish the proverb): two tries, a first-letter hint.
+    Spelling slips are forgiven.
+  - 🎵 **Antakshari:** the bot names a song; you answer with a song that starts with its last letter
+    (type it or sing a voice note), and so on. Beat the bot, or reach 8 songs, to win.
+  - 💍 **Ukhane:** say an ukhana; Claude scores it 1–10 with a warm comment.
+  - 🎱 **Tambola:** get a ticket, hear 5 numbers per tap, and claim Jaldi Five, the lines and Full House.
 - **Chat with memory:** Claude remembers the last 10 messages, and quietly notes an elder's mood
   (good, okay, low) for the family summary that comes in Stage 2.
 - **Voice:** speak to it and it speaks back (text + audio).
-- **Words that always work:** `मेनू` / menu, `कोडे`, `म्हण`, `कोड` (family code), `भाषा`, `मदत`,
+- **Words that always work:** `मेनू` / menu, `कोडे`, `म्हण`, `अंताक्षरी`, `उखाणा`, `तंबोला`,
+  `कोड` (family code), `भाषा`, `मदत`,
   and `माहिती पुसा` / `delete my data` (erases everything after a confirmation).
 
-Next (part B): Antakshari, Ukhane and Voice Tambola.
+Next (Stage 2, family): the family's evening summary, the weekly family question, sharing ukhane
+for family votes, family Tambola with one caller, and a daily riddle push.
 
 ## Tech stack
 
@@ -48,10 +55,10 @@ mehfil/
 │   │   ├── routes/           webhook (GET verify, POST messages), health
 │   │   ├── whatsapp/         signature check, webhook parser, Cloud API client
 │   │   ├── bot/              handleMessage → router → onboarding, commands, family, menu, delete
-│   │   ├── features/         games (kodi, mhani), chat (memory + mood note)
-│   │   ├── culture/          riddles and proverbs for each language
-│   │   ├── domain/           answer matching (fuzzy, phonetic)
-│   │   ├── ai/               claude, sarvam, companion reply, prompts
+│   │   ├── features/         games/ (quiz, antakshari, ukhane, tambola), chat (memory + mood)
+│   │   ├── culture/          riddles, proverbs, songs, ukhane examples
+│   │   ├── domain/           answer matching, antakshari letters, tambola tickets
+│   │   ├── ai/               claude, sarvam, companion reply, ukhana judge, prompts
 │   │   ├── i18n/             fixed messages in Marathi, Hindi, English
 │   │   ├── models/           User, Family, ChatTurn, GameResult, MoodNote, ProcessedMessage
 │   │   └── middleware/, utils/
@@ -121,6 +128,7 @@ In Meta's dashboard → **WhatsApp → Configuration**:
 
 1. Send **नमस्कार** to the test number and finish setup.
 2. Send **कोडे** and answer the riddle, by text or by a voice note.
+   Try **अंताक्षरी** (sing a voice note), **उखाणा** and **तंबोला** too.
 3. Chat a little, then ask something about what you said earlier: it should remember.
 4. Choose "for my parent" with a second phone to try adding a parent.
 
@@ -147,9 +155,12 @@ Vercel's free Hobby plan is for non-commercial use only. Move to a paid plan bef
 ## Known limits
 
 - **Memory is short:** the last 10 messages, kept for 30 days.
+- **Games are one player against the bot** for now. The Antakshari song list is small, so the bot
+  often runs out of songs (and you win). Sung voice notes may be transcribed poorly: test with real singing.
+- **Tambola tickets are text,** with called numbers struck through. Ticket images come later.
 - **The bot cannot write first:** a parent added by family is greeted only after they message the bot.
   Messages the bot starts (morning riddle, reminders) need approved WhatsApp templates (later stage).
 - **Audio file, not voice-note look:** replies are MP3. A true WhatsApp voice note needs OGG/Opus.
 - **Long voice notes:** very long recordings may be slow or rejected by speech-to-text. Test real lengths.
 - **Native speaker check needed:** the Marathi and Hindi messages (`server/src/i18n/messages.ts`) and
-  the riddles and proverbs (`server/src/culture/content.ts`), before real users see them.
+  the riddles, proverbs, songs and ukhane (`server/src/culture/`), before real users see them.

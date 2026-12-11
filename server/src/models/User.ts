@@ -13,15 +13,31 @@ export const STEPS = [
 ] as const;
 export type Step = (typeof STEPS)[number];
 
-export const GAMES = ['kodi', 'mhani'] as const;
+export const GAMES = ['kodi', 'mhani', 'antakshari', 'ukhane', 'tambola'] as const;
 export type GameKind = (typeof GAMES)[number];
 
+// The game in progress. Each game uses only some of the fields.
 const activeGameSchema = new Schema(
   {
     game: { type: String, enum: GAMES, required: true },
-    itemId: { type: String, required: true },
-    attempts: { type: Number, default: 0 },
     startedAt: { type: Date, default: Date.now },
+    // Tries on the current question (kodi, mhani, ukhane) or the current letter (antakshari).
+    attempts: { type: Number, default: 0 },
+    // Points earned so far in this game (antakshari, tambola).
+    score: { type: Number, default: 0 },
+    // kodi, mhani: the question being asked.
+    itemId: String,
+    // antakshari: the sound the next song must start with ("l" for ल), the songs already
+    // sung this round, and how many the person has sung.
+    letter: String,
+    used: { type: [String], default: undefined },
+    turns: Number,
+    // tambola: the ticket (27 cells, row by row, 0 = blank), the order numbers are
+    // called in, how many have been called, and the prizes already claimed.
+    ticket: { type: [Number], default: undefined },
+    calls: { type: [Number], default: undefined },
+    called: Number,
+    claims: { type: [String], default: undefined },
   },
   { _id: false },
 );
@@ -42,7 +58,7 @@ const userSchema = new Schema(
     pendingFamilyCode: String,
     // While a family member is adding a parent: the name they gave.
     draftElderName: String,
-    // A riddle or proverb waiting for an answer.
+    // The game being played, if any.
     activeGame: { type: activeGameSchema, default: undefined },
     // Recently played item ids, so the same riddle does not come back too soon.
     recentItems: { type: [String], default: [] },

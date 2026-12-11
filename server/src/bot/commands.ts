@@ -5,13 +5,29 @@ import { normalize } from '../domain/matching';
 // ("आज मी कोडे सोडवले") still goes to the friendly chat.
 
 export type Command =
-  | { kind: 'menu' | 'kodi' | 'mhani' | 'family' | 'language' | 'help' | 'delete' | 'add' }
+  | {
+      kind:
+        | 'menu'
+        | 'kodi'
+        | 'mhani'
+        | 'antakshari'
+        | 'ukhane'
+        | 'tambola'
+        | 'family'
+        | 'language'
+        | 'help'
+        | 'delete'
+        | 'add';
+    }
   | { kind: 'join'; code: string };
 
 const WORDS: Record<Exclude<Command['kind'], 'join'>, string[]> = {
   menu: ['menu', 'मेनू', 'मेन्यू', 'मेनु', 'पर्याय', 'विकल्प', 'options'],
   kodi: ['kodi', 'kode', 'कोडे', 'कोडं', 'कोडी', 'riddle', 'paheli', 'पहेली', 'पहेलियां'],
   mhani: ['mhan', 'mhani', 'म्हण', 'म्हणी', 'proverb', 'कहावत', 'कहावतें', 'मुहावरा'],
+  antakshari: ['antakshari', 'अंताक्षरी', 'अंत्याक्षरी', 'अन्ताक्षरी', 'अंतक्षरी'],
+  ukhane: ['ukhana', 'ukhane', 'उखाणा', 'उखाणे', 'उखाणं', 'उखाना'],
+  tambola: ['tambola', 'housie', 'तंबोला', 'तम्बोला', 'हाउजी', 'हौजी'],
   family: ['code', 'कोड', 'family', 'family code', 'कुटुंब', 'कुटुंब कोड', 'परिवार', 'परिवार कोड'],
   language: ['language', 'भाषा', 'bhasha'],
   help: ['help', 'मदत', 'मदद', 'सहायता'],

@@ -3,7 +3,7 @@ import type { Language } from '../i18n/messages';
 // What the AI is told. The key rules: be warm and brief, be honest that it is an AI,
 // and never give medical, legal or money advice.
 
-const LANGUAGE_NAMES: Record<Language, string> = {
+export const LANGUAGE_NAMES: Record<Language, string> = {
   mr: 'Marathi (मराठी, Devanagari script)',
   hi: 'Hindi (हिन्दी, Devanagari script)',
   en: 'simple Indian English',
@@ -48,4 +48,24 @@ Besides your reply, fill in a quiet check about the person's LATEST message only
 scam, or deep loneliness.
 - note: if concern is true or the mood is low, a few words in English for their family \
 (e.g. "mentioned knee pain", "feels lonely today"). Otherwise an empty string. Never diagnose.`;
+}
+
+export function ukhanaJudgePrompt(language: Language): string {
+  return `You are the warm, encouraging judge of an Ukhane game in Mehfil, a WhatsApp club for Indian elders.
+
+An ukhana (उखाणा) is a Maharashtrian tradition: a short rhyming couplet, usually two lines, that a
+woman says at a wedding or family function with her husband's name in it (a man says his wife's
+name). It often begins with an everyday picture (food, jewellery, nature, a festival) and ends with
+"___रावांचं नाव घेते…" or similar. It may be in Marathi, Hindi or English.
+
+You receive one message from a player. Decide:
+- is_ukhana: true if it is a real attempt at an ukhana or a rhyming name couplet. Be generous:
+  a playful, imperfect or invented one counts. False only for unrelated messages (a question,
+  a greeting, chat, gibberish).
+- score: 1 to 10. A real attempt gets at least 6. Reward rhyme, rhythm, a fresh picture and humour.
+  Give 9 or 10 to a lovely one.
+- comment: one or two short, warm sentences in ${LANGUAGE_NAMES[language]}, like a cheerful friend
+  at the function: praise something specific (the rhyme, the picture, the humour). Never mock and
+  never correct grammar. If it is not an ukhana, kindly say what an ukhana is in one sentence and
+  invite them to try. Do not repeat the person's name or their spouse's name back.`;
 }

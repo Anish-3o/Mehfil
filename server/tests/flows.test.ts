@@ -1,6 +1,5 @@
 import { companionReply } from '../src/ai/companion';
-import { synthesize, transcribe, isSarvamConfigured } from '../src/ai/sarvam';
-import { handleMessage } from '../src/bot/handleMessage';
+import { transcribe } from '../src/ai/sarvam';
 import { findItem } from '../src/culture/content';
 import { t } from '../src/i18n/messages';
 import { ChatTurn } from '../src/models/ChatTurn';
@@ -8,7 +7,18 @@ import { Family } from '../src/models/Family';
 import { GameResult } from '../src/models/GameResult';
 import { MoodNote } from '../src/models/MoodNote';
 import { User } from '../src/models/User';
-import { downloadMedia, sendAudio, sendButtons, sendList, sendText } from '../src/whatsapp/client';
+import {
+  CHILD,
+  deliver,
+  ELDER,
+  say,
+  setUp,
+  SIBLING,
+  speak,
+  tap,
+  useConversationMocks,
+  userOf,
+} from './helpers/conversation';
 import { useTestDb } from './helpers/db';
 
 // Whole conversations, message by message, against a real (in-memory) database.
@@ -19,102 +29,7 @@ jest.mock('../src/ai/sarvam');
 jest.mock('../src/ai/companion');
 
 useTestDb();
-
-const ELDER = '919800000001';
-const CHILD = '919800000002';
-const SIBLING = '919800000003';
-
-beforeEach(() => {
-  jest.mocked(isSarvamConfigured).mockReturnValue(true);
-  jest.mocked(downloadMedia).mockResolvedValue({ data: Buffer.from('ogg'), mimeType: 'audio/ogg' });
-  jest.mocked(synthesize).mockResolvedValue(Buffer.from('mp3'));
-  jest.mocked(companionReply).mockResolvedValue({
-    reply: 'छान!',
-    mood: null,
-    concern: false,
-    note: '',
-  });
-});
-
-// ---- helpers ----
-
-interface Sent {
-  kind: 'text' | 'buttons' | 'list' | 'audio';
-  to: string;
-  text: string;
-  /** Button or list-row ids. */
-  ids: string[];
-}
-
-/** Everything sent since the last message, in the order it was sent. */
-function outbox(): Sent[] {
-  const all: { order: number; sent: Sent }[] = [];
-  const add = <A extends unknown[]>(mock: jest.Mock<unknown, A>, toSent: (args: A) => Sent) =>
-    mock.mock.calls.forEach((args, i) =>
-      all.push({ order: mock.mock.invocationCallOrder[i], sent: toSent(args) }),
-    );
-  add(jest.mocked(sendText) as never, ([to, text]: [string, string]) => ({
-    kind: 'text',
-    to,
-    text,
-    ids: [],
-  }));
-  add(
-    jest.mocked(sendButtons) as never,
-    ([to, text, buttons]: [string, string, { id: string }[]]) => ({
-      kind: 'buttons',
-      to,
-      text,
-      ids: buttons.map((b) => b.id),
-    }),
-  );
-  add(
-    jest.mocked(sendList) as never,
-    ([to, text, , rows]: [string, string, string, { id: string }[]]) => ({
-      kind: 'list',
-      to,
-      text,
-      ids: rows.map((r) => r.id),
-    }),
-  );
-  add(jest.mocked(sendAudio) as never, ([to]: [string]) => ({
-    kind: 'audio',
-    to,
-    text: '',
-    ids: [],
-  }));
-  return all.sort((a, b) => a.order - b.order).map((x) => x.sent);
-}
-
-let messageNo = 0;
-
-async function deliver(msg: Parameters<typeof handleMessage>[0]): Promise<Sent[]> {
-  jest.clearAllMocks(); // forget earlier calls; the mocked return values stay
-  await handleMessage(msg);
-  return outbox();
-}
-
-const say = (waId: string, text: string) =>
-  deliver({ id: `wamid.${++messageNo}`, waId, type: 'text', text });
-
-const tap = (waId: string, buttonId: string, title = 'button') =>
-  deliver({ id: `wamid.${++messageNo}`, waId, type: 'text', text: title, buttonId });
-
-const speak = (waId: string, transcript: string) => {
-  jest.mocked(transcribe).mockResolvedValueOnce(transcript);
-  return deliver({ id: `wamid.${++messageNo}`, waId, type: 'audio', mediaId: 'MEDIA_1' });
-};
-
-/** Sets up a person from their first message to the end of setup. */
-async function setUp(waId: string, name: string, role: 'elder' | 'family', lang = 'mr') {
-  await say(waId, 'नमस्कार');
-  await tap(waId, `lang:${lang}`);
-  await tap(waId, 'consent:yes');
-  await say(waId, name);
-  return tap(waId, `role:${role}`);
-}
-
-const userOf = (waId: string) => User.findOne({ waId }).orFail();
+useConversationMocks();
 
 // ---- the conversations ----
 
@@ -247,7 +162,7 @@ describe('games', () => {
   it('kodi: a wrong answer gets a hint, the right one gets 5 points', async () => {
     const question = await tap(ELDER, 'cmd:kodi');
     expect(question[0]).toMatchObject({ kind: 'buttons', ids: ['game:reveal'] });
-    const item = findItem((await userOf(ELDER)).activeGame!.itemId)!;
+    const item = findItem((await userOf(ELDER)).activeGame!.itemId!)!;
 
     const hint = await say(ELDER, 'qqqq');
     expect(hint[0].text).toContain(t('mr', 'tryAgain', { hint: '' }).slice(0, 5));
@@ -264,7 +179,7 @@ describe('games', () => {
 
   it('"show answer" reveals it, and "another" asks a new one', async () => {
     await tap(ELDER, 'cmd:kodi');
-    const first = (await userOf(ELDER)).activeGame!.itemId;
+    const first = (await userOf(ELDER)).activeGame!.itemId!;
     const reveal = await tap(ELDER, 'game:reveal');
     expect(reveal[0].text).toContain(findItem(first)!.display);
 
@@ -274,7 +189,7 @@ describe('games', () => {
 
   it('a voice answer to a proverb is understood, and the reply is spoken', async () => {
     await tap(ELDER, 'cmd:mhani');
-    const item = findItem((await userOf(ELDER)).activeGame!.itemId)!;
+    const item = findItem((await userOf(ELDER)).activeGame!.itemId!)!;
 
     const reply = await speak(ELDER, item.answers[0]);
     expect(jest.mocked(transcribe).mock.calls[0][0]).toMatchObject({ language: 'mr' });

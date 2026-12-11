@@ -1,8 +1,8 @@
 import { env } from '../config/env';
 import { chat } from '../features/chat';
-import { answerGame, hasActiveGame, revealAnswer, startGame } from '../features/games';
+import { gameButton, hasActiveGame, playTurn, startGame } from '../features/games';
 import { t, type Language } from '../i18n/messages';
-import { GAMES, type GameKind, type UserDoc } from '../models/User';
+import type { UserDoc } from '../models/User';
 import { matchCommand, type Command } from './commands';
 import { askDelete, cancelDelete, confirmDelete } from './deleteData';
 import { familyCodeText, joinFamily } from './family';
@@ -12,8 +12,8 @@ import type { Reply } from './reply';
 
 /**
  * Decides what to do with one message (already turned into text if it was a voice note).
- * Order matters: delete and setup first, then commands, then game buttons, then a pending
- * game answer, and finally the friendly chat.
+ * Order matters: delete and setup first, then commands, then game buttons, then a move in
+ * the game being played, and finally the friendly chat.
  */
 export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
   const language: Language = (user.language as Language | undefined) ?? env.DEFAULT_LANGUAGE;
@@ -49,19 +49,14 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
 
   if (command) return runCommand(user, command, language);
 
-  if (input.buttonId === 'game:reveal') {
-    return (await revealAnswer(user, language)) ?? [menuReply(user, language)];
+  if (input.buttonId) {
+    // An old button (from setup, or a finished game) is not an answer or a chat.
+    return (await gameButton(user, input.buttonId, language)) ?? [menuReply(user, language)];
   }
-  const moreOf = input.buttonId?.startsWith('game:more:') ? input.buttonId.slice(10) : null;
-  if (moreOf && (GAMES as readonly string[]).includes(moreOf)) {
-    return startGame(user, moreOf as GameKind, language);
-  }
-  // An old button (from setup, or a finished game): its title is not an answer or a chat.
-  if (input.buttonId) return [menuReply(user, language)];
 
   if (input.text?.trim()) {
-    if (hasActiveGame(user)) return answerGame(user, input.text, language);
-    return chat(user, input.text, language);
+    const turn = hasActiveGame(user) ? playTurn(user, input.text, language) : null;
+    return (await turn) ?? chat(user, input.text, language);
   }
   return [{ text: t(language, 'unsupported') }];
 }
@@ -72,6 +67,9 @@ async function runCommand(user: UserDoc, command: Command, language: Language): 
       return [menuReply(user, language)];
     case 'kodi':
     case 'mhani':
+    case 'antakshari':
+    case 'ukhane':
+    case 'tambola':
       return startGame(user, command.kind, language);
     case 'family':
       return [{ text: await familyCodeText(user, language) }];

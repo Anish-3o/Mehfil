@@ -1,5 +1,6 @@
 import type { Language } from '../i18n/messages';
-import type { GameKind } from '../models/User';
+// Riddles and proverbs, the two question-and-answer games.
+export type QuizKind = 'kodi' | 'mhani';
 
 // Culture packs: riddles (kodi / paheli) and proverbs (mhani / kahavat) for each language.
 // These are well-known classics, but a native speaker must check every item before
@@ -262,7 +263,7 @@ const EN_MHANI: GameItem[] = [
   },
 ];
 
-export const CONTENT: Record<Language, Record<GameKind, GameItem[]>> = {
+export const CONTENT: Record<Language, Record<QuizKind, GameItem[]>> = {
   mr: { kodi: MR_KODI, mhani: MR_MHANI },
   hi: { kodi: HI_KODI, mhani: HI_MHANI },
   en: { kodi: EN_KODI, mhani: EN_MHANI },

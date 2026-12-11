@@ -1,0 +1,15 @@
+# Local development: starts MongoDB for the Mehfil API.
+#   docker compose up -d
+# (Or skip Docker and put a free MongoDB Atlas connection string in server/.env.)
+services:
+  mongo:
+    image: mongo:7
+    container_name: mehfil-mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:

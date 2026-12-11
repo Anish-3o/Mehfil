@@ -1,10 +1,10 @@
 # 🎶 Mehfil: Product Plan
 
-*A happy club for India's elders on WhatsApp, starting with Marathi and Maharashtra.*
+_A happy club for India's elders on WhatsApp, starting with Marathi and Maharashtra._
 
 > **"Every day something to enjoy. Every week a reason to connect."**
 
-*Name: **Mehfil** (मैफल in Marathi), a warm gathering of music, poetry and talk. "Mehfil" is a common word (e.g. Radio Mirchi runs "Mirchi Mehfil"), so check the trademark and domain before launch, and add a short descriptor in the domain or handle if needed (e.g. "Mehfil – for elders").*
+_Name: **Mehfil** (मैफल in Marathi), a warm gathering of music, poetry and talk. "Mehfil" is a common word (e.g. Radio Mirchi runs "Mirchi Mehfil"), so check the trademark and domain before launch, and add a short descriptor in the domain or handle if needed (e.g. "Mehfil – for elders")._
 
 ---
 
@@ -29,13 +29,13 @@
 
 ## 1. The idea
 
-| | |
-|---|---|
-| **What** | A happy club for India's elders on WhatsApp |
-| **Approach** | Fun first, then family, then purpose, with care hidden inside |
-| **Marathi mode** | For Marathi users the bot speaks Marathi as **Mehfil (मैफल)**, with Marathi games, songs and festivals |
-| **Launch city** | 📍 **Pune first**, then Mumbai, Nashik, Nagpur and Kolhapur |
-| **What makes it different** | Competitors sell **safety**. Mehfil sells **happiness**, with safety included. |
+|                             |                                                                                                       |
+| --------------------------- | ----------------------------------------------------------------------------------------------------- |
+| **What**                    | A happy club for India's elders on WhatsApp                                                           |
+| **Approach**                | Fun first, then family, then purpose, with care hidden inside                                         |
+| **Marathi mode**            | For Marathi users the bot speaks Marathi as **Mehfil (मैफल)**, with Marathi games, songs and festivals |
+| **Launch city**             | 📍 **Pune first**, then Mumbai, Nashik, Nagpur and Kolhapur                                           |
+| **What makes it different** | Competitors sell **safety**. Mehfil sells **happiness**, with safety included.                        |
 
 **In one line:** elders play, share and laugh every day, families feel close, and care happens quietly in the background.
 
@@ -45,17 +45,18 @@
 
 The market already has several kinds of products for elders in India:
 
-| Type | Examples | What they do |
-|---|---|---|
-| Senior community apps | Emoha, Khyaal, GenWise, Sukoon Unlimited | Separate apps with activities and communities |
-| Paid human companions | Goodfellows, GetCompanion | Young people visit or call seniors |
-| AI companions and WhatsApp bots | Maitri, FamAI, Hassist, Silver Saathi, SoulM8, ElliQ (USA) | Check-ins, reminders, SOS |
-| Life story recording | Alfaaz, Storyworth, Remento | Turn memories into a book or recordings |
-| Government | Elder Line 14567 | Free national helpline for seniors |
+| Type                            | Examples                                                   | What they do                                  |
+| ------------------------------- | ---------------------------------------------------------- | --------------------------------------------- |
+| Senior community apps           | Emoha, Khyaal, GenWise, Sukoon Unlimited                   | Separate apps with activities and communities |
+| Paid human companions           | Goodfellows, GetCompanion                                  | Young people visit or call seniors            |
+| AI companions and WhatsApp bots | Maitri, FamAI, Hassist, Silver Saathi, SoulM8, ElliQ (USA) | Check-ins, reminders, SOS                     |
+| Life story recording            | Alfaaz, Storyworth, Remento                                | Turn memories into a book or recordings       |
+| Government                      | Elder Line 14567                                           | Free national helpline for seniors            |
 
 **Already crowded:** AI check-ins, medicine reminders, SOS and life stories.
 
 **Still open (the gap that Mehfil fills):**
+
 - **Joy and games** on normal WhatsApp, with nothing new to install
 - **Purpose**: elders teaching, advising and sharing their skills
 - **Family connection**: elders' voices become reasons for grandchildren to reply
@@ -77,15 +78,16 @@ The market already has several kinds of products for elders in India:
 
 ## 4. Users and platform
 
-| Who | Uses | How |
-|---|---|---|
-| 👵 Aaji / Ajoba (elder) | **Normal WhatsApp** | Voice notes, buttons, replies |
-| 👨‍👩‍👧 Family | Normal WhatsApp now, a family app later | Setup, Family Pulse, games |
-| 🤖 Bot | **WhatsApp Cloud API** (Meta's official business platform) | Built on the current Doctor Ki Baat code |
+| Who                     | Uses                                                       | How                                      |
+| ----------------------- | ---------------------------------------------------------- | ---------------------------------------- |
+| 👵 Aaji / Ajoba (elder) | **Normal WhatsApp**                                        | Voice notes, buttons, replies            |
+| 👨‍👩‍👧 Family               | Normal WhatsApp now, a family app later                    | Setup, Family Pulse, games               |
+| 🤖 Bot                  | **WhatsApp Cloud API** (Meta's official business platform) | Built on the current Doctor Ki Baat code |
 
 **Notes on WhatsApp:**
+
 - Users need **no WhatsApp Business app and no new app**.
-- The bot needs its own phone number on the **Cloud API**. The WhatsApp Business *app* can't run a bot.
+- The bot needs its own phone number on the **Cloud API**. The WhatsApp Business _app_ can't run a bot.
 - Replies within **24 hours** of the user's last message are free.
 - Messages the bot starts (morning game, reminders, radio show) need **Meta-approved templates**, and Meta charges for each one. Fun content may count as "marketing", which costs more and may be limited.
 - 💡 Design the product so elders **reply daily**. That keeps the free 24-hour window open.
@@ -99,6 +101,7 @@ The market already has several kinds of products for elders in India:
 Legend: ⭐ top feature · 🟠 Marathi pack · ✅ already built in the current code
 
 ### 🎵 Khel (Play)
+
 - Daily riddle → 🟠 **Kodi (कोडी)**
 - Purani Yaadein nostalgia quiz → 🟠 Pu La Deshpande's characters, old Marathi films and plays, Doordarshan Sahyadri
 - 🟠 **Mhani quiz (म्हणी)**: complete the proverb, elders vs grandchildren
@@ -110,10 +113,11 @@ Legend: ⭐ top feature · 🟠 Marathi pack · ✅ already built in the current
 - Cricket predictions
 
 ### 📻 Awaaz (Voice, purpose and heritage)
+
 - **Farmaish Sunday radio show** → **"Mehfil Radio"**: the week's best voice notes, stories and dedications
 - 🟠 **Aajichi Rasoi**: puran poli, modak, thalipeeth; the grandchild cooks one and Aaji rates it
 - ⭐ **Ask Aaji / Ask Ajoba**: young people ask for life advice and elders answer by voice
-- ⭐🟠 **Ovi and Abhang recordings**: *jatyavarchya ovya* (grinding-stone songs) and Abhangs, preserving folk heritage
+- ⭐🟠 **Ovi and Abhang recordings**: _jatyavarchya ovya_ (grinding-stone songs) and Abhangs, preserving folk heritage
 - 🟠 **Kathakathan**: Ajoba's stories, history and village tales
 - 🟠 **Kavita corner**: Bahinabai, Kusumagraj, or the elder's own poems
 - 🟠 **Vachan katta**: reading circle about favourite books
@@ -122,15 +126,17 @@ Legend: ⭐ top feature · 🟠 Marathi pack · ✅ already built in the current
 - **Life story book**: stories turned into an audio book or printed book
 
 ### 👨‍👩‍👧 Parivaar (Family)
+
 - **Family Pulse**: an evening card for the family (🟢 all good · 🟡 something missed · 🔴 needs attention)
 - **Family question of the week** ("What was Ajoba's first job?")
-- ⭐ **Good-night from the grandchild**: a daily nudge → 🟠 *"Shubh ratri Aaji"*
+- ⭐ **Good-night from the grandchild**: a daily nudge → 🟠 _"Shubh ratri Aaji"_
 - Birthday helper (elders are reminded so they can wish grandchildren first)
 - Family vs Aaji leaderboard
 - Family tree by voice
 - ⭐ **Year in Review**, a shareable card, plus monthly audio highlights
 
 ### 💚 Dekhbhaal (Care, kept quiet in the background)
+
 - Quiet **mood check** from voice replies
 - **Alerts that get more urgent step by step**: no reply → remind → alert main family member → alert everyone
 - Medicine reminders ✅ (in Marathi)
@@ -142,6 +148,7 @@ Legend: ⭐ top feature · 🟠 Marathi pack · ✅ already built in the current
 - Gentle memory trend from game scores (a hint for the family, **never a diagnosis**)
 
 ### 🤝 Community
+
 - ⭐🟠 **Jyeshtha Nagrik Sangh** groups (senior citizen associations)
 - 🟠 Nana-Nani parks and laughter clubs (Mumbai, Pune)
 - 🟠 Bhajani mandal and kirtan voice-note circles
@@ -152,25 +159,26 @@ Legend: ⭐ top feature · 🟠 Marathi pack · ✅ already built in the current
 
 ## 6. Marathi festival calendar
 
-| Month (approx.) | Festival | In the bot |
-|---|---|---|
-| Jan | Makar Sankranti | *"Tilgul ghya, god god bola"* voice exchange with grandchildren |
-| Feb | Shiv Jayanti | Ajoba's Shivaji Maharaj stories |
-| Mar–Apr | **Gudi Padwa** | New-year voice greetings from the whole family |
-| Jun–Jul | ⭐ **Ashadhi Wari** | Virtual Wari walk + a daily Abhang, Tukaram and Dnyaneshwar stories |
-| Jul–Aug | Shravan, Mangalagaur, Nag Panchami | Old festival songs and memories |
-| Aug–Sep | ⭐ **Ganeshotsav** | Aarti together by voice, modak challenge, home Ganpati photos |
-| Sep–Oct | Navratri | Bhondla / Hadga songs |
-| Oct | Kojagiri Purnima | Moonlight masala-milk story night |
-| Oct–Nov | **Diwali**, Bhaubeej | Faral challenge (chakli, karanji, ladoo), sibling messages |
+| Month (approx.) | Festival                           | In the bot                                                          |
+| --------------- | ---------------------------------- | ------------------------------------------------------------------- |
+| Jan             | Makar Sankranti                    | _"Tilgul ghya, god god bola"_ voice exchange with grandchildren     |
+| Feb             | Shiv Jayanti                       | Ajoba's Shivaji Maharaj stories                                     |
+| Mar–Apr         | **Gudi Padwa**                     | New-year voice greetings from the whole family                      |
+| Jun–Jul         | ⭐ **Ashadhi Wari**                | Virtual Wari walk + a daily Abhang, Tukaram and Dnyaneshwar stories |
+| Jul–Aug         | Shravan, Mangalagaur, Nag Panchami | Old festival songs and memories                                     |
+| Aug–Sep         | ⭐ **Ganeshotsav**                 | Aarti together by voice, modak challenge, home Ganpati photos       |
+| Sep–Oct         | Navratri                           | Bhondla / Hadga songs                                               |
+| Oct             | Kojagiri Purnima                   | Moonlight masala-milk story night                                   |
+| Oct–Nov         | **Diwali**, Bhaubeej               | Faral challenge (chakli, karanji, ladoo), sibling messages          |
 
-*Festival dates follow the Hindu calendar and change every year, so the bot reads them from a calendar file (`culture/calendar.py`).*
+_Festival dates follow the Hindu calendar and change every year, so the bot reads them from a calendar file (`culture/calendar.py`)._
 
 ---
 
 ## 7. User flow
 
 ### 👨‍👩‍👧 Family member (sets it up)
+
 ```
 1. Save Mehfil's number on WhatsApp → send "Hi"
 2. Choose language (Marathi)
@@ -182,6 +190,7 @@ Legend: ⭐ top feature · 🟠 Marathi pack · ✅ already built in the current
 ```
 
 ### 👵 Elder (uses it daily)
+
 ```
 1. Receive welcome message → say "Ho" (yes) to join
 2. EVERY DAY:
@@ -197,6 +206,7 @@ Legend: ⭐ top feature · 🟠 Marathi pack · ✅ already built in the current
 ```
 
 ### 🤖 Bot (in the background)
+
 ```
 LOOP every day:
    send game / riddle / quiz
@@ -216,11 +226,13 @@ LOOP every week:
 ## 8. Technology and code structure
 
 ### Who is building it
+
 - A solo developer with **MERN + TypeScript** experience (MongoDB, Express, React, Node), plus WordPress, Shopify and ERP/CRM work.
 - Has already built **BillBol**, a voice-first billing app for Indian kirana stores: voice in Hindi, Hinglish and Marathi, Sarvam AI, Claude, Express + MongoDB, React PWA, cron jobs on Vercel, separate data per shop, Jest tests.
 - **So Mehfil uses the same stack as BillBol.** Much of the hard work (Marathi voice, AI, cron, security, tests) can be reused.
 
 ### Decision: rebuild in TypeScript, not Python
+
 - The current Doctor Ki Baat code is Python (FastAPI + Postgres), about 2,800 lines.
 - Rebuilding in TypeScript means **one language** for the bot, the family app and the website, plus **code reuse from BillBol**.
 - The Python code stays as a **reference**: its prompts, medicine logic, reminder rules and tests are ported, not thrown away.
@@ -229,52 +241,54 @@ LOOP every week:
 
 Legend: ♻️ reuse from BillBol · 🔁 port from current Python code · 🆕 new
 
-| Part | Technology | Source |
-|---|---|---|
-| Language | TypeScript on Node 24 | ♻️ |
-| Server | Express 5 + Zod (input checks) + helmet | ♻️ |
-| Database | MongoDB Atlas + Mongoose | ♻️ |
-| "Ask later" search | MongoDB Atlas Vector Search | 🆕 |
-| WhatsApp | Cloud API via plain `fetch` + webhook signature check | 🔁 `services/whatsapp.py`, `core/security.py` |
-| Speech-to-text and voice replies (Marathi, Hindi) | **Sarvam AI** | ♻️ `server/src/ai/sarvam.ts` |
-| AI brain (game host, judging Ukhane/Mhani, summaries, mood, scam check) | **Claude** via `@anthropic-ai/sdk`. A fast, low-cost model (e.g. Haiku) for game replies, a stronger one (e.g. Sonnet) for summaries. Check current model names before coding. | ♻️ `server/src/ai/claude.ts` |
-| Marathi word matching (Antakshari last letter, quiz answers) | Phonetic matching, so AI is called only when needed | ♻️ `server/src/utils/phonetic.ts` |
-| Audio storage | Private bucket: Cloudflare R2 or Supabase Storage | 🔁 `services/storage.py` |
-| Radio show audio (joining voice notes) | ffmpeg in a small Docker worker (Railway or Render) | 🆕 (Stage 4) |
-| Scheduler | cron-job.org → `/cron/*` routes protected by a secret | ♻️ `cron.controller.ts`, `cronAuth.ts` |
-| Hosting | Vercel for the API (paid plan before charging users) | ♻️ `vercel.ts`, `api/index.ts` |
-| Family data kept separate | Each family is a "tenant", like each shop in BillBol | ♻️ `models/plugins/tenantScoped.ts` |
-| Family app (later) | React 19 + Vite **PWA** (installable, no app store needed) | ♻️ `client/` setup |
-| Website | Static landing + privacy page (or WordPress, if preferred) | 🔁 `app/web/` |
-| Payments | Razorpay subscriptions (UPI AutoPay) | 🆕 (Stage 6) |
-| Tests | Jest + supertest (server), Vitest (client) | ♻️ |
-| CI | GitHub Actions | ♻️ `.github/workflows/ci.yml` |
+| Part                                                                    | Technology                                                                                                                                                                     | Source                                        |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------- |
+| Language                                                                | TypeScript on Node 24                                                                                                                                                          | ♻️                                            |
+| Server                                                                  | Express 5 + Zod (input checks) + helmet                                                                                                                                        | ♻️                                            |
+| Database                                                                | MongoDB Atlas + Mongoose                                                                                                                                                       | ♻️                                            |
+| "Ask later" search                                                      | MongoDB Atlas Vector Search                                                                                                                                                    | 🆕                                            |
+| WhatsApp                                                                | Cloud API via plain `fetch` + webhook signature check                                                                                                                          | 🔁 `services/whatsapp.py`, `core/security.py` |
+| Speech-to-text and voice replies (Marathi, Hindi)                       | **Sarvam AI**                                                                                                                                                                  | ♻️ `server/src/ai/sarvam.ts`                  |
+| AI brain (game host, judging Ukhane/Mhani, summaries, mood, scam check) | **Claude** via `@anthropic-ai/sdk`. A fast, low-cost model (e.g. Haiku) for game replies, a stronger one (e.g. Sonnet) for summaries. Check current model names before coding. | ♻️ `server/src/ai/claude.ts`                  |
+| Marathi word matching (Antakshari last letter, quiz answers)            | Phonetic matching, so AI is called only when needed                                                                                                                            | ♻️ `server/src/utils/phonetic.ts`             |
+| Audio storage                                                           | Private bucket: Cloudflare R2 or Supabase Storage                                                                                                                              | 🔁 `services/storage.py`                      |
+| Radio show audio (joining voice notes)                                  | ffmpeg in a small Docker worker (Railway or Render)                                                                                                                            | 🆕 (Stage 4)                                  |
+| Scheduler                                                               | cron-job.org → `/cron/*` routes protected by a secret                                                                                                                          | ♻️ `cron.controller.ts`, `cronAuth.ts`        |
+| Hosting                                                                 | Vercel for the API (paid plan before charging users)                                                                                                                           | ♻️ `vercel.ts`, `api/index.ts`                |
+| Family data kept separate                                               | Each family is a "tenant", like each shop in BillBol                                                                                                                           | ♻️ `models/plugins/tenantScoped.ts`           |
+| Family app (later)                                                      | React 19 + Vite **PWA** (installable, no app store needed)                                                                                                                     | ♻️ `client/` setup                            |
+| Website                                                                 | Static landing + privacy page (or WordPress, if preferred)                                                                                                                     | 🔁 `app/web/`                                 |
+| Payments                                                                | Razorpay subscriptions (UPI AutoPay)                                                                                                                                           | 🆕 (Stage 6)                                  |
+| Tests                                                                   | Jest + supertest (server), Vitest (client)                                                                                                                                     | ♻️                                            |
+| CI                                                                      | GitHub Actions                                                                                                                                                                 | ♻️ `.github/workflows/ci.yml`                 |
 
 ### Reuse from BillBol (`E:\Github\billbol`)
-| BillBol file | Use in Mehfil |
-|---|---|
-| `server/src/ai/sarvam.ts` | Marathi/Hindi speech-to-text and text-to-speech |
-| `server/src/ai/claude.ts` | AI calls (host, judge, summaries, mood) |
-| `server/src/utils/phonetic.ts` | Antakshari letter check, quiz answer matching |
-| `server/src/middleware/` (cronAuth, rateLimit, errorHandler, validate) | Same jobs in Mehfil |
-| `server/src/models/plugins/tenantScoped.ts` | Keep each family's data separate |
-| `server/src/config/env.ts`, `db.ts` | Settings and database connection |
-| `server/tests/helpers/`, `jest.config.js`, CI workflow | Test setup |
-| `client/` PWA setup | Family app later |
+
+| BillBol file                                                           | Use in Mehfil                                   |
+| ---------------------------------------------------------------------- | ----------------------------------------------- |
+| `server/src/ai/sarvam.ts`                                              | Marathi/Hindi speech-to-text and text-to-speech |
+| `server/src/ai/claude.ts`                                              | AI calls (host, judge, summaries, mood)         |
+| `server/src/utils/phonetic.ts`                                         | Antakshari letter check, quiz answer matching   |
+| `server/src/middleware/` (cronAuth, rateLimit, errorHandler, validate) | Same jobs in Mehfil                             |
+| `server/src/models/plugins/tenantScoped.ts`                            | Keep each family's data separate                |
+| `server/src/config/env.ts`, `db.ts`                                    | Settings and database connection                |
+| `server/tests/helpers/`, `jest.config.js`, CI workflow                 | Test setup                                      |
+| `client/` PWA setup                                                    | Family app later                                |
 
 ### Port from the current Python code
-| Python file | TypeScript file |
-|---|---|
-| `core/security.py` | `middleware/whatsappSignature.ts` |
-| `bot/parser.py`, `bot/router.py`, `bot/replies.py`, `bot/send.py` | `bot/` |
-| `bot/onboarding.py`, `bot/family.py` | `bot/onboarding.ts`, `bot/family.ts` |
-| `services/whatsapp.py` | `services/whatsapp.ts` |
-| `prompts.py` | `ai/prompts.ts` |
-| `domain/medicines.py`, `domain/formatting.py` | `domain/` |
-| `features/reminders.py`, `reminder_times.py`, `visits.py`, `prescriptions.py`, `questions.py` | `features/care/` |
-| `i18n/en.py`, `i18n/hi.py` | `i18n/en.ts`, `i18n/hi.ts` (+ 🆕 `mr.ts`) |
-| `db/schema.sql` | Mongoose models |
-| `tests/` | Jest tests |
+
+| Python file                                                                                   | TypeScript file                           |
+| --------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `core/security.py`                                                                            | `middleware/whatsappSignature.ts`         |
+| `bot/parser.py`, `bot/router.py`, `bot/replies.py`, `bot/send.py`                             | `bot/`                                    |
+| `bot/onboarding.py`, `bot/family.py`                                                          | `bot/onboarding.ts`, `bot/family.ts`      |
+| `services/whatsapp.py`                                                                        | `services/whatsapp.ts`                    |
+| `prompts.py`                                                                                  | `ai/prompts.ts`                           |
+| `domain/medicines.py`, `domain/formatting.py`                                                 | `domain/`                                 |
+| `features/reminders.py`, `reminder_times.py`, `visits.py`, `prescriptions.py`, `questions.py` | `features/care/`                          |
+| `i18n/en.py`, `i18n/hi.py`                                                                    | `i18n/en.ts`, `i18n/hi.ts` (+ 🆕 `mr.ts`) |
+| `db/schema.sql`                                                                               | Mongoose models                           |
+| `tests/`                                                                                      | Jest tests                                |
 
 ### New code structure (TypeScript)
 
@@ -311,28 +325,29 @@ mehfil/
 ```
 
 ### Low-cost start
-| Service | Start with |
-|---|---|
-| Vercel | Free Hobby plan for building and the pilot only, then a paid plan |
-| MongoDB Atlas | Free tier |
-| cron-job.org | Free |
-| WhatsApp Cloud API | Free test number |
-| Sarvam AI, Claude | Pay as you go, with a daily limit per user |
+
+| Service            | Start with                                                        |
+| ------------------ | ----------------------------------------------------------------- |
+| Vercel             | Free Hobby plan for building and the pilot only, then a paid plan |
+| MongoDB Atlas      | Free tier                                                         |
+| cron-job.org       | Free                                                              |
+| WhatsApp Cloud API | Free test number                                                  |
+| Sarvam AI, Claude  | Pay as you go, with a daily limit per user                        |
 
 ---
 
 ## 9. Stages
 
-| Stage | When | Build | Done when |
-|---|---|---|---|
-| **0 Set up** | Weeks 1–2 | TypeScript project from the BillBol skeleton; port WhatsApp webhook, signature check and parser; reuse Sarvam + Claude; MongoDB Atlas; WhatsApp test number; name check | The bot replies to a Marathi voice note with a Marathi voice note |
-| **1 Fun core** | Weeks 3–6 | Marathi language, onboarding, family codes, Kodi, Mhani quiz, Ukhane, Antakshari, Tambola, mood check | Your own family plays daily for a week |
-| **2 Family** | Weeks 7–9 | Family Pulse, weekly question, "Shubh ratri Aaji", birthdays, leaderboard, alerts | Family members reply to elders |
-| **3 Pune pilot** | Weeks 10–13 | 20–30 elders through one Jyeshtha Nagrik Sangh and one housing society | Most elders still active after 3 weeks |
-| **4 Voice and heritage** | Months 4–5 | Mehfil Radio (ffmpeg worker), Aajichi Rasoi, Ask Aaji, Ovi and Abhang, Kathakathan, time capsule | Elders share their voice every week |
-| **5 Care + Wari** | Month 5 | Port reminders, SOS, doctor summaries and prescriptions from the Python code; scam check; Virtual Wari; yoga | Care runs quietly in the background |
-| **6 Launch in Maharashtra** | Month 6 | Meta verification, Marathi templates, privacy policy, elder consent, Razorpay payments, festival calendar, paid hosting | First 100 paying families |
-| **7 Grow** | Months 7–12 | Family PWA; Mumbai, Nashik, Nagpur; dialects; Hindi pack; Year in Review; partnerships | Steady monthly income |
+| Stage                       | When        | Build                                                                                                                                                                   | Done when                                                         |
+| --------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| **0 Set up**                | Weeks 1–2   | TypeScript project from the BillBol skeleton; port WhatsApp webhook, signature check and parser; reuse Sarvam + Claude; MongoDB Atlas; WhatsApp test number; name check | The bot replies to a Marathi voice note with a Marathi voice note |
+| **1 Fun core**              | Weeks 3–6   | Marathi language, onboarding, family codes, Kodi, Mhani quiz, Ukhane, Antakshari, Tambola, mood check                                                                   | Your own family plays daily for a week                            |
+| **2 Family**                | Weeks 7–9   | Family Pulse, weekly question, "Shubh ratri Aaji", birthdays, leaderboard, alerts                                                                                       | Family members reply to elders                                    |
+| **3 Pune pilot**            | Weeks 10–13 | 20–30 elders through one Jyeshtha Nagrik Sangh and one housing society                                                                                                  | Most elders still active after 3 weeks                            |
+| **4 Voice and heritage**    | Months 4–5  | Mehfil Radio (ffmpeg worker), Aajichi Rasoi, Ask Aaji, Ovi and Abhang, Kathakathan, time capsule                                                                        | Elders share their voice every week                               |
+| **5 Care + Wari**           | Month 5     | Port reminders, SOS, doctor summaries and prescriptions from the Python code; scam check; Virtual Wari; yoga                                                            | Care runs quietly in the background                               |
+| **6 Launch in Maharashtra** | Month 6     | Meta verification, Marathi templates, privacy policy, elder consent, Razorpay payments, festival calendar, paid hosting                                                 | First 100 paying families                                         |
+| **7 Grow**                  | Months 7–12 | Family PWA; Mumbai, Nashik, Nagpur; dialects; Hindi pack; Year in Review; partnerships                                                                                  | Steady monthly income                                             |
 
 ```
 Set up → Fun core → Family → Pune pilot → Voice & heritage → Care + Wari → Launch → Grow
@@ -349,14 +364,15 @@ wk 1–2    wk 3–6    wk 7–9    wk 10–13      month 4–5         month 5 
 
 ## 10. Money
 
-| Plan | Price (suggestion) | Includes |
-|---|---|---|
-| **Free** | ₹0 | Kodi, quiz, Mehfil Radio |
-| **Family plan** | ₹199 / month | Games with family, Family Pulse, alerts, medicine reminders, SOS |
-| **Abroad plan** | $5 / month | Same as Family plan, for children living abroad |
-| **One-time** | Varies | Life story book, Ovi and Abhang heritage album, time capsule |
+| Plan            | Price (suggestion) | Includes                                                         |
+| --------------- | ------------------ | ---------------------------------------------------------------- |
+| **Free**        | ₹0                 | Kodi, quiz, Mehfil Radio                                         |
+| **Family plan** | ₹199 / month       | Games with family, Family Pulse, alerts, medicine reminders, SOS |
+| **Abroad plan** | $5 / month         | Same as Family plan, for children living abroad                  |
+| **One-time**    | Varies             | Life story book, Ovi and Abhang heritage album, time capsule     |
 
 **Partners:**
+
 - Jyeshtha Nagrik Sangh groups and housing societies (group plans)
 - Senior homes
 - Company charity budgets (CSR) and NGOs, paying for elders who can't
@@ -403,6 +419,7 @@ wk 1–2    wk 3–6    wk 7–9    wk 10–13      month 4–5         month 5 
 ## 14. Next step
 
 **Stage 0 (weeks 1–2):**
+
 1. Rename the folder to `mehfil`, run `git init`, and commit the current Python code as a reference.
 2. Create the TypeScript project (`server/`, `api/`) using BillBol's setup: Express 5, Mongoose, Zod, Jest, ESLint, Vercel entry.
 3. Copy and adapt from BillBol: `sarvam.ts`, `claude.ts`, `phonetic.ts`, `cronAuth`, `rateLimit`, `errorHandler`, `env.ts`, `db.ts`.

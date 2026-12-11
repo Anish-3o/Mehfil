@@ -1,0 +1,62 @@
+import 'dotenv/config';
+import { z } from 'zod';
+
+// An empty value in .env ("KEY=") counts as "not set".
+const optional = <T extends z.ZodTypeAny>(schema: T) =>
+  z.preprocess((v) => (v === '' ? undefined : v), schema.optional());
+
+// Every environment variable the API needs, validated once at startup.
+// If something is wrong, the server refuses to start with a clear message.
+const envSchema = z.object({
+  // On Vercel (which sets VERCEL=1) the default is production.
+  NODE_ENV: z
+    .enum(['development', 'test', 'production'])
+    .default(process.env.VERCEL ? 'production' : 'development'),
+  PORT: z.coerce.number().int().positive().default(4000),
+  MONGO_URI: z.string().min(1).default('mongodb://localhost:27017/mehfil'),
+
+  // WhatsApp Cloud API. Optional so the server (and tests) can start without them;
+  // the WhatsApp service answers 503 "not set up" when they are missing.
+  WHATSAPP_TOKEN: optional(z.string().min(1)),
+  PHONE_NUMBER_ID: optional(z.string().regex(/^\d+$/, 'must be digits only')),
+  VERIFY_TOKEN: optional(z.string().min(1)),
+  APP_SECRET: optional(z.string().min(1)),
+  GRAPH_API_VERSION: z
+    .string()
+    .regex(/^v\d+\.\d+$/)
+    .default('v23.0'),
+  // Lets you test the webhook locally with hand-made requests. Never honoured in production.
+  SKIP_SIGNATURE_CHECK: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
+
+  // Anthropic API key. Optional: without it the server runs, and replies say AI is not set up.
+  LLM_API_KEY: optional(z.string().min(1)),
+  CLAUDE_MODEL: z.string().min(1).default('claude-opus-5-5'),
+  // Sarvam AI: speech-to-text and voice for Indian languages (same as BillBol).
+  SARVAM_API_KEY: optional(z.string().min(1)),
+  SARVAM_SPEAKER: z.preprocess(
+    (v) => (v === '' ? undefined : v),
+    z
+      .string()
+      .regex(/^[a-z_]+$/)
+      .default('shubh'),
+  ),
+
+  // Language used until onboarding (Stage 1) lets each person choose.
+  DEFAULT_LANGUAGE: z.enum(['mr', 'hi', 'en']).default('mr'),
+});
+
+const parsed = envSchema.safeParse(process.env);
+
+if (!parsed.success) {
+  console.error('❌ Invalid environment variables:', parsed.error.flatten().fieldErrors);
+  process.exit(1);
+}
+
+export const env = parsed.data;
+
+// The signature check can only be skipped outside production, whatever the env says.
+export const shouldCheckSignature = (): boolean =>
+  env.NODE_ENV === 'production' || !env.SKIP_SIGNATURE_CHECK;

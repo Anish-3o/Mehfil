@@ -1,0 +1,20 @@
+{
+  "name": "mehfil",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mehfil - a happy WhatsApp club for India's elders and their families",
+  "scripts": {
+    "setup": "npm install && npm install --prefix server",
+    "dev": "npm run dev --prefix server",
+    "lint": "npm run lint --prefix server",
+    "typecheck": "npm run typecheck --prefix server",
+    "test": "npm test --prefix server",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

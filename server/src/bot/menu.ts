@@ -4,42 +4,52 @@ import {
   LANGUAGES,
   t,
   type Language,
+  type MessageKey,
 } from '../i18n/messages';
 import type { UserDoc } from '../models/User';
 import type { Reply } from './reply';
 
+// WhatsApp lists hold at most 10 rows, so the main menu has the daily things (games,
+// family) and "More" has the rest.
+
+const row = (
+  id: string,
+  title: MessageKey,
+  description: MessageKey | null,
+  language: Language,
+) => ({
+  id: `cmd:${id}`,
+  title: t(language, title),
+  ...(description ? { description: t(language, description) } : {}),
+});
+
 export function menuReply(user: UserDoc, language: Language): Reply {
   const rows = [
-    { id: 'cmd:kodi', title: t(language, 'menuKodi'), description: t(language, 'menuKodiDesc') },
-    { id: 'cmd:mhani', title: t(language, 'menuMhani'), description: t(language, 'menuMhaniDesc') },
-    {
-      id: 'cmd:antakshari',
-      title: t(language, 'menuAntakshari'),
-      description: t(language, 'menuAntakshariDesc'),
-    },
-    {
-      id: 'cmd:ukhane',
-      title: t(language, 'menuUkhane'),
-      description: t(language, 'menuUkhaneDesc'),
-    },
-    {
-      id: 'cmd:tambola',
-      title: t(language, 'menuTambola'),
-      description: t(language, 'menuTambolaDesc'),
-    },
-    // Adding a parent is for family members; it would only confuse an elder's menu.
-    ...(user.role === 'family'
-      ? [{ id: 'cmd:add', title: t(language, 'menuAdd'), description: t(language, 'menuAddDesc') }]
+    row('kodi', 'menuKodi', 'menuKodiDesc', language),
+    row('mhani', 'menuMhani', 'menuMhaniDesc', language),
+    row('antakshari', 'menuAntakshari', 'menuAntakshariDesc', language),
+    row('ukhane', 'menuUkhane', 'menuUkhaneDesc', language),
+    row('tambola', 'menuTambola', 'menuTambolaDesc', language),
+    row('message', 'menuMessage', 'menuMessageDesc', language),
+    row('points', 'menuPoints', 'menuPointsDesc', language),
+    // The family question is answered by elders.
+    ...(user.role === 'elder'
+      ? [row('question', 'menuQuestion', 'menuQuestionDesc', language)]
       : []),
-    {
-      id: 'cmd:family',
-      title: t(language, 'menuFamily'),
-      description: t(language, 'menuFamilyDesc'),
-    },
-    { id: 'cmd:language', title: t(language, 'menuLanguage') },
-    { id: 'cmd:help', title: t(language, 'menuHelp') },
+    row('more', 'menuMore', 'menuMoreDesc', language),
   ];
   return { text: t(language, 'menuBody'), list: { button: t(language, 'menuButton'), rows } };
+}
+
+export function moreReply(user: UserDoc, language: Language): Reply {
+  const rows = [
+    row('family', 'menuFamily', 'menuFamilyDesc', language),
+    // Adding a parent is for family members; it would only confuse an elder's menu.
+    ...(user.role === 'family' ? [row('add', 'menuAdd', 'menuAddDesc', language)] : []),
+    row('language', 'menuLanguage', null, language),
+    row('help', 'menuHelp', null, language),
+  ];
+  return { text: t(language, 'moreBody'), list: { button: t(language, 'menuButton'), rows } };
 }
 
 /** Language choice, labelled in each language's own script. */

@@ -169,6 +169,31 @@ const MESSAGES = {
     hi: 'टिकट लें, नंबर सुनें, दावा करें',
     en: 'Get a ticket, hear numbers, claim prizes',
   },
+  menuMessage: { mr: '💌 कुटुंबाला संदेश', hi: '💌 परिवार को संदेश', en: '💌 Message family' },
+  menuMessageDesc: {
+    mr: 'लिहून किंवा बोलून संदेश पाठवा',
+    hi: 'लिखकर या बोलकर संदेश भेजें',
+    en: 'Send a typed or voice message',
+  },
+  menuPoints: { mr: '🏆 कुटुंबाचे गुण', hi: '🏆 परिवार के अंक', en: '🏆 Family points' },
+  menuPointsDesc: {
+    mr: 'या आठवड्यात कोण पुढे?',
+    hi: 'इस हफ़्ते कौन आगे?',
+    en: "Who's ahead this week?",
+  },
+  menuQuestion: { mr: '🗣️ आठवण सांगा', hi: '🗣️ याद सुनाइए', en: '🗣️ Share a memory' },
+  menuQuestionDesc: {
+    mr: 'एका प्रश्नाचं उत्तर कुटुंबाला पाठवा',
+    hi: 'एक सवाल का जवाब परिवार को भेजें',
+    en: 'Answer a question for your family',
+  },
+  menuMore: { mr: '⚙️ आणखी', hi: '⚙️ और', en: '⚙️ More' },
+  menuMoreDesc: {
+    mr: 'कुटुंब कोड, भाषा, मदत',
+    hi: 'परिवार कोड, भाषा, मदद',
+    en: 'Family code, language, help',
+  },
+  moreBody: { mr: 'आणखी पर्याय:', hi: 'और विकल्प:', en: 'More options:' },
   menuAdd: { mr: '👵 आई/बाबांना जोडा', hi: '👵 माता/पिता को जोड़ें', en: '👵 Add a parent' },
   menuAddDesc: {
     mr: 'कुटुंबात ज्येष्ठ व्यक्ती जोडा',
@@ -184,9 +209,9 @@ const MESSAGES = {
   menuLanguage: { mr: '🌐 भाषा बदला', hi: '🌐 भाषा बदलें', en: '🌐 Change language' },
   menuHelp: { mr: '❓ मदत', hi: '❓ मदद', en: '❓ Help' },
   help: {
-    mr: 'कसं वापरायचं:\n💬 काहीही लिहा किंवा बोला — गप्पा मारूया\n🪷 "कोडे" — एक कोडं\n📜 "म्हण" — म्हण पूर्ण करा\n🎵 "अंताक्षरी" — गाण्यांचा खेळ\n💍 "उखाणा" — उखाणा घ्या\n🎱 "तंबोला" — तंबोला खेळा\n📋 "मेनू" — सगळे पर्याय\n👪 "कोड" — कुटुंबाचा कोड\n🌐 "भाषा" — भाषा बदला\n🗑️ "माहिती पुसा" — सगळी माहिती पुसा',
-    hi: 'कैसे इस्तेमाल करें:\n💬 कुछ भी लिखें या बोलें — बातें करेंगे\n🪷 "पहेली" — एक पहेली\n📜 "कहावत" — कहावत पूरी करें\n🎵 "अंताक्षरी" — गानों का खेल\n💍 "उखाणा" — नाम वाली तुकबंदी\n🎱 "तंबोला" — तंबोला खेलें\n📋 "मेनू" — सारे विकल्प\n👪 "कोड" — परिवार का कोड\n🌐 "भाषा" — भाषा बदलें\n🗑️ "डेटा हटाओ" — सारी जानकारी मिटाएँ',
-    en: 'How to use Mehfil:\n💬 Type or say anything — let\'s chat\n🪷 "riddle" — a riddle\n📜 "proverb" — finish a proverb\n🎵 "antakshari" — the song game\n💍 "ukhana" — a rhyming name couplet\n🎱 "tambola" — play Tambola\n📋 "menu" — all options\n👪 "code" — your family code\n🌐 "language" — change language\n🗑️ "delete my data" — erase everything',
+    mr: 'कसं वापरायचं:\n💬 काहीही लिहा किंवा बोला — गप्पा मारूया\n🪷 "कोडे" — एक कोडं\n📜 "म्हण" — म्हण पूर्ण करा\n🎵 "अंताक्षरी" — गाण्यांचा खेळ\n💍 "उखाणा" — उखाणा घ्या\n🎱 "तंबोला" — तंबोला खेळा\n💌 "संदेश" — कुटुंबाला संदेश\n🏆 "गुण" — कुटुंबाचे गुण\n🆘 "वाचवा" — कुटुंबाला लगेच कळवा\n📋 "मेनू" — सगळे पर्याय\n👪 "कोड" — कुटुंबाचा कोड\n🌐 "भाषा" — भाषा बदला\n🗑️ "माहिती पुसा" — सगळी माहिती पुसा',
+    hi: 'कैसे इस्तेमाल करें:\n💬 कुछ भी लिखें या बोलें — बातें करेंगे\n🪷 "पहेली" — एक पहेली\n📜 "कहावत" — कहावत पूरी करें\n🎵 "अंताक्षरी" — गानों का खेल\n💍 "उखाणा" — नाम वाली तुकबंदी\n🎱 "तंबोला" — तंबोला खेलें\n💌 "संदेश" — परिवार को संदेश\n🏆 "अंक" — परिवार के अंक\n🆘 "बचाओ" — परिवार को तुरंत खबर\n📋 "मेनू" — सारे विकल्प\n👪 "कोड" — परिवार का कोड\n🌐 "भाषा" — भाषा बदलें\n🗑️ "डेटा हटाओ" — सारी जानकारी मिटाएँ',
+    en: 'How to use Mehfil:\n💬 Type or say anything — let\'s chat\n🪷 "riddle" — a riddle\n📜 "proverb" — finish a proverb\n🎵 "antakshari" — the song game\n💍 "ukhana" — a rhyming name couplet\n🎱 "tambola" — play Tambola\n💌 "message" — message your family\n🏆 "points" — family points\n🆘 "SOS" — alert your family at once\n📋 "menu" — all options\n👪 "code" — your family code\n🌐 "language" — change language\n🗑️ "delete my data" — erase everything',
   },
 
   // --- games ---
@@ -359,6 +384,148 @@ const MESSAGES = {
   btnTicket: { mr: 'माझं तिकीट', hi: 'मेरा टिकट', en: 'My ticket' },
 
   btnReveal: { mr: 'उत्तर सांगा', hi: 'जवाब बताओ', en: 'Show answer' },
+
+  // --- family (Stage 2) ---
+  you: { mr: 'तुम्ही', hi: 'आप', en: 'you' },
+  pulseTitle: {
+    mr: '🌙 आजची मैफल: {elder}',
+    hi: '🌙 आज की महफ़िल: {elder}',
+    en: "🌙 {elder}'s day on Mehfil",
+  },
+  pulseOk: { mr: 'सगळं छान', hi: 'सब बढ़िया', en: 'All good' },
+  pulseQuiet: {
+    mr: 'आज संदेश आला नाही',
+    hi: 'आज कोई संदेश नहीं आया',
+    en: 'No message today',
+  },
+  pulseLow: { mr: 'आज थोडं उदास वाटलं', hi: 'आज थोड़े उदास लगे', en: 'Seemed a bit low today' },
+  pulseConcern: {
+    mr: 'काहीतरी काळजीचं बोलणं झालं, एक फोन करा',
+    hi: 'कुछ चिंता की बात हुई, एक फ़ोन कर लें',
+    en: 'Mentioned a worry, please give a call',
+  },
+  pulseSilent: {
+    mr: '२ दिवस संदेश नाही, एक फोन करा',
+    hi: '2 दिन से संदेश नहीं, एक फ़ोन कर लें',
+    en: 'No message for 2 days, please give a call',
+  },
+  pulseActivity: {
+    mr: '💬 {chats} गप्पा · 🎮 {games} खेळ · ⭐ {points} गुण',
+    hi: '💬 {chats} बातें · 🎮 {games} खेल · ⭐ {points} अंक',
+    en: '💬 {chats} chats · 🎮 {games} games · ⭐ {points} points',
+  },
+  pulseMood: { mr: '🙂 मूड: {mood}', hi: '🙂 मूड: {mood}', en: '🙂 Mood: {mood}' },
+  moodGood: { mr: 'आनंदी', hi: 'खुश', en: 'happy' },
+  moodOkay: { mr: 'ठीक', hi: 'ठीक', en: 'okay' },
+  moodLow: { mr: 'उदास', hi: 'उदास', en: 'low' },
+  pulseNotes: { mr: '📝 {notes}', hi: '📝 {notes}', en: '📝 {notes}' },
+  pulseSummary: {
+    mr: '{elder} यांचा आजचा दिवस: {status}',
+    hi: '{elder} का आज का दिन: {status}',
+    en: "{elder}'s day: {status}",
+  },
+  btnGoodnight: { mr: '💌 शुभ रात्री पाठवा', hi: '💌 शुभ रात्रि भेजें', en: '💌 Send good night' },
+  btnReplyTo: { mr: '💌 उत्तर द्या', hi: '💌 जवाब दें', en: '💌 Reply' },
+  btnCancel: { mr: 'रद्द करा', hi: 'रद्द करें', en: 'Cancel' },
+
+  relayAsk: {
+    mr: '💌 {names} यांच्यासाठी तुमचा संदेश आता लिहा, किंवा व्हॉइस नोट पाठवा. मी तो पोहोचवेन.',
+    hi: '💌 {names} के लिए अपना संदेश अभी लिखें, या वॉइस नोट भेजें। संदेश उन तक पहुँचा दिया जाएगा।',
+    en: "💌 Type your message for {names} now, or send a voice note. I'll pass it on.",
+  },
+  relayNoOne: {
+    mr: 'कुटुंबातलं अजून कोणी मैफलमध्ये नाही. "कोड" पाठवा आणि तो कोड कुटुंबाला द्या.',
+    hi: 'परिवार से अभी कोई महफ़िल में नहीं है। "कोड" भेजें और वह कोड परिवार को दें।',
+    en: 'Nobody from your family is on Mehfil yet. Send "code" and share it with them.',
+  },
+  relayMessage: {
+    mr: '💌 {from} यांचा संदेश:\n\n{text}',
+    hi: '💌 {from} का संदेश:\n\n{text}',
+    en: '💌 A message from {from}:\n\n{text}',
+  },
+  relaySummary: {
+    mr: '{from} यांचा संदेश: {text}',
+    hi: '{from} का संदेश: {text}',
+    en: 'A message from {from}: {text}',
+  },
+  relaySent: {
+    mr: '✅ {names} यांना संदेश पाठवला.',
+    hi: '✅ {names} को संदेश भेज दिया।',
+    en: '✅ Sent to {names}.',
+  },
+  relayMissed: {
+    mr: '{names} यांनी एका दिवसात मैफलला संदेश पाठवलेला नाही, त्यामुळे WhatsApp आत्ता संदेश पोहोचवू देत नाही. कृपया त्यांना फोन करा.',
+    hi: '{names} ने एक दिन से महफ़िल को संदेश नहीं भेजा, इसलिए WhatsApp अभी संदेश पहुँचाने नहीं देता। कृपया उन्हें फ़ोन करें।',
+    en: "{names} hasn't written to Mehfil in the last day, so WhatsApp won't let me pass it on yet. Please give them a call.",
+  },
+  relayCancelled: {
+    mr: 'ठीक आहे, संदेश रद्द केला.',
+    hi: 'ठीक है, संदेश रद्द किया।',
+    en: 'Okay, message cancelled.',
+  },
+
+  questionAsk: {
+    mr: '🗣️ या आठवड्याचा प्रश्न:\n\n{question}\n\nउत्तर व्हॉइस नोटमध्ये सांगा किंवा लिहा. तुमचं उत्तर कुटुंबाला पाठवू ❤️',
+    hi: '🗣️ इस हफ़्ते का सवाल:\n\n{question}\n\nजवाब वॉइस नोट में बताइए या लिखिए। आपका जवाब परिवार को भेजेंगे ❤️',
+    en: "🗣️ This week's question:\n\n{question}\n\nAnswer with a voice note or type it. We'll share your answer with your family ❤️",
+  },
+  questionForFamily: {
+    mr: 'दर रविवारी {elders} यांना एक प्रश्न जातो (उदा. "तुमची पहिली नोकरी कोणती?"). त्यांचं उत्तर, आवाजासकट, इथे तुम्हाला मिळेल.',
+    hi: 'हर रविवार {elders} को एक सवाल जाता है (जैसे "आपकी पहली नौकरी कौन सी थी?")। उनका जवाब, आवाज़ के साथ, यहाँ आपको मिलेगा।',
+    en: 'Every Sunday {elders} get a question (like "What was your first job?"). Their answer, in their own voice, comes to you here.',
+  },
+  answerThanks: {
+    mr: 'किती छान आठवण! ❤️ तुमचं उत्तर कुटुंबाला पाठवलं.',
+    hi: 'कितनी प्यारी याद! ❤️ आपका जवाब परिवार को भेज दिया।',
+    en: 'What a lovely memory! ❤️ Your answer has been shared with your family.',
+  },
+  answerThanksAlone: {
+    mr: 'किती छान आठवण! ❤️ ती जपून ठेवली आहे. कुटुंब मैफलमध्ये आलं की त्यांनाही अशा आठवणी मिळतील.',
+    hi: 'कितनी प्यारी याद! ❤️ इसे सँभालकर रखा है। परिवार महफ़िल में आएगा तो उन्हें भी ऐसी यादें मिलेंगी।',
+    en: 'What a lovely memory! ❤️ It is saved. When your family joins Mehfil, they will get memories like this.',
+  },
+  storyShared: {
+    mr: '🗣️ {elder} यांची आठवण\n\nप्रश्न: {question}\n\n{answer}',
+    hi: '🗣️ {elder} की याद\n\nसवाल: {question}\n\n{answer}',
+    en: '🗣️ A memory from {elder}\n\nQuestion: {question}\n\n{answer}',
+  },
+  storySummary: {
+    mr: '{elder} यांनी एक आठवण सांगितली आहे. ऐकण्यासाठी उत्तर द्या.',
+    hi: '{elder} ने एक याद सुनाई है। सुनने के लिए जवाब दें।',
+    en: '{elder} shared a memory. Reply to hear it.',
+  },
+
+  leaderboardTitle: {
+    mr: '🏆 या आठवड्याचे गुण',
+    hi: '🏆 इस हफ़्ते के अंक',
+    en: "🏆 This week's points",
+  },
+  leaderboardEmpty: {
+    mr: 'या आठवड्यात अजून कोणी खेळलं नाही. चला, एक कोडं सोडवूया! "कोडे" पाठवा.',
+    hi: 'इस हफ़्ते अभी तक किसी ने नहीं खेला। चलिए, एक पहेली हो जाए! "पहेली" भेजें।',
+    en: 'Nobody has played this week yet. Send "riddle" to start!',
+  },
+
+  sosAlert: {
+    mr: '🚨 {name} यांनी मैफलवर मदत मागितली आहे. कृपया लगेच फोन करा: {phone}',
+    hi: '🚨 {name} ने महफ़िल पर मदद माँगी है। कृपया तुरंत फ़ोन करें: {phone}',
+    en: '🚨 {name} asked for help on Mehfil. Please call them now: {phone}',
+  },
+  sosSent: {
+    mr: '🚨 कुटुंबातल्या {count} जणांना लगेच कळवलं आहे. खूप गरज असेल तर 112 ला फोन करा.',
+    hi: '🚨 परिवार के {count} लोगों को तुरंत खबर कर दी है। बहुत ज़रूरत हो तो 112 पर फ़ोन करें।',
+    en: '🚨 I have alerted {count} people in your family. If it is serious, call 112 now.',
+  },
+  sosNotReached: {
+    mr: '🚨 कुटुंबाला आत्ता संदेश पोहोचवता आला नाही. कृपया 112 ला किंवा घरच्यांना थेट फोन करा.',
+    hi: '🚨 परिवार तक अभी संदेश नहीं पहुँच पाया। कृपया 112 पर या घरवालों को सीधे फ़ोन करें।',
+    en: "🚨 I couldn't reach your family just now. Please call 112 or your family directly.",
+  },
+  sosNoFamily: {
+    mr: '🚨 कृपया लगेच 112 ला फोन करा. (कुटुंबाला जोडलं तर पुढच्या वेळी त्यांनाही कळवेन.)',
+    hi: '🚨 कृपया तुरंत 112 पर फ़ोन करें। (परिवार को जोड़ेंगे तो अगली बार उन्हें भी खबर दी जाएगी।)',
+    en: '🚨 Please call 112 right away. (Add your family, and next time I will alert them too.)',
+  },
 
   // --- delete my data ---
   deleteConfirm: {

@@ -49,6 +49,17 @@ const envSchema = z.object({
   // The bot's own WhatsApp number (country code + number, digits only). Optional: used for
   // the wa.me link a family member forwards to their parent.
   BOT_PHONE_NUMBER: optional(z.string().regex(/^\d{10,15}$/, 'digits only, with country code')),
+
+  // Scheduled jobs (Family Pulse, weekly question) call /api/cron/* with
+  // "Authorization: Bearer <CRON_SECRET>". Vercel Cron sends it for you. Unset = cron disabled.
+  CRON_SECRET: optional(z.string().min(16, 'use at least 16 random characters')),
+  // Messages the bot starts outside WhatsApp's 24-hour window need Meta-approved templates
+  // (see README, "Templates"). Leave false until mehfil_update and mehfil_alert are approved;
+  // until then such messages are skipped.
+  USE_TEMPLATES: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
 });
 
 const parsed = envSchema.safeParse(process.env);

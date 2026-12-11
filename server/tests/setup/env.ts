@@ -11,3 +11,4 @@ process.env.LLM_API_KEY = 'test-llm-key';
 process.env.CLAUDE_MODEL = 'claude-opus-5-5';
 process.env.SARVAM_API_KEY = 'test-sarvam-key';
 process.env.DEFAULT_LANGUAGE = 'mr';
+process.env.CRON_SECRET = 'test-cron-secret-0123456789';

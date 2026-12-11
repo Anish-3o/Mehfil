@@ -93,7 +93,8 @@ describe('families', () => {
     const child = await userOf(CHILD);
     const family = await Family.findById(child.familyId).orFail();
     expect(added[0].text).toContain(family.code);
-    expect(added[1].ids).toContain('cmd:add');
+    expect(added[1].ids).toContain('cmd:message');
+    expect((await say(CHILD, 'आणखी'))[0].ids).toContain('cmd:add'); // in "More"
 
     const invited = await userOf(ELDER);
     expect(invited).toMatchObject({

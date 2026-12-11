@@ -88,6 +88,38 @@ export async function sendButtons(
   });
 }
 
+/**
+ * An approved template message: the only way to message someone who has not written to us
+ * in the last 24 hours. Parameters fill {{1}}, {{2}}… in the template body. WhatsApp refuses
+ * line breaks and tabs in parameters, so they are flattened here.
+ */
+export async function sendTemplate(
+  to: string,
+  name: string,
+  languageCode: string,
+  params: string[],
+): Promise<void> {
+  await send(to, {
+    type: 'template',
+    template: {
+      name,
+      language: { code: languageCode },
+      components: [
+        {
+          type: 'body',
+          parameters: params.map((p) => ({
+            type: 'text',
+            text: p
+              .replace(/\s*\n\s*/g, ' · ')
+              .replace(/\s{4,}/g, ' ')
+              .slice(0, 700),
+          })),
+        },
+      ],
+    },
+  });
+}
+
 /** A menu with up to 10 rows, opened by tapping `buttonLabel`. */
 export async function sendList(
   to: string,

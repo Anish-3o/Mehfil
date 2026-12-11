@@ -7,6 +7,7 @@ import {
   sendAudio,
   sendButtons,
   sendList,
+  sendTemplate,
   sendText,
 } from '../../src/whatsapp/client';
 
@@ -36,15 +37,16 @@ export function useConversationMocks(): void {
 }
 
 export interface Sent {
-  kind: 'text' | 'buttons' | 'list' | 'audio';
+  kind: 'text' | 'buttons' | 'list' | 'audio' | 'template';
   to: string;
+  /** For a template: its parameters, joined with " | ". */
   text: string;
-  /** Button or list-row ids. */
+  /** Button or list-row ids; for a template, its name. */
   ids: string[];
 }
 
 /** Everything sent since the last message, in the order it was sent. */
-function outbox(): Sent[] {
+export function outbox(): Sent[] {
   const all: { order: number; sent: Sent }[] = [];
   const add = <A extends unknown[]>(mock: jest.Mock<unknown, A>, toSent: (args: A) => Sent) =>
     mock.mock.calls.forEach((args, i) =>
@@ -80,6 +82,15 @@ function outbox(): Sent[] {
     text: '',
     ids: [],
   }));
+  add(
+    jest.mocked(sendTemplate) as never,
+    ([to, name, , params]: [string, string, string, string[]]) => ({
+      kind: 'template',
+      to,
+      text: params.join(' | '),
+      ids: [name],
+    }),
+  );
   return all.sort((a, b) => a.order - b.order).map((x) => x.sent);
 }
 
@@ -89,6 +100,13 @@ export async function deliver(msg: Parameters<typeof handleMessage>[0]): Promise
   jest.clearAllMocks(); // forget earlier calls; the mocked return values stay
   await handleMessage(msg);
   return outbox();
+}
+
+/** Runs a scheduled job and returns what it sent. */
+export async function runJob<T>(job: () => Promise<T>): Promise<{ result: T; sent: Sent[] }> {
+  jest.clearAllMocks();
+  const result = await job();
+  return { result, sent: outbox() };
 }
 
 export const say = (waId: string, text: string) =>

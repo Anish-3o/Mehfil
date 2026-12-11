@@ -11,6 +11,8 @@ export interface Reply {
   list?: { button: string; rows: { id: string; title: string; description?: string }[] };
   /** Also read this message aloud when the person spoke to us by voice. */
   speak?: boolean;
+  /** A recording to send after the text (a family member's voice message, passed on). */
+  audio?: { data: Buffer; mimeType: string };
 }
 
 /**
@@ -24,7 +26,9 @@ export async function sendReplies(
 ): Promise<void> {
   for (const reply of replies) {
     await sendOne(to, reply);
-    if (voice && reply.speak && isSarvamConfigured()) {
+    if (reply.audio) {
+      await sendAudio(to, reply.audio.data, reply.audio.mimeType);
+    } else if (voice && reply.speak && isSarvamConfigured()) {
       await sendVoice(to, reply.text, voice.language);
     }
   }

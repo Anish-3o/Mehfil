@@ -14,6 +14,8 @@ import type { Reply } from './reply';
 export interface Input {
   text?: string;
   buttonId?: string;
+  /** The recording, when the message was a voice note (passed on in family messages). */
+  voice?: { data: Buffer; mimeType: string };
 }
 
 const LANGUAGE_WORDS: Record<string, Language> = {

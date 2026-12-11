@@ -4,40 +4,43 @@ import { normalize } from '../domain/matching';
 // A command must be the whole message ("कोडे"), not just appear in it, so ordinary chat
 // ("आज मी कोडे सोडवले") still goes to the friendly chat.
 
-export type Command =
-  | {
-      kind:
-        | 'menu'
-        | 'kodi'
-        | 'mhani'
-        | 'antakshari'
-        | 'ukhane'
-        | 'tambola'
-        | 'family'
-        | 'language'
-        | 'help'
-        | 'delete'
-        | 'add';
-    }
-  | { kind: 'join'; code: string };
-
-const WORDS: Record<Exclude<Command['kind'], 'join'>, string[]> = {
+const WORDS = {
   menu: ['menu', 'मेनू', 'मेन्यू', 'मेनु', 'पर्याय', 'विकल्प', 'options'],
+  more: ['more', 'आणखी', 'आणखी पर्याय', 'और विकल्प'],
   kodi: ['kodi', 'kode', 'कोडे', 'कोडं', 'कोडी', 'riddle', 'paheli', 'पहेली', 'पहेलियां'],
   mhani: ['mhan', 'mhani', 'म्हण', 'म्हणी', 'proverb', 'कहावत', 'कहावतें', 'मुहावरा'],
   antakshari: ['antakshari', 'अंताक्षरी', 'अंत्याक्षरी', 'अन्ताक्षरी', 'अंतक्षरी'],
   ukhane: ['ukhana', 'ukhane', 'उखाणा', 'उखाणे', 'उखाणं', 'उखाना'],
   tambola: ['tambola', 'housie', 'तंबोला', 'तम्बोला', 'हाउजी', 'हौजी'],
+  message: ['message', 'msg', 'संदेश', 'मेसेज', 'संदेश पाठवा', 'संदेश भेजें', 'message family'],
+  points: ['points', 'score', 'leaderboard', 'गुण', 'अंक', 'स्कोर'],
+  question: ['question', 'प्रश्न', 'सवाल', 'आठवण', 'याद'],
+  sos: [
+    'sos',
+    'emergency',
+    'help me',
+    'urgent',
+    'वाचवा',
+    'बचाओ',
+    'मदत करा',
+    'मदद करो',
+    'मदद चाहिए',
+    'इमर्जन्सी',
+    'इमरजेंसी',
+  ],
   family: ['code', 'कोड', 'family', 'family code', 'कुटुंब', 'कुटुंब कोड', 'परिवार', 'परिवार कोड'],
   language: ['language', 'भाषा', 'bhasha'],
   help: ['help', 'मदत', 'मदद', 'सहायता'],
   delete: ['delete my data', 'delete', 'माहिती पुसा', 'डेटा हटाओ', 'डेटा मिटाओ'],
   add: ['add', 'add parent', 'जोडा', 'आई बाबांना जोडा', 'जोड़ें', 'माता पिता को जोड़ें'],
-};
+} satisfies Record<string, string[]>;
+
+export type SimpleCommand = keyof typeof WORDS;
+export type Command = { kind: SimpleCommand } | { kind: 'join'; code: string };
 
 const LOOKUP = new Map(
   Object.entries(WORDS).flatMap(([kind, words]) =>
-    words.map((w) => [normalize(w), kind as Exclude<Command['kind'], 'join'>] as const),
+    words.map((w) => [normalize(w), kind as SimpleCommand] as const),
   ),
 );
 
@@ -48,7 +51,7 @@ const JOIN = /^(?:join|जॉइन|जोईन)\s*([a-z0-9]{4,8})$/i;
 export function matchCommand(text?: string, buttonId?: string): Command | null {
   if (buttonId?.startsWith('cmd:')) {
     const kind = buttonId.slice(4);
-    if (kind in WORDS) return { kind: kind as Exclude<Command['kind'], 'join'> };
+    if (kind in WORDS) return { kind: kind as SimpleCommand };
   }
   if (!text) return null;
 

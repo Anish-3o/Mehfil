@@ -17,34 +17,34 @@ export async function handleMessage(msg: IncomingMessage): Promise<void> {
   if (!(await claimMessage(msg.id))) return; // already answered this one
 
   // Upsert: safe even if two first messages from a new person arrive at the same moment.
+  // lastInboundAt opens WhatsApp's 24-hour window for messages the bot starts (bot/notify.ts).
   const user = await User.findOneAndUpdate(
     { waId: msg.waId },
-    { $setOnInsert: { waId: msg.waId } },
+    { $setOnInsert: { waId: msg.waId }, $set: { lastInboundAt: new Date() } },
     { upsert: true, new: true },
   );
   const language: Language = (user.language as Language | undefined) ?? env.DEFAULT_LANGUAGE;
 
   let text = msg.text;
-  let viaVoice = false;
+  let voice: { data: Buffer; mimeType: string } | undefined;
   if (msg.type === 'audio' && msg.mediaId) {
     if (!isSarvamConfigured()) {
       await sendText(msg.waId, t(language, 'voiceNotSetUp'));
       return;
     }
-    const { data, mimeType } = await downloadMedia(msg.mediaId);
-    text = await transcribe({ audio: data, mimeType, language });
+    voice = await downloadMedia(msg.mediaId);
+    text = await transcribe({ audio: voice.data, mimeType: voice.mimeType, language });
     if (!text) {
       await sendText(msg.waId, t(language, 'didntHear'));
       return;
     }
-    viaVoice = true;
   } else if (msg.type !== 'text') {
     await sendText(msg.waId, t(language, 'unsupported'));
     return;
   }
 
-  const replies = await route(user, { text, buttonId: msg.buttonId });
+  const replies = await route(user, { text, buttonId: msg.buttonId, voice });
   // The language may have just been chosen or changed; speak in the new one.
   const replyLanguage: Language = (user.language as Language | undefined) ?? language;
-  await sendReplies(msg.waId, replies, viaVoice ? { language: replyLanguage } : null);
+  await sendReplies(msg.waId, replies, voice ? { language: replyLanguage } : null);
 }

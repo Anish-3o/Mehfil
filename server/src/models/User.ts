@@ -63,6 +63,22 @@ const userSchema = new Schema(
     // Recently played item ids, so the same riddle does not come back too soon.
     recentItems: { type: [String], default: [] },
     points: { type: Number, default: 0 },
+    // When this person last wrote to us. WhatsApp lets the bot send free messages only
+    // within 24 hours of it; after that, only approved templates (see bot/notify.ts).
+    lastInboundAt: Date,
+    // "Send a message to family": the next message goes to these people (until `until`).
+    relay: {
+      type: new Schema({ to: [String], until: Date }, { _id: false }),
+      default: undefined,
+    },
+    // Elders: this week's family question, waiting for an answer.
+    pendingQuestion: {
+      type: new Schema({ id: String, askedAt: Date }, { _id: false }),
+      default: undefined,
+    },
+    askedQuestions: { type: [String], default: [] },
+    // Elders: when the family last got the evening Family Pulse card about them.
+    lastPulseAt: Date,
     // Set when the person asked to delete their data and must confirm.
     deleteRequestedAt: Date,
   },

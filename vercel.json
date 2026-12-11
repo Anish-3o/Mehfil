@@ -8,5 +8,20 @@
       "maxDuration": 60
     }
   },
-  "rewrites": [{ "source": "/api/(.*)", "destination": "/api" }]
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/evening",
+      "schedule": "0 15 * * *"
+    },
+    {
+      "path": "/api/cron/weekly",
+      "schedule": "30 5 * * 0"
+    }
+  ]
 }

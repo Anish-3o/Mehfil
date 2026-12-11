@@ -1,25 +1,37 @@
 import { env } from '../config/env';
 import { chat } from '../features/chat';
+import { leaderboard } from '../features/family/leaderboard';
+import {
+  answerQuestion,
+  hasPendingQuestion,
+  looksLikeAnswer,
+  questionCommand,
+} from '../features/family/question';
+import { deliverRelay, messageFamily, relayActive, relayButton } from '../features/family/relay';
+import { sendSos } from '../features/family/sos';
 import { gameButton, hasActiveGame, playTurn, startGame } from '../features/games';
 import { t, type Language } from '../i18n/messages';
 import type { UserDoc } from '../models/User';
 import { matchCommand, type Command } from './commands';
 import { askDelete, cancelDelete, confirmDelete } from './deleteData';
 import { familyCodeText, joinFamily } from './family';
-import { languageReply, menuReply } from './menu';
+import { languageReply, menuReply, moreReply } from './menu';
 import { chosenLanguage, onboard, type Input } from './onboarding';
 import type { Reply } from './reply';
 
 /**
  * Decides what to do with one message (already turned into text if it was a voice note).
- * Order matters: delete and setup first, then commands, then game buttons, then a move in
- * the game being played, and finally the friendly chat.
+ * Order matters: delete and setup first, then SOS and other commands, then buttons, then a
+ * message being passed to family, a move in the game being played, an answer to the family
+ * question, and finally the friendly chat.
  */
 export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
   const language: Language = (user.language as Language | undefined) ?? env.DEFAULT_LANGUAGE;
   const command = matchCommand(input.text, input.buttonId);
 
-  // Deleting works at any time, even in the middle of setup.
+  // SOS and deleting work at any time, even in the middle of setup (an invited parent who
+  // has not said yes to the privacy note already has a family to alert).
+  if (command?.kind === 'sos') return sendSos(user, language);
   if (command?.kind === 'delete') return askDelete(user, language);
   if (input.buttonId === 'delete:yes') return (await confirmDelete(user, language)) ?? [];
   if (input.buttonId === 'delete:no') return cancelDelete(user, language);
@@ -47,16 +59,33 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
     return [{ text: t(newLanguage, 'languageChanged') }, menuReply(user, newLanguage)];
   }
 
-  if (command) return runCommand(user, command, language);
-
-  if (input.buttonId) {
-    // An old button (from setup, or a finished game) is not an answer or a chat.
-    return (await gameButton(user, input.buttonId, language)) ?? [menuReply(user, language)];
+  if (command) {
+    // Asking for something else cancels a family message that was about to be written.
+    if (user.relay) {
+      user.set('relay', undefined);
+      await user.save();
+    }
+    return runCommand(user, command, language);
   }
 
-  if (input.text?.trim()) {
-    const turn = hasActiveGame(user) ? playTurn(user, input.text, language) : null;
-    return (await turn) ?? chat(user, input.text, language);
+  if (input.buttonId) {
+    const fromButton =
+      (await relayButton(user, input.buttonId, language)) ??
+      (await gameButton(user, input.buttonId, language));
+    // An old button (from setup, or a finished game) is not an answer or a chat.
+    return fromButton ?? [menuReply(user, language)];
+  }
+
+  const text = input.text?.trim();
+  if (text) {
+    if (relayActive(user)) return deliverRelay(user, { text, voice: input.voice }, language);
+    const turn = hasActiveGame(user) ? playTurn(user, text, language) : null;
+    const played = await turn;
+    if (played) return played;
+    if (hasPendingQuestion(user) && looksLikeAnswer(text, Boolean(input.voice))) {
+      return answerQuestion(user, { text, voice: input.voice }, language);
+    }
+    return chat(user, text, language);
   }
   return [{ text: t(language, 'unsupported') }];
 }
@@ -65,6 +94,14 @@ async function runCommand(user: UserDoc, command: Command, language: Language): 
   switch (command.kind) {
     case 'menu':
       return [menuReply(user, language)];
+    case 'more':
+      return [moreReply(user, language)];
+    case 'message':
+      return messageFamily(user, language);
+    case 'points':
+      return leaderboard(user, language);
+    case 'question':
+      return questionCommand(user, language);
     case 'kodi':
     case 'mhani':
     case 'antakshari':
@@ -89,5 +126,7 @@ async function runCommand(user: UserDoc, command: Command, language: Language): 
     }
     case 'delete':
       return askDelete(user, language);
+    case 'sos':
+      return sendSos(user, language); // handled earlier in route(); here for completeness
   }
 }

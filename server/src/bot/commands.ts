@@ -44,6 +44,8 @@ const WORDS = {
   ],
   capsule: ['time capsule', 'capsule', 'टाइम कॅप्सूल', 'कॅप्सूल', 'टाइम कैप्सूल', 'कैप्सूल'],
   treasure: ['treasure', 'family treasure', 'खजिना', 'खजाना'],
+  radio: ['radio', 'mehfil radio', 'रेडिओ', 'रेडियो', 'मैफल रेडिओ', 'महफिल रेडियो'],
+  farmaish: ['farmaish', 'dedication', 'फर्माईश', 'फर्माइश', 'फरमाइश', 'फ़रमाइश'],
   feedback: ['feedback', 'suggestion', 'अभिप्राय', 'प्रतिक्रिया', 'राय', 'सुझाव', 'सूचना'],
   sos: [
     'sos',

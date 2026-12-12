@@ -61,6 +61,10 @@ const envSchema = z.object({
     .default('false')
     .transform((v) => v === 'true'),
 
+  // Mehfil Radio worker (src/worker/radio.ts): the ffmpeg program that joins the audio.
+  // Not needed on Vercel. Empty = "ffmpeg" on the PATH.
+  FFMPEG_PATH: optional(z.string().min(1)),
+
   // Pilot team: WhatsApp numbers (country code + number, comma-separated) that may ask the bot
   // for the pilot report ("report") and get it every Sunday. Empty = nobody.
   ADMIN_NUMBERS: z

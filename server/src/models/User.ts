@@ -109,7 +109,7 @@ const userSchema = new Schema(
         {
           kind: {
             type: String,
-            enum: ['heritage', 'recipe', 'ask', 'answer', 'capsule', 'cooked'],
+            enum: ['heritage', 'recipe', 'ask', 'answer', 'capsule', 'cooked', 'dedication'],
             required: true,
           },
           step: String,

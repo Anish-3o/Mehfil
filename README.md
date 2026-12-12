@@ -6,7 +6,7 @@ Elders play, share and laugh every day, families feel close, and care happens qu
 - **The full plan:** [MEHFIL_PLAN.md](MEHFIL_PLAN.md)
 - **Old Python code** (Doctor Ki Baat, kept as a reference while porting): [legacy/python/](legacy/python/)
 
-## Status: Stage 4, part A (voice and heritage)
+## Status: Stage 4 done (voice and heritage)
 
 The bot on WhatsApp:
 
@@ -55,9 +55,13 @@ The bot on WhatsApp:
   - ⏳ **Time capsule:** a message for someone in the family, sealed until their next birthday, 1, 5 or
     10 years from now, or a chosen date. They know one is waiting; it opens on the day.
   - Every Wednesday morning elders get a nudge to share one thing (an Ovi, a story, a recipe, an Abhang).
+  - 📻 **Mehfil Radio:** every Sunday each family gets its own show: a spoken welcome, the week's
+    dedications (`फर्माईश`), the family's best recordings (most ❤️ first), each introduced by the radio
+    voice, and a goodbye. `रेडिओ` plays the latest show again. Only the family's own voices are used.
+    The show is made by a separate worker with ffmpeg (see [Mehfil Radio worker](#mehfil-radio-worker)).
 - **Words that always work:** `मेनू` / menu, `कोडे`, `म्हण`, `अंताक्षरी`, `उखाणा`, `तंबोला`,
   `संदेश`, `गुण`, `प्रश्न`, `वाढदिवस`, `आवाज`, `ओवी`, `अभंग`, `गोष्ट`, `कविता`, `रेसिपी`,
-  `सल्ला`, `कॅप्सूल`, `खजिना`, `अभिप्राय`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
+  `सल्ला`, `कॅप्सूल`, `खजिना`, `रेडिओ`, `फर्माईश`, `अभिप्राय`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
   and `माहिती पुसा` / `delete my data` (erases everything after a confirmation).
 
 - **Pilot tools (Stage 3):** a daily activity count per person (no content), a pilot report for the
@@ -65,8 +69,7 @@ The bot on WhatsApp:
   after 1 and 3 weeks, or any time with `अभिप्राय` / `feedback`. The report also shows how many elders
   shared their voice each week (Stage 4's goal). See [Pilot](#pilot).
 
-Next: run the Pune pilot (see [Pilot](#pilot)). Stage 4, part B: Mehfil Radio, the week's best voice
-notes joined into one Sunday show (needs an ffmpeg worker outside Vercel).
+Next: run the Pune pilot (see [Pilot](#pilot)), then Stage 5 (care + Wari).
 
 ## Tech stack
 
@@ -99,7 +102,9 @@ mehfil/
 │   │   │                     tambola), chat (memory + mood), family/ (pulse, relay, question,
 │   │   │                     leaderboard, sos, birthday, inactivity, ukhane votes),
 │   │   │                     pilot/ (activity counts, report, feedback), voice/ (heritage,
-│   │   │                     rasoi, ask, capsule, treasure)
+│   │   │                     rasoi, ask, capsule, treasure), radio/ (weekly show, listen,
+│   │   │                     dedications)
+│   │   ├── worker/radio.ts   the Mehfil Radio worker (runs outside Vercel, with ffmpeg)
 │   │   ├── culture/          riddles, proverbs, songs, ukhane examples, family questions
 │   │   ├── domain/           answer matching, antakshari letters, tambola tickets, pulse colours,
 │   │   │                     birthday dates, capsule dates, quiet-day levels
@@ -107,7 +112,7 @@ mehfil/
 │   │   ├── i18n/             fixed messages in Marathi, Hindi, English
 │   │   ├── models/           User, Family, ChatTurn, GameResult, MoodNote, Story, Alert,
 │   │   │                     Ukhana, FamilyTambola, DailyActivity, Feedback, Keepsake,
-│   │   │                     Recording, Capsule, ProcessedMessage
+│   │   │                     Recording, Capsule, RadioShow, Dedication, ProcessedMessage
 │   │   └── middleware/, utils/
 │   └── tests/
 ├── public/                   placeholder home page
@@ -211,6 +216,23 @@ npm run typecheck
    On the Hobby plan a job may run up to an hour late.
 
 Vercel's free Hobby plan is for non-commercial use only. Move to a paid plan before charging users.
+
+## Mehfil Radio worker
+
+Vercel cannot run ffmpeg, so the weekly show is made by a small worker that runs once a week,
+on Sunday morning before the 11 am family question. It plans each family's show, has Sarvam read the
+spoken lines, joins everything with ffmpeg, and sends the show to the family. Running it twice is safe.
+
+- **On Render or Railway:** create a **cron job** from `server/Dockerfile.radio` (it installs ffmpeg),
+  with the same environment variables as Vercel, on the schedule `30 4 * * 0` (10 am IST, Sundays).
+- **On your own computer:** install ffmpeg (or set `FFMPEG_PATH`), then `cd server && npm run radio`.
+
+A show uses up to 3 dedications and 6 recordings from the last 7 days; each recording is cut after
+3 minutes. A family with nothing new that week gets no show. Without Sarvam the show is the recordings
+alone. The worker prints a summary (shows planned, made, failed, sent). A failed show keeps its error
+in the `radioshows` collection.
+
+The ffmpeg test (`tests/radio.test.ts`) runs only where ffmpeg is installed; elsewhere it is skipped.
 
 ## Pilot
 

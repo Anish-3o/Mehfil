@@ -66,6 +66,8 @@ describe('voice corner', () => {
       'cmd:ask',
       'cmd:capsule',
       'cmd:treasure',
+      'cmd:radio',
+      'cmd:farmaish',
     ]);
   });
 });

@@ -5,6 +5,8 @@ import { GameResult } from '../models/GameResult';
 import { MoodNote } from '../models/MoodNote';
 import { Alert } from '../models/Alert';
 import { Capsule } from '../models/Capsule';
+import { Dedication } from '../models/Dedication';
+import { RadioShow } from '../models/RadioShow';
 import { Keepsake } from '../models/Keepsake';
 import { Recording } from '../models/Recording';
 import { DailyActivity } from '../models/DailyActivity';
@@ -42,13 +44,18 @@ export async function confirmDelete(user: UserDoc, language: Language): Promise<
   // recordings that belong to them.
   const keepsakes = { $or: [{ waId: user.waId }, { askedBy: user.waId }] };
   const capsules = { $or: [{ from: user.waId }, { to: user.waId }] };
+  // Radio shows with their voice in them are removed too (the joined audio cannot be cut).
+  const shows = { 'segments.waId': user.waId };
   const recordingIds = [
     ...(await Keepsake.find(keepsakes).distinct('recordingId')),
     ...(await Capsule.find(capsules).distinct('recordingId')),
+    ...(await RadioShow.find(shows).distinct('recordingId')),
   ].filter(Boolean);
   await Promise.all([
     Keepsake.deleteMany(keepsakes),
     Capsule.deleteMany(capsules),
+    RadioShow.deleteMany(shows),
+    Dedication.deleteMany({ waId: user.waId }),
     Recording.deleteMany({ $or: [{ waId: user.waId }, { _id: { $in: recordingIds } }] }),
     Keepsake.updateMany(
       { $or: [{ hearts: user.waId }, { 'cooks.waId': user.waId }] },

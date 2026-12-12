@@ -1061,6 +1061,70 @@ const MESSAGES = {
   btnRecordNow: { mr: '🎤 आत्ता पाठवते', hi: '🎤 अभी भेजती हूँ', en: '🎤 Record now' },
   btnTreasure: { mr: '🧰 खजिना', hi: '🧰 खज़ाना', en: '🧰 Treasure' },
 
+  // --- Mehfil Radio (Stage 4) ---
+  menuRadio: { mr: '📻 मैफल रेडिओ', hi: '📻 महफ़िल रेडियो', en: '📻 Mehfil Radio' },
+  menuFarmaish: { mr: '💌 रेडिओसाठी फर्माईश', hi: '💌 रेडियो पर फ़रमाइश', en: '💌 Radio dedication' },
+  radioIntro: {
+    mr: 'नमस्कार! मैफल रेडिओवर तुमचं स्वागत. या आठवड्यात तुमच्या कुटुंबाकडून {count} खास आवाज.',
+    hi: 'नमस्ते! महफ़िल रेडियो पर आपका स्वागत है। इस हफ़्ते आपके परिवार से {count} ख़ास आवाज़ें।',
+    en: 'Hello, and welcome to Mehfil Radio! This week, {count} special voices from your family.',
+  },
+  radioDedication: {
+    mr: '{name} यांची फर्माईश.',
+    hi: '{name} की फ़रमाइश।',
+    en: 'A dedication from {name}.',
+  },
+  radioDedicationText: {
+    mr: '{name} यांची फर्माईश: {text}',
+    hi: '{name} की फ़रमाइश: {text}',
+    en: 'A dedication from {name}: {text}',
+  },
+  radioDedicationLabel: {
+    mr: '{name} यांची फर्माईश',
+    hi: '{name} की फ़रमाइश',
+    en: 'Dedication from {name}',
+  },
+  radioItem: {
+    mr: 'आता ऐकूया, {name} यांची {kind}: {title}.',
+    hi: 'अब सुनते हैं, {name} की {kind}: {title}।',
+    en: "Now let's hear {name}'s {kind}: {title}.",
+  },
+  radioOutro: {
+    mr: 'हा होता या आठवड्याचा मैफल रेडिओ. तुमचा आवाज पाठवत राहा. पुढच्या रविवारी पुन्हा भेटू!',
+    hi: 'यह था इस हफ़्ते का महफ़िल रेडियो। अपनी आवाज़ भेजते रहिए। अगले रविवार फिर मिलेंगे!',
+    en: "That was this week's Mehfil Radio. Keep sending your voices. See you next Sunday!",
+  },
+  radioShow: {
+    mr: '📻 तुमच्या कुटुंबाचा या आठवड्याचा मैफल रेडिओ! यात:\n\n{contents}\n\nखालचा ऑडिओ ऐका 🎧',
+    hi: '📻 आपके परिवार का इस हफ़्ते का महफ़िल रेडियो! इसमें:\n\n{contents}\n\nनीचे का ऑडियो सुनिए 🎧',
+    en: "📻 Your family's Mehfil Radio for this week! In it:\n\n{contents}\n\nListen to the audio below 🎧",
+  },
+  radioSummary: {
+    mr: 'तुमच्या कुटुंबाचा या आठवड्याचा मैफल रेडिओ तयार आहे! ऐकायला "रेडिओ" पाठवा.',
+    hi: 'आपके परिवार का इस हफ़्ते का महफ़िल रेडियो तैयार है! सुनने के लिए "रेडियो" भेजें।',
+    en: 'Your family\'s Mehfil Radio for this week is ready! Send "radio" to listen.',
+  },
+  radioNone: {
+    mr: '📻 मैफल रेडिओ दर रविवारी येतो: आठवडाभरातल्या कुटुंबाच्या ओव्या, गोष्टी, रेसिपी आणि फर्माईशी. "ओवी" किंवा "फर्माईश" पाठवून सुरुवात करा!',
+    hi: '📻 महफ़िल रेडियो हर रविवार आता है: हफ़्ते भर के परिवार के गीत, कहानियाँ, रेसिपी और फ़रमाइशें। "कहानी" या "फ़रमाइश" भेजकर शुरू कीजिए!',
+    en: '📻 Mehfil Radio comes every Sunday: the week\'s family songs, stories, recipes and dedications. Send "story" or "dedication" to start!',
+  },
+  radioNoFamily: {
+    mr: 'फर्माईशसाठी कुटुंबातलं कोणीतरी मैफलवर हवं. "कोड" पाठवून कुटुंबाला बोलवा.',
+    hi: 'फ़रमाइश के लिए परिवार का कोई सदस्य महफ़िल पर होना चाहिए। "कोड" भेजकर परिवार को बुलाइए।',
+    en: 'A dedication needs someone from your family on Mehfil. Send "code" to invite them.',
+  },
+  dedicationAsk: {
+    mr: '💌 रविवारच्या मैफल रेडिओसाठी फर्माईश: कोणासाठी आणि का, ते बोलून पाठवा (उदा. "आईच्या ७५ व्या वाढदिवसासाठी!"). कार्यक्रमाच्या सुरुवातीला वाजेल.',
+    hi: '💌 रविवार के महफ़िल रेडियो के लिए फ़रमाइश: किसके लिए और क्यों, बोलकर भेजिए (जैसे "माँ के 75वें जन्मदिन के लिए!")। कार्यक्रम की शुरुआत में बजेगी।',
+    en: '💌 A dedication for Sunday\'s Mehfil Radio: say who it is for, and why (e.g. "For Aai\'s 75th birthday!"). It plays at the start of the show.',
+  },
+  dedicationSaved: {
+    mr: '💌 फर्माईश जपली! रविवारच्या मैफल रेडिओच्या सुरुवातीला वाजेल.',
+    hi: '💌 फ़रमाइश सहेज ली! रविवार के महफ़िल रेडियो की शुरुआत में बजेगी।',
+    en: "💌 Dedication saved! It plays at the start of Sunday's Mehfil Radio.",
+  },
+
   // --- pilot feedback (Stage 3) ---
   menuFeedback: { mr: '📝 तुमचं मत', hi: '📝 आपकी राय', en: '📝 Your feedback' },
   menuFeedbackDesc: {

@@ -21,7 +21,8 @@ export interface VoiceInput {
   photo?: Media;
 }
 
-export type DraftKind = 'heritage' | 'recipe' | 'ask' | 'answer' | 'capsule' | 'cooked';
+export type DraftKind =
+  'heritage' | 'recipe' | 'ask' | 'answer' | 'capsule' | 'cooked' | 'dedication';
 export interface Draft {
   kind: DraftKind;
   step?: string;

@@ -1,0 +1,24 @@
+# Mehfil Radio worker: joins each family's weekly recordings into one show with ffmpeg and
+# sends it (see src/worker/radio.ts). Run it as a weekly cron job, e.g. on Render or Railway:
+#   docker build -f Dockerfile.radio -t mehfil-radio .
+#   docker run --env-file .env mehfil-radio
+# Same settings as the API (.env); FFMPEG_PATH is not needed here (ffmpeg is on the PATH).
+
+# ---- Build stage ----
+FROM node:22-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+# ---- Run stage ----
+FROM node:22-alpine
+RUN apk add --no-cache ffmpeg
+WORKDIR /app
+ENV NODE_ENV=production
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY --from=build /app/dist ./dist
+USER node
+CMD ["node", "dist/worker/radio.js"]

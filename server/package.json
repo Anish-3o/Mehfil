@@ -10,7 +10,8 @@
     "start": "node dist/server.js",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "jest"
+    "test": "jest",
+    "radio": "tsx src/worker/radio.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.9.0",

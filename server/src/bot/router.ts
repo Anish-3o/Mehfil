@@ -25,6 +25,7 @@ import {
   saveFeedbackComment,
 } from '../features/pilot/feedback';
 import { isAdmin, isReportRequest, reportReply } from '../features/pilot/report';
+import { dedicationCommand, radioCommand } from '../features/radio/listen';
 import { continueDraft, draftActive, voiceButton, voiceMenu } from '../features/voice';
 import { askCommand } from '../features/voice/ask';
 import { capsuleCommand } from '../features/voice/capsule';
@@ -165,6 +166,10 @@ async function runCommand(user: UserDoc, command: Command, language: Language): 
       return capsuleCommand(user, language);
     case 'treasure':
       return treasureCommand(user, language);
+    case 'radio':
+      return radioCommand(user, language);
+    case 'farmaish':
+      return dedicationCommand(user, language);
     case 'tambola':
       return tambolaCommand(user, language); // alone, or with the family
     case 'kodi':

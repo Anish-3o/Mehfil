@@ -3,6 +3,7 @@ import { languageOf, notify, tally, type NotifyResult } from '../../bot/notify';
 import { t, type Language, type MessageKey } from '../../i18n/messages';
 import { User, type UserDoc } from '../../models/User';
 import { istDay } from '../../utils/istDate';
+import { finishDedication } from '../radio/listen';
 import { answerButtonTapped, askButton, finishAnswer, finishAsk } from './ask';
 import { capsuleButton, capsuleStep } from './capsule';
 import { clearDraft, draftActive, keepsakeButton, type VoiceInput } from './common';
@@ -29,6 +30,8 @@ export function voiceMenu(user: UserDoc, language: Language): Reply {
     row('ask', user.role === 'elder' ? 'menuAskElder' : 'menuAsk', language),
     row('capsule', 'menuCapsule', language),
     row('treasure', 'menuTreasure', language),
+    row('radio', 'menuRadio', language),
+    row('farmaish', 'menuFarmaish', language),
   ];
   return { text: t(language, 'voiceMenuBody'), list: { button: t(language, 'menuButton'), rows } };
 }
@@ -65,6 +68,7 @@ export function draftWantsVoice(user: UserDoc): boolean {
     kind === 'heritage' ||
     kind === 'answer' ||
     kind === 'cooked' ||
+    kind === 'dedication' ||
     (kind === 'recipe' && step === 'how') ||
     (kind === 'capsule' && step === 'record')
   );
@@ -97,6 +101,8 @@ export async function continueDraft(
       return capsuleStep(user, input, language);
     case 'cooked':
       return finishCooked(user, input, language);
+    case 'dedication':
+      return finishDedication(user, input, language);
   }
 }
 

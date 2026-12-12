@@ -19,6 +19,14 @@ const MEDIA_EXTENSIONS: Record<string, string> = {
   'image/webp': 'webp',
 };
 
+// The terminal chat (npm run chat, src/dev/chat.ts) sends messages here instead of to Meta.
+// Only that script turns it on; the live bot never does.
+export type LocalOutbox = (to: string, message: Record<string, unknown>) => void;
+let localOutbox: LocalOutbox | null = null;
+export function useLocalOutbox(outbox: LocalOutbox | null): void {
+  localOutbox = outbox;
+}
+
 export const isWhatsAppConfigured = (): boolean =>
   Boolean(env.WHATSAPP_TOKEN && env.PHONE_NUMBER_ID);
 
@@ -51,6 +59,10 @@ async function graph(path: string, init: RequestInit = {}): Promise<Response> {
 }
 
 async function send(to: string, message: Record<string, unknown>): Promise<void> {
+  if (localOutbox) {
+    localOutbox(to, message);
+    return;
+  }
   const { phoneNumberId } = config();
   await graph(`${phoneNumberId}/messages`, {
     method: 'POST',
@@ -154,6 +166,7 @@ export async function sendList(
 }
 
 export async function uploadMedia(data: Buffer, mimeType: string): Promise<string> {
+  if (localOutbox) return 'local-media';
   const { phoneNumberId } = config();
   const base = mimeType.split(';')[0].trim();
   const form = new FormData();

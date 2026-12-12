@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "radio": "tsx src/worker/radio.ts"
+    "radio": "tsx src/worker/radio.ts",
+    "chat": "tsx src/dev/chat.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.9.0",

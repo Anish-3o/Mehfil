@@ -92,13 +92,17 @@ The bot on WhatsApp:
 - **🪔 Festivals (Stage 6):** on Makar Sankranti, Gudi Padwa, Ashadhi Ekadashi, Ganeshotsav and Diwali,
   everyone gets a greeting with something to do together (an ukhana, a recipe, an Abhang or aarti, the
   Wari, a wish to send). Dates for 2027–2028 are in `server/src/culture/festivals.ts`; add each new year.
+- **🎉 Year in Review (Stage 7):** `वर्ष` / `year` (in More from December to mid-January) shows the
+  family's year on Mehfil: games and the champion, the best ukhana, the most-loved recording, memories,
+  Mehfil Radio, Wari kilometres and yoga. Everyone gets it on the morning of 31 December. Health details
+  are left out.
 - **🔒 Privacy:** `गोपनीयता` / `privacy` (also in More, and allowed before agreeing during setup) gives a
   plain-words summary and a link to the full policy (`PUBLIC_URL/privacy`). Public pages: `/privacy`
   and `/terms` (with the refund policy Razorpay asks for).
 - **Daily AI limit:** after `DAILY_AI_LIMIT` chat replies in a day (80), Mehfil suggests a game instead.
 - **Words that always work:** `मेनू` / menu, `कोडे`, `म्हण`, `अंताक्षरी`, `उखाणा`, `तंबोला`,
   `संदेश`, `गुण`, `प्रश्न`, `वाढदिवस`, `आवाज`, `ओवी`, `अभंग`, `गोष्ट`, `कविता`, `रेसिपी`,
-  `सल्ला`, `कॅप्सूल`, `खजिना`, `रेडिओ`, `फर्माईश`, `तब्येत`, `औषध`, `घेतली`, `डॉक्टर`, `वारी`, `योग`, `खरं की फसवं?`, `प्लॅन`, `गोपनीयता`, `अभिप्राय`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
+  `सल्ला`, `कॅप्सूल`, `खजिना`, `रेडिओ`, `फर्माईश`, `तब्येत`, `औषध`, `घेतली`, `डॉक्टर`, `वारी`, `योग`, `खरं की फसवं?`, `प्लॅन`, `वर्ष`, `गोपनीयता`, `अभिप्राय`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
   and `माहिती पुसा` / `delete my data` (erases everything after a confirmation).
 
 - **Pilot tools (Stage 3):** a daily activity count per person (no content), a pilot report for the
@@ -106,7 +110,7 @@ The bot on WhatsApp:
   after 1 and 3 weeks, or any time with `अभिप्राय` / `feedback`. The report also shows how many elders
   shared their voice each week (Stage 4's goal). See [Pilot](#pilot).
 
-Next: the Pune pilot (see [Pilot](#pilot)) and the [launch checklist](#launch-checklist). Stage 7 (grow) comes after.
+Next: the Pune pilot (see [Pilot](#pilot)) and the [launch checklist](#launch-checklist). Stage 7 (grow) has begun with Year in Review.
 
 ## Tech stack
 

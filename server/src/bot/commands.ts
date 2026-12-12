@@ -46,6 +46,7 @@ const WORDS = {
   treasure: ['treasure', 'family treasure', 'खजिना', 'खजाना'],
   radio: ['radio', 'mehfil radio', 'रेडिओ', 'रेडियो', 'मैफल रेडिओ', 'महफिल रेडियो'],
   farmaish: ['farmaish', 'dedication', 'फर्माईश', 'फर्माइश', 'फरमाइश', 'फ़रमाइश'],
+  year: ['year', 'year in review', 'my year', 'वर्ष', 'वर्षाचा आढावा', 'साल', 'साल की झलक'],
   privacy: ['privacy', 'privacy policy', 'terms', 'गोपनीयता', 'प्रायव्हसी', 'प्राइवेसी'],
   plan: [
     'plan',

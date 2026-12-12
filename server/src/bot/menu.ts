@@ -8,6 +8,7 @@ import {
   type MessageKey,
 } from '../i18n/messages';
 import type { UserDoc } from '../models/User';
+import { istDay } from '../utils/istDate';
 import type { Reply } from './reply';
 
 // WhatsApp lists hold at most 10 rows, so the main menu has the daily things (games,
@@ -49,6 +50,8 @@ export function moreReply(user: UserDoc, language: Language): Reply {
     // Adding a parent is for family members; it would only confuse an elder's menu.
     ...(user.role === 'family' ? [row('add', 'menuAdd', 'menuAddDesc', language)] : []),
     row('birthday', 'menuBirthday', 'menuBirthdayDesc', language),
+    // Year in Review, from December to mid-January.
+    ...(yearReviewSeason() ? [row('year', 'menuYear', 'menuYearDesc', language)] : []),
     row('care', 'menuCare', 'menuCareDesc', language),
     // The Family plan, once payments are switched on.
     ...(env.BILLING_ENABLED ? [row('plan', 'menuPlan', 'menuPlanDesc', language)] : []),
@@ -58,6 +61,11 @@ export function moreReply(user: UserDoc, language: Language): Reply {
     row('help', 'menuHelp', null, language),
   ];
   return { text: t(language, 'moreBody'), list: { button: t(language, 'menuButton'), rows } };
+}
+
+function yearReviewSeason(now = Date.now()): boolean {
+  const day = istDay(now);
+  return day.month === 12 || (day.month === 1 && day.day <= 15);
 }
 
 /** "गोपनीयता": what is kept and who sees it, in plain words, with a link to the full policy. */

@@ -100,6 +100,8 @@ const userSchema = new Schema(
     dailyRiddleOn: String,
     // IST day this person last got a festival greeting (culture/festivals.ts).
     festivalOn: String,
+    // The year whose Year in Review this person got on 31 December.
+    yearReviewFor: Number,
     // Elders: how far the "no message for days" alerts to family have gone (0, 1 or 2; see
     // domain/inactivity.ts). Back to 0 when they write again.
     inactivityLevel: { type: Number, default: 0 },

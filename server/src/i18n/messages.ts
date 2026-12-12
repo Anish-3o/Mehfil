@@ -1700,6 +1700,90 @@ const MESSAGES = {
     en: 'Full policy: {url}',
   },
 
+  // --- Year in Review (Stage 7) ---
+  menuYear: { mr: '🎉 वर्षाचा आढावा', hi: '🎉 साल की झलक', en: '🎉 Year in Review' },
+  menuYearDesc: {
+    mr: 'आपल्या कुटुंबाची वर्षभराची मैफल',
+    hi: 'परिवार की सालभर की महफ़िल',
+    en: "Your family's year on Mehfil",
+  },
+  yearTitle: {
+    mr: '🎉 {year} मधली आपल्या कुटुंबाची मैफल!',
+    hi: '🎉 {year} में हमारे परिवार की महफ़िल!',
+    en: "🎉 Our family's Mehfil in {year}!",
+  },
+  yearGames: {
+    mr: '🎮 {games} खेळ खेळले, {points} गुण मिळवले.',
+    hi: '🎮 {games} खेल खेले, {points} अंक जीते।',
+    en: '🎮 {games} games played, {points} points won.',
+  },
+  yearTop: {
+    mr: '🏆 वर्षाचे विजेते: {name} ({points} गुण)',
+    hi: '🏆 साल के विजेता: {name} ({points} अंक)',
+    en: '🏆 Champion of the year: {name} ({points} points)',
+  },
+  yearUkhane: {
+    mr: '💍 {count} उखाणे घेतले.',
+    hi: '💍 {count} उखाणे कहे।',
+    en: '💍 {count} ukhane said.',
+  },
+  yearBestUkhana: {
+    mr: '⭐ वर्षातला सर्वोत्तम उखाणा ({name}, {stars} ⭐):\n"{text}"',
+    hi: '⭐ साल का सबसे अच्छा उखाणा ({name}, {stars} ⭐):\n"{text}"',
+    en: '⭐ Best ukhana of the year ({name}, {stars} ⭐):\n"{text}"',
+  },
+  yearTreasure: {
+    mr: '🧰 खजिन्यात {count} आठवणी जपल्या: ओव्या, गोष्टी, रेसिपी...',
+    hi: '🧰 ख़ज़ाने में {count} यादें सहेजीं: गीत, कहानियाँ, रेसिपी...',
+    en: '🧰 {count} memories kept in the treasure: songs, stories, recipes...',
+  },
+  yearLoved: {
+    mr: '❤️ सगळ्यात आवडती: {name} यांची "{title}" ({hearts} ❤️)',
+    hi: '❤️ सबसे पसंदीदा: {name} की "{title}" ({hearts} ❤️)',
+    en: '❤️ Most loved: "{title}" by {name} ({hearts} ❤️)',
+  },
+  yearMemories: {
+    mr: '📖 कुटुंबाच्या प्रश्नांना {count} आठवणींची उत्तरं.',
+    hi: '📖 परिवार के सवालों पर {count} यादों के जवाब।',
+    en: "📖 {count} memories shared in answer to the family's questions.",
+  },
+  yearRadio: {
+    mr: '📻 मैफल रेडिओचे {count} भाग.',
+    hi: '📻 महफ़िल रेडियो के {count} एपिसोड।',
+    en: '📻 {count} episodes of Mehfil Radio.',
+  },
+  yearWari: {
+    mr: '🚩 वारीत सगळ्यांनी मिळून {km} किमी चाललो.',
+    hi: '🚩 वारी में सबने मिलकर {km} किमी चले।',
+    en: '🚩 Together we walked {km} km on the Wari.',
+  },
+  yearWariLaps: {
+    mr: '🙏 {laps} वेळा पंढरपूर गाठलं!',
+    hi: '🙏 {laps} बार पंढरपुर पहुँचे!',
+    en: '🙏 We reached Pandharpur {laps} times!',
+  },
+  yearYoga: {
+    mr: '🧘 {count} वेळा योग केला.',
+    hi: '🧘 {count} बार योग किया।',
+    en: '🧘 Yoga done {count} times.',
+  },
+  yearClosing: {
+    mr: 'इतक्या सुंदर वर्षाबद्दल धन्यवाद! 🙏 पुढचं वर्षही असंच आनंदाचं जावो. 🌼',
+    hi: 'इतने सुंदर साल के लिए धन्यवाद! 🙏 अगला साल भी ऐसा ही ख़ुशियों भरा हो। 🌼',
+    en: 'Thank you for such a lovely year! 🙏 May the next one be just as happy. 🌼',
+  },
+  yearEmpty: {
+    mr: '🌱 {year} मध्ये आपली मैफल नुकतीच सुरू झाली. चला, पुढच्या वर्षासाठी खूप आठवणी जमवूया!',
+    hi: '🌱 {year} में हमारी महफ़िल अभी शुरू हुई है। चलिए, अगले साल के लिए ढेर सारी यादें जुटाएँ!',
+    en: "🌱 Our Mehfil only just began in {year}. Let's gather lots of memories for next year!",
+  },
+  yearSummary: {
+    mr: '🎉 {year} मधल्या तुमच्या कुटुंबाच्या मैफलचा आढावा तयार आहे! पाहण्यासाठी "वर्ष" पाठवा.',
+    hi: '🎉 {year} में आपके परिवार की महफ़िल की झलक तैयार है! देखने के लिए "साल" भेजें।',
+    en: '🎉 Your family\'s {year} on Mehfil is ready! Send "year" to see it.',
+  },
+  btnYearWish: { mr: '💌 कुटुंबाला संदेश', hi: '💌 परिवार को संदेश', en: '💌 Message family' },
+
   // --- delete my data ---
   deleteConfirm: {
     mr: 'नक्की? तुमचं नाव, संदेश, गुण आणि मूडच्या नोंदी कायमच्या पुसल्या जातील.',

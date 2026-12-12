@@ -3,6 +3,7 @@ import { requirePlan } from '../features/billing/access';
 import { payButton, planCommand } from '../features/billing/subscribe';
 import { medicineButton, medicineCommand } from '../features/care/medicines';
 import { doctorCommand, visitButton } from '../features/care/visits';
+import { yearCommand } from '../features/family/yearReview';
 import { walkButton, wariCommand } from '../features/care/wari';
 import { yogaButton, yogaCommand } from '../features/care/yoga';
 import { takenButton, takenReply } from '../features/care/reminders';
@@ -187,6 +188,8 @@ async function runCommand(user: UserDoc, command: Command, language: Language): 
       return planCommand(user, language);
     case 'privacy':
       return [privacyReply(language)];
+    case 'year':
+      return yearCommand(user, language);
     case 'medicine':
       return medicineCommand(user, language);
     case 'doctor':

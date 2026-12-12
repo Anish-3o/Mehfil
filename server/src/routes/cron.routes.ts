@@ -3,6 +3,7 @@ import { runRenewalReminders } from '../features/billing/subscribe';
 import { runReminders } from '../features/care/reminders';
 import { runBirthdays } from '../features/family/birthday';
 import { runFestivals } from '../features/family/festivals';
+import { runYearReview } from '../features/family/yearReview';
 import { runInactivityCheck } from '../features/family/inactivity';
 import { runEveningPulse } from '../features/family/pulse';
 import { runWeeklyQuestion } from '../features/family/question';
@@ -41,7 +42,8 @@ async function part<T extends object>(
   }
 }
 
-// Every morning: birthdays, time capsules that open today, a festival greeting (on festivals), the riddle of the day (and on
+// Every morning: birthdays, time capsules that open today, a festival greeting (on festivals), the Year in
+// Review (on 31 December), the riddle of the day (and on
 // Wednesdays the "share your voice" nudge), alerts about elders gone quiet, and the pilot
 // feedback question for people at 1 or 3 weeks, and (with payments on) plans ending soon.
 cronRouter.all(
@@ -50,6 +52,7 @@ cronRouter.all(
     birthdays: await part('birthdays', () => runBirthdays()),
     capsules: await part('capsules', () => runCapsules()),
     festival: await part('festival', () => runFestivals()),
+    yearReview: await part('yearReview', () => runYearReview()),
     riddle: await part('riddle', () => runDailyRiddle()),
     voicePrompt: await part('voicePrompt', () => runVoicePrompt()),
     inactivity: await part('inactivity', () => runInactivityCheck()),

@@ -1,6 +1,6 @@
 import { randomInt } from 'node:crypto';
 import type { Reply } from '../../bot/reply';
-import { CONTENT, findItem, type QuizKind } from '../../culture/content';
+import { CONTENT, findItem, type GameItem, type QuizKind } from '../../culture/content';
 import { firstLetter, isGiveUp, matchesAnswer } from '../../domain/matching';
 import { t, type Language } from '../../i18n/messages';
 import type { UserDoc } from '../../models/User';
@@ -33,20 +33,25 @@ export async function startQuiz(
   const pool = fresh.length > 0 ? fresh : items; // played them all: start again
   const item = pool[randomInt(pool.length)];
 
+  await setQuizItem(user, kind, item);
+  return [quizQuestion(t(language, QUESTION_KEY[kind], { question: item.question }), language)];
+}
+
+/** Makes `item` the question being asked (saved), and remembers it as recently played. */
+export async function setQuizItem(user: UserDoc, kind: QuizKind, item: GameItem): Promise<void> {
   user.set('activeGame', { game: kind, itemId: item.id, attempts: 0, startedAt: new Date() });
   user.recentItems = [...user.recentItems.filter((id) => id !== item.id), item.id].slice(
     -RECENT_LIMIT,
   );
   await user.save();
-
-  return [
-    {
-      text: t(language, QUESTION_KEY[kind], { question: item.question }),
-      buttons: [revealButton(language)],
-      speak: true,
-    },
-  ];
 }
+
+/** A question message, with the "Show answer" button. */
+export const quizQuestion = (text: string, language: Language): Reply => ({
+  text,
+  buttons: [revealButton(language)],
+  speak: true,
+});
 
 export async function answerQuiz(
   user: UserDoc,

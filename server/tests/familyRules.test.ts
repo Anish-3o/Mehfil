@@ -3,14 +3,22 @@ import { createApp } from '../src/app';
 import { inWindow } from '../src/bot/notify';
 import { QUESTIONS } from '../src/culture/questions';
 import { overallMood, pulseStatus, type DayActivity } from '../src/domain/pulse';
+import { runBirthdays } from '../src/features/family/birthday';
+import { runInactivityCheck } from '../src/features/family/inactivity';
 import { runEveningPulse } from '../src/features/family/pulse';
 import { runWeeklyQuestion } from '../src/features/family/question';
+import { runUkhaneAward } from '../src/features/family/ukhaneVotes';
+import { runDailyRiddle } from '../src/features/games/dailyRiddle';
 import { LANGUAGES } from '../src/i18n/messages';
 import type { UserDoc } from '../src/models/User';
 import { sendTemplate } from '../src/whatsapp/client';
 
 jest.mock('../src/features/family/pulse', () => ({ runEveningPulse: jest.fn() }));
 jest.mock('../src/features/family/question', () => ({ runWeeklyQuestion: jest.fn() }));
+jest.mock('../src/features/family/birthday', () => ({ runBirthdays: jest.fn() }));
+jest.mock('../src/features/family/inactivity', () => ({ runInactivityCheck: jest.fn() }));
+jest.mock('../src/features/family/ukhaneVotes', () => ({ runUkhaneAward: jest.fn() }));
+jest.mock('../src/features/games/dailyRiddle', () => ({ runDailyRiddle: jest.fn() }));
 
 const HOUR = 60 * 60 * 1000;
 const now = Date.UTC(2026, 11, 11, 15);
@@ -137,7 +145,33 @@ describe('cron routes', () => {
       skipped: 1,
       failed: 0,
     });
-    await request(app).post('/api/cron/weekly').set('Authorization', auth).expect(200);
+    jest
+      .mocked(runUkhaneAward)
+      .mockResolvedValue({ families: 1, sent: 2, templated: 0, skipped: 0, failed: 0 });
+    const weekly = await request(app)
+      .post('/api/cron/weekly')
+      .set('Authorization', auth)
+      .expect(200);
     expect(runWeeklyQuestion).toHaveBeenCalled();
+    expect(weekly.body).toMatchObject({ elders: 2, ukhane: { families: 1 } });
+  });
+
+  it('run every morning part, even when one of them fails', async () => {
+    jest.spyOn(console, 'error').mockImplementation(() => undefined);
+    const counts = { sent: 1, templated: 0, skipped: 0, failed: 0 };
+    jest.mocked(runBirthdays).mockRejectedValue(new Error('database down'));
+    jest.mocked(runDailyRiddle).mockResolvedValue({ people: 3, busy: 0, ...counts });
+    jest.mocked(runInactivityCheck).mockResolvedValue({ elders: 1, alerted: 0, ...counts });
+
+    const morning = await request(app)
+      .get('/api/cron/morning')
+      .set('Authorization', auth)
+      .expect(200);
+    expect(morning.body).toEqual({
+      ok: true,
+      birthdays: { error: 'database down' },
+      riddle: { people: 3, busy: 0, ...counts },
+      inactivity: { elders: 1, alerted: 0, ...counts },
+    });
   });
 });

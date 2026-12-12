@@ -527,6 +527,220 @@ const MESSAGES = {
     en: '🚨 Please call 112 right away. (Add your family, and next time I will alert them too.)',
   },
 
+  // --- family, part B: birthdays, quiet days, riddle of the day, ukhane votes, family Tambola ---
+  menuBirthday: { mr: '🎂 वाढदिवस', hi: '🎂 जन्मदिन', en: '🎂 Birthday' },
+  menuBirthdayDesc: {
+    mr: 'वाढदिवस सांगा, कुटुंबाला आठवण करून देऊ',
+    hi: 'जन्मदिन बताएँ, परिवार को याद दिलाएँगे',
+    en: 'Save a birthday; we remind the family',
+  },
+  birthdayWhose: {
+    mr: '🎂 कोणाचा वाढदिवस सांगायचा आहे?',
+    hi: '🎂 किसका जन्मदिन बताना है?',
+    en: '🎂 Whose birthday would you like to save?',
+  },
+  btnMine: { mr: 'माझा', hi: 'मेरा', en: 'Mine' },
+  birthdayAsk: {
+    mr: '🎂 तुमचा वाढदिवस कधी असतो? दिवस आणि महिना पाठवा, उदा. 15/8 किंवा 15 ऑगस्ट.',
+    hi: '🎂 आपका जन्मदिन कब आता है? दिन और महीना भेजें, जैसे 15/8 या 15 अगस्त।',
+    en: '🎂 When is your birthday? Send the day and month, e.g. 15/8 or 15 August.',
+  },
+  birthdayAskFor: {
+    mr: '🎂 {name} यांचा वाढदिवस कधी असतो? दिवस आणि महिना पाठवा, उदा. 15/8 किंवा 15 ऑगस्ट.',
+    hi: '🎂 {name} का जन्मदिन कब आता है? दिन और महीना भेजें, जैसे 15/8 या 15 अगस्त।',
+    en: "🎂 When is {name}'s birthday? Send the day and month, e.g. 15/8 or 15 August.",
+  },
+  birthdayTryAgain: {
+    mr: 'माफ करा, तारीख समजली नाही. कृपया अशी पाठवा: 15/8 (दिवस/महिना).',
+    hi: 'माफ़ कीजिए, तारीख़ समझ नहीं आई। कृपया ऐसे भेजें: 15/8 (दिन/महीना)।',
+    en: "Sorry, I couldn't read that date. Please send it like 15/8 (day/month).",
+  },
+  birthdaySaved: {
+    mr: '🎂 नोंदवलं: {date}. दरवर्षी कुटुंबाला आठवण करून देईन!',
+    hi: '🎂 सहेज लिया: {date}। हर साल परिवार को याद दिलाऊँगा!',
+    en: '🎂 Saved: {date}. I will remind the family every year!',
+  },
+  birthdaySavedFor: {
+    mr: '🎂 {name} यांचा वाढदिवस नोंदवला: {date}. त्या दिवशी सगळ्यांना आठवण करून देईन.',
+    hi: '🎂 {name} का जन्मदिन सहेज लिया: {date}। उस दिन सबको याद दिलाऊँगा।',
+    en: "🎂 Saved {name}'s birthday: {date}. I will remind everyone on the day.",
+  },
+  birthdayCancelled: {
+    mr: 'ठीक आहे, नंतर कधीही "वाढदिवस" पाठवा.',
+    hi: 'ठीक है, बाद में कभी भी "जन्मदिन" भेजें।',
+    en: 'Okay. Send "birthday" any time later.',
+  },
+  birthdayWish: {
+    mr: '🎂 {name}, वाढदिवसाच्या हार्दिक शुभेच्छा! 🌼 तुमचं पुढचं वर्ष आनंदाचं आणि आरोग्याचं जावो.',
+    hi: '🎂 {name}, जन्मदिन की हार्दिक शुभकामनाएँ! 🌼 आपका आने वाला साल ख़ुशियों और अच्छी सेहत से भरा रहे।',
+    en: '🎂 Happy birthday, {name}! 🌼 Wishing you a year full of joy and good health.',
+  },
+  birthdayToday: {
+    mr: '🎂 आज {name} यांचा वाढदिवस आहे! शुभेच्छा पाठवा 💌',
+    hi: '🎂 आज {name} का जन्मदिन है! बधाई भेजें 💌',
+    en: "🎂 Today is {name}'s birthday! Send a wish 💌",
+  },
+  birthdayTomorrow: {
+    mr: '🎂 उद्या {name} यांचा वाढदिवस आहे! सगळ्यात आधी शुभेच्छा तुम्हीच द्या 😊',
+    hi: '🎂 कल {name} का जन्मदिन है! सबसे पहले बधाई आप ही दीजिए 😊',
+    en: "🎂 Tomorrow is {name}'s birthday! Be the very first to wish them 😊",
+  },
+  btnWish: { mr: '🎂 शुभेच्छा पाठवा', hi: '🎂 बधाई भेजें', en: '🎂 Send a wish' },
+
+  inactiveAlert: {
+    mr: '🔔 {name} यांचा {days} दिवसांपासून मैफलवर संदेश नाही. कृपया एक फोन करा: {phone}',
+    hi: '🔔 {name} का {days} दिन से महफ़िल पर कोई संदेश नहीं आया। कृपया एक फ़ोन कर लें: {phone}',
+    en: "🔔 {name} hasn't written on Mehfil for {days} days. Please give them a call: {phone}",
+  },
+  inactiveAlertWeek: {
+    mr: '🔔 {name} यांचा {days} दिवसांपासून मैफलवर संदेश नाही. कृपया आजच त्यांची चौकशी करा: {phone}',
+    hi: '🔔 {name} का {days} दिन से महफ़िल पर कोई संदेश नहीं आया। कृपया आज ही उनका हालचाल लें: {phone}',
+    en: '🔔 It has been {days} days since {name} wrote on Mehfil. Please check on them today: {phone}',
+  },
+  inactiveBack: {
+    mr: '🙂 {name} पुन्हा मैफलवर आले आहेत.',
+    hi: '🙂 {name} फिर से महफ़िल पर आ गए हैं।',
+    en: '🙂 {name} is back on Mehfil.',
+  },
+
+  dailyRiddle: {
+    mr: '🌞 आजचं कोडं! (सगळ्या कुटुंबाला हेच कोडं, बघूया कोण आधी सोडवतं)\n\n{question}\n\nउत्तर लिहा किंवा बोलून पाठवा 🎤',
+    hi: '🌞 आज की पहेली! (पूरे परिवार को यही पहेली, देखें कौन पहले सुलझाता है)\n\n{question}\n\nजवाब लिखें या बोलकर भेजें 🎤',
+    en: "🌞 Today's riddle! (The whole family gets the same one: who will solve it first?)\n\n{question}\n\nType or say your answer 🎤",
+  },
+
+  ukhaneFamilyNote: {
+    mr: '👪 तुमचा उखाणा कुटुंबालाही ऐकवू, ते त्याला ⭐ देतील!',
+    hi: '👪 आपका उखाणा परिवार को भी सुनाएँगे, वे उसे ⭐ देंगे!',
+    en: '👪 Your family will hear your ukhana too, and give it ⭐ stars!',
+  },
+  ukhaneShared: {
+    mr: '🗳️ कुटुंबाला पाठवला आहे. बघूया किती ⭐ मिळतात!',
+    hi: '🗳️ परिवार को भेज दिया है। देखते हैं कितने ⭐ मिलते हैं!',
+    en: '🗳️ Shared with your family. Let us see how many ⭐ it gets!',
+  },
+  ukhanaForVote: {
+    mr: '💍 {name} यांचा उखाणा:\n\n"{text}"\n\nकिती ⭐ द्याल?',
+    hi: '💍 {name} का उखाणा:\n\n"{text}"\n\nकितने ⭐ देंगे?',
+    en: '💍 {name}\'s ukhana:\n\n"{text}"\n\nHow many ⭐ will you give?',
+  },
+  ukhanaForVoteSummary: {
+    mr: '{name} यांचा उखाणा: {text}',
+    hi: '{name} का उखाणा: {text}',
+    en: "{name}'s ukhana: {text}",
+  },
+  voteThanks: {
+    mr: 'धन्यवाद! तुम्ही {name} यांच्या उखाण्याला {stars} दिले.',
+    hi: 'धन्यवाद! आपने {name} के उखाणे को {stars} दिए।',
+    en: "Thank you! You gave {name}'s ukhana {stars}.",
+  },
+  voteOwn: {
+    mr: 'हा तर तुमचाच उखाणा आहे 🙂 कुटुंब त्याला ⭐ देईल.',
+    hi: 'यह तो आपका ही उखाणा है 🙂 परिवार इसे ⭐ देगा।',
+    en: 'That is your own ukhana 🙂 Your family will give it stars.',
+  },
+  voteReceived: {
+    mr: '🎉 {name} यांनी तुमच्या उखाण्याला {stars} दिले!',
+    hi: '🎉 {name} ने आपके उखाणे को {stars} दिए!',
+    en: '🎉 {name} gave your ukhana {stars}!',
+  },
+  ukhanaWinner: {
+    mr: '🏆 या आठवड्याचा सर्वोत्तम उखाणा: {name} (⭐ {stars})\n\n"{text}"',
+    hi: '🏆 इस हफ़्ते का सबसे अच्छा उखाणा: {name} (⭐ {stars})\n\n"{text}"',
+    en: '🏆 Best ukhana of the week: {name} (⭐ {stars})\n\n"{text}"',
+  },
+  ukhanaWinnerSummary: {
+    mr: 'या आठवड्याचा सर्वोत्तम उखाणा: {name} (⭐ {stars})',
+    hi: 'इस हफ़्ते का सबसे अच्छा उखाणा: {name} (⭐ {stars})',
+    en: 'Best ukhana of the week: {name} (⭐ {stars})',
+  },
+
+  ftChoose: {
+    mr: '🎱 तंबोला एकट्याने खेळायचा की कुटुंबासोबत? कुटुंबासोबत खेळलात तर सगळ्यांना तिकीट मिळेल आणि नंबर तुम्ही पुकाराल.',
+    hi: '🎱 तंबोला अकेले खेलना है या परिवार के साथ? परिवार के साथ खेलें तो सबको टिकट मिलेगा और नंबर आप बुलाएँगे।',
+    en: '🎱 Play Tambola alone, or with the family? With family, everyone gets a ticket and you call the numbers.',
+  },
+  btnPlayAlone: { mr: 'एकट्याने खेळा', hi: 'अकेले खेलें', en: 'Play alone' },
+  btnPlayFamily: { mr: 'कुटुंबासोबत', hi: 'परिवार के साथ', en: 'With family' },
+  btnJoin: { mr: 'खेळात सामील व्हा', hi: 'खेल में शामिल हों', en: 'Join the game' },
+  ftJoinOrAlone: {
+    mr: '🎱 {host} यांनी कुटुंबाचा तंबोला सुरू केला आहे! सामील होणार?',
+    hi: '🎱 {host} ने परिवार का तंबोला शुरू किया है! शामिल होंगे?',
+    en: '🎱 {host} has started a family Tambola! Join in?',
+  },
+  ftInvite: {
+    mr: '🎱 {host} यांनी कुटुंबाचा तंबोला सुरू केला आहे! तिकीट घेण्यासाठी खालचं बटण दाबा.',
+    hi: '🎱 {host} ने परिवार का तंबोला शुरू किया है! टिकट लेने के लिए नीचे का बटन दबाएँ।',
+    en: '🎱 {host} has started a family Tambola! Tap below to get your ticket.',
+  },
+  ftInviteSummary: {
+    mr: '{host} यांनी कुटुंबाचा तंबोला सुरू केला आहे. खेळायला "तंबोला" पाठवा!',
+    hi: '{host} ने परिवार का तंबोला शुरू किया है। खेलने के लिए "तंबोला" भेजें!',
+    en: '{host} started a family Tambola. Send "Tambola" to join!',
+  },
+  ftCreated: {
+    mr: '🎱 कुटुंबाचा तंबोला तयार! बोलावलं: {names}\n\nतुमचं तिकीट:\n{ticket}\n\nसगळे आले की "पुढचे नंबर" दाबून सुरू करा.',
+    hi: '🎱 परिवार का तंबोला तैयार! बुलाया: {names}\n\nआपका टिकट:\n{ticket}\n\nसब आ जाएँ तो "अगले नंबर" दबाकर शुरू करें।',
+    en: '🎱 Family Tambola is ready! Invited: {names}\n\nYour ticket:\n{ticket}\n\nWhen everyone has joined, tap "Next numbers" to start.',
+  },
+  ftCreatedNoOne: {
+    mr: '🎱 कुटुंबाचा तंबोला तयार! आत्ता कोणालाच निरोप पोहोचला नाही; त्यांनी "तंबोला" पाठवलं की ते सामील होतील.\n\nतुमचं तिकीट:\n{ticket}',
+    hi: '🎱 परिवार का तंबोला तैयार! अभी किसी तक संदेश नहीं पहुँचा; वे "तंबोला" भेजेंगे तो शामिल हो जाएँगे।\n\nआपका टिकट:\n{ticket}',
+    en: '🎱 Family Tambola is ready! Nobody could be reached just now; they can join by sending "Tambola".\n\nYour ticket:\n{ticket}',
+  },
+  ftJoined: {
+    mr: '🎱 तुम्ही खेळात आलात! नंबर {host} पुकारतील.\n\nतुमचं तिकीट:\n{ticket}',
+    hi: '🎱 आप खेल में आ गए! नंबर {host} बुलाएँगे।\n\nआपका टिकट:\n{ticket}',
+    en: "🎱 You're in! {host} will call the numbers.\n\nYour ticket:\n{ticket}",
+  },
+  ftPlayerJoined: {
+    mr: '👋 {name} खेळात आले. एकूण खेळाडू: {count}',
+    hi: '👋 {name} खेल में आ गए। कुल खिलाड़ी: {count}',
+    en: '👋 {name} joined the game. Players: {count}',
+  },
+  ftFull: {
+    mr: 'हा खेळ भरला आहे (१० खेळाडू). या वेळी एकट्याने खेळूया?',
+    hi: 'यह खेल भर गया है (10 खिलाड़ी)। इस बार अकेले खेलें?',
+    en: 'This game is full (10 players). Play alone this time?',
+  },
+  ftOnlyHost: {
+    mr: 'नंबर {host} पुकारतात. पुढच्या नंबरची वाट पाहा, किंवा दावा करा!',
+    hi: 'नंबर {host} बुलाते हैं। अगले नंबरों का इंतज़ार करें, या दावा करें!',
+    en: '{host} calls the numbers. Wait for the next ones, or claim a prize!',
+  },
+  ftWinner: {
+    mr: '🏆 {name} यांनी {claim} जिंकलं! (+{points} गुण)',
+    hi: '🏆 {name} ने {claim} जीता! (+{points} अंक)',
+    en: '🏆 {name} won {claim}! (+{points} points)',
+  },
+  ftAlreadyWon: {
+    mr: '{claim} आधीच {name} यांनी जिंकलं आहे. बाकीच्यांसाठी खेळत राहा!',
+    hi: '{claim} पहले ही {name} जीत चुके हैं। बाकी इनामों के लिए खेलते रहें!',
+    en: '{name} has already won {claim}. Keep going for the others!',
+  },
+  ftOver: {
+    mr: '🎱 कुटुंबाचा तंबोला संपला!',
+    hi: '🎱 परिवार का तंबोला ख़त्म!',
+    en: '🎱 Family Tambola is over!',
+  },
+  ftNoWinners: {
+    mr: 'या वेळी कोणी बक्षीस जिंकलं नाही.',
+    hi: 'इस बार किसी ने इनाम नहीं जीता।',
+    en: 'Nobody won a prize this time.',
+  },
+  ftEnded: {
+    mr: 'तो कुटुंबाचा खेळ संपला आहे. नवा खेळ सुरू करायला "तंबोला" पाठवा.',
+    hi: 'वह परिवार का खेल ख़त्म हो गया है। नया खेल शुरू करने के लिए "तंबोला" भेजें।',
+    en: 'That family game has finished. Send "Tambola" to start a new one.',
+  },
+  ftLeft: {
+    mr: 'तुम्ही खेळातून बाहेर पडलात. जिंकलेले गुण तुमच्याकडेच राहतील.',
+    hi: 'आप खेल से बाहर हो गए। जीते हुए अंक आपके ही रहेंगे।',
+    en: 'You left the game. The points you won are yours to keep.',
+  },
+  ftEndRow: { mr: '⏹️ सगळ्यांसाठी खेळ संपवा', hi: '⏹️ सबके लिए खेल ख़त्म', en: '⏹️ End game for all' },
+  ftLeaveRow: { mr: '🚪 खेळातून बाहेर पडा', hi: '🚪 खेल छोड़ें', en: '🚪 Leave the game' },
+
   // --- delete my data ---
   deleteConfirm: {
     mr: 'नक्की? तुमचं नाव, संदेश, गुण आणि मूडच्या नोंदी कायमच्या पुसल्या जातील.',

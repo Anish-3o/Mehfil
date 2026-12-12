@@ -47,6 +47,22 @@ export async function notify(
   }
 }
 
+/**
+ * Sends `replies` only if the window is open, never a template: for live game messages
+ * (family Tambola numbers, a vote just received) that would be stale or costly as a
+ * template. Returns true if sent. Never throws.
+ */
+export async function sendIfOpen(user: UserDoc, replies: Reply[]): Promise<boolean> {
+  if (!inWindow(user)) return false;
+  try {
+    await sendReplies(user.waId, replies, null);
+    return true;
+  } catch (err) {
+    console.error(`Could not message ${user.waId}:`, err);
+    return false;
+  }
+}
+
 /** Counts results, for job summaries and alert records. */
 export function tally(results: NotifyResult[]): Record<NotifyResult, number> {
   const counts = { sent: 0, templated: 0, skipped: 0, failed: 0 };

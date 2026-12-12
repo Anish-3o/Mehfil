@@ -6,7 +6,7 @@ Elders play, share and laugh every day, families feel close, and care happens qu
 - **The full plan:** [MEHFIL_PLAN.md](MEHFIL_PLAN.md)
 - **Old Python code** (Doctor Ki Baat, kept as a reference while porting): [legacy/python/](legacy/python/)
 
-## Status: Stage 2, part A (family)
+## Status: Stage 2 done (family)
 
 The bot on WhatsApp:
 
@@ -18,8 +18,14 @@ The bot on WhatsApp:
     Spelling slips are forgiven.
   - 🎵 **Antakshari:** the bot names a song; you answer with a song that starts with its last letter
     (type it or sing a voice note), and so on. Beat the bot, or reach 8 songs, to win.
-  - 💍 **Ukhane:** say an ukhana; Claude scores it 1–10 with a warm comment.
-  - 🎱 **Tambola:** get a ticket, hear 5 numbers per tap, and claim Jaldi Five, the lines and Full House.
+  - 💍 **Ukhane:** say an ukhana; Claude scores it 1–10 with a warm comment. It then goes to the family
+    (in the elder's own voice, if spoken), who give it 1–3 ⭐. Each star is a point, and every Sunday the
+    family hears the best ukhana of the week.
+  - 🎱 **Tambola:** alone, or **with the family**: the host invites everyone, who join with one tap; the
+    host calls 5 numbers per tap and all players get them at once. Each prize (Jaldi Five, the lines,
+    Full House) goes to whoever claims it first.
+  - 🌞 **Riddle of the day:** every morning everyone gets the same riddle, so the family can race to
+    solve it. Elders get it even outside the 24-hour window (as a template); family members only inside it.
 - **Chat with memory:** Claude remembers the last 10 messages, and quietly notes an elder's mood
   (good, okay, low) for the family.
 - **Family Pulse:** every evening each family member gets a card about each elder: 🟢 all good,
@@ -29,16 +35,21 @@ The bot on WhatsApp:
   a voice note (the recording itself is forwarded), with a reply button.
 - **Family question of the week:** every Sunday each elder gets a question about their life ("What was
   your first job?"). The answer, in their own voice, goes to the whole family. Elders can ask any time.
-- **Family points:** the week's game points for everyone in the family.
+- **Family points:** the week's game points (and ukhane stars) for everyone in the family.
+- **Birthdays:** `वाढदिवस` saves a birthday (`15/8`, `15 ऑगस्ट`); family members can also save an elder's.
+  The day before a grandchild's birthday the elders are told, so they can wish first. On the day Mehfil
+  wishes the person, and the rest of the family gets a "🎂 Send a wish" button.
+- **Quiet-day alerts:** if an elder has not written for 3 days, the family is asked to call (with the number);
+  after 7 days, a stronger alert, once. When the elder writes again, the family hears they are back.
 - **SOS:** `वाचवा` / `बचाओ` / `SOS` alerts every family member at once with the number to call,
   and tells the elder to call 112 if it is serious.
 - **Voice:** speak to it and it speaks back (text + audio).
 - **Words that always work:** `मेनू` / menu, `कोडे`, `म्हण`, `अंताक्षरी`, `उखाणा`, `तंबोला`,
-  `संदेश`, `गुण`, `प्रश्न`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
+  `संदेश`, `गुण`, `प्रश्न`, `वाढदिवस`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
   and `माहिती पुसा` / `delete my data` (erases everything after a confirmation).
 
-Next (Stage 2, part B): birthdays, "no reply for days" alerts, family votes on ukhane, family Tambola
-with one caller, and a daily riddle.
+Next (Stage 3): a pilot with 20–30 elders. Before that: real keys, approved templates, and a native
+speaker's check of every Marathi and Hindi message.
 
 ## Tech stack
 
@@ -62,18 +73,20 @@ mehfil/
 │   │   ├── app.ts            Express app (webhook mounted before the JSON parser)
 │   │   ├── server.ts         local server   ·  vercel.ts  serverless entry
 │   │   ├── config/           env.ts (Zod-checked settings), db.ts
-│   │   ├── routes/           webhook (GET verify, POST messages), cron (evening, weekly), health
+│   │   ├── routes/           webhook (GET verify, POST messages), cron (morning, evening, weekly), health
 │   │   ├── whatsapp/         signature check, webhook parser, Cloud API client
 │   │   ├── bot/              handleMessage → router → onboarding, commands, family, menu, delete,
 │   │   │                     notify (messages the bot starts: 24-hour window or template)
-│   │   ├── features/         games/ (quiz, antakshari, ukhane, tambola), chat (memory + mood),
-│   │   │                     family/ (pulse, relay, question, leaderboard, sos)
+│   │   ├── features/         games/ (quiz, daily riddle, antakshari, ukhane, tambola, family
+│   │   │                     tambola), chat (memory + mood), family/ (pulse, relay, question,
+│   │   │                     leaderboard, sos, birthday, inactivity, ukhane votes)
 │   │   ├── culture/          riddles, proverbs, songs, ukhane examples, family questions
-│   │   ├── domain/           answer matching, antakshari letters, tambola tickets, pulse colours
+│   │   ├── domain/           answer matching, antakshari letters, tambola tickets, pulse colours,
+│   │   │                     birthday dates, quiet-day levels
 │   │   ├── ai/               claude, sarvam, companion reply, ukhana judge, prompts
 │   │   ├── i18n/             fixed messages in Marathi, Hindi, English
 │   │   ├── models/           User, Family, ChatTurn, GameResult, MoodNote, Story, Alert,
-│   │   │                     ProcessedMessage
+│   │   │                     Ukhana, FamilyTambola, ProcessedMessage
 │   │   └── middleware/, utils/
 │   └── tests/
 ├── public/                   placeholder home page
@@ -147,6 +160,9 @@ In Meta's dashboard → **WhatsApp → Configuration**:
 5. With both phones: send **संदेश** from one, then a voice note; send **गुण**; send **प्रश्न** from the elder's
    phone and answer by voice. Try the evening card by calling the job yourself:
    `curl -H "Authorization: Bearer $CRON_SECRET" http://localhost:4000/api/cron/evening`
+6. Also with both phones: send **तंबोला** and choose "With family"; send **उखाणा** and vote from the other
+   phone; send **वाढदिवस**. The morning job (birthdays, riddle of the day, quiet-day alerts) is
+   `/api/cron/morning`; the best ukhana of the week comes with `/api/cron/weekly`.
 
 **Also test with elderly voices:** ask 3–5 Aaji/Ajoba to send a voice note (slow speech, dialect, background TV).
 Note how often Sarvam hears them correctly. This decides whether voice works for real users.
@@ -167,7 +183,8 @@ npm run typecheck
 3. Set the Meta webhook to `https://<your-project>.vercel.app/api/webhook`.
 
 4. Add `CRON_SECRET` (a long random string). Vercel then runs the jobs in `vercel.json`:
-   the Family Pulse every day at 8:30 pm IST, and the family question on Sundays at 11 am IST.
+   birthdays, the riddle of the day and quiet-day alerts every day at 8 am IST, the Family Pulse every
+   day at 8:30 pm IST, and the family question (and best ukhana) on Sundays at 11 am IST.
    On the Hobby plan a job may run up to an hour late.
 
 Vercel's free Hobby plan is for non-commercial use only. Move to a paid plan before charging users.
@@ -176,7 +193,7 @@ Vercel's free Hobby plan is for non-commercial use only. Move to a paid plan bef
 
 WhatsApp lets the bot message someone freely only within 24 hours of their last message to it.
 Outside that window, messages the bot starts (the evening card, a family message, the weekly question,
-an SOS) need a **template** approved by Meta, and Meta charges for each one. Until templates are approved,
+a birthday, the riddle of the day for elders, an SOS or quiet-day alert) need a **template** approved by Meta, and Meta charges for each one. Until templates are approved,
 keep `USE_TEMPLATES=false`: those messages are then skipped, and the sender is told honestly.
 
 Create two templates in **WhatsApp Manager → Message templates**, each in Marathi (`mr`), Hindi (`hi`)
@@ -193,9 +210,10 @@ Design tip: elders who play daily keep their window open, so most messages to th
 ## Known limits
 
 - **Memory is short:** the last 10 messages, kept for 30 days.
-- **Games are one player against the bot** for now. The Antakshari song list is small, so the bot
-  often runs out of songs (and you win). Sung voice notes may be transcribed poorly: test with real singing.
-- **Tambola tickets are text,** with called numbers struck through. Ticket images come later.
+- **Most games are one player against the bot;** only Tambola has a family mode. The Antakshari song list
+  is small, so the bot often runs out of songs (and you win). Sung voice notes may be transcribed poorly: test with real singing.
+- **Tambola tickets are text,** with called numbers struck through. Ticket images come later. In family
+  Tambola, players whose 24-hour window has closed miss the numbers (no templates mid-game).
 - **The bot cannot write first** without templates (see Templates): a parent added by family is greeted
   only after they message the bot, and evening cards reach only people who wrote in the last day.
 - **Mood notes are in English** (a few words, e.g. "mentioned knee pain") even on Marathi cards.

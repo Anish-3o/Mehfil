@@ -5,6 +5,7 @@ import type { Language } from '../../i18n/messages';
 import { GAMES, type GameKind, type UserDoc } from '../../models/User';
 import { answerAntakshari, startAntakshari } from './antakshari';
 import { GAME_EXPIRES_MS, stopGame } from './common';
+import { familyTambolaWords, tambolaCommand } from './familyTambola';
 import { answerQuiz, revealQuiz, startQuiz } from './quiz';
 import {
   callNumbers,
@@ -29,6 +30,8 @@ export function hasActiveGame(user: UserDoc): boolean {
       return Boolean(game.letter);
     case 'tambola':
       return game.ticket?.length === 27 && game.calls?.length === 90;
+    case 'ftambola':
+      return Boolean(game.roomId);
     default:
       return true;
   }
@@ -45,14 +48,22 @@ export function startGame(user: UserDoc, kind: GameKind, language: Language): Pr
       return startUkhane(user, language);
     case 'tambola':
       return startTambola(user, language);
+    case 'ftambola':
+      return tambolaCommand(user, language);
   }
 }
 
 /**
  * A typed or spoken message while a game is on. Null means "not part of the game" (only
- * Tambola has those: anything that is not a Tambola word goes to the chat).
+ * Tambola has those: anything that is not a Tambola word goes to the chat). `voice` is the
+ * recording when it was spoken (an ukhana is shared with the family in the elder's voice).
  */
-export function playTurn(user: UserDoc, text: string, language: Language): Promise<Reply[]> | null {
+export function playTurn(
+  user: UserDoc,
+  text: string,
+  language: Language,
+  voice?: { data: Buffer; mimeType: string },
+): Promise<Reply[] | null> | null {
   switch (user.activeGame!.game) {
     case 'kodi':
     case 'mhani':
@@ -60,9 +71,11 @@ export function playTurn(user: UserDoc, text: string, language: Language): Promi
     case 'antakshari':
       return answerAntakshari(user, text, language);
     case 'ukhane':
-      return answerUkhane(user, text, language);
+      return answerUkhane(user, text, language, voice);
     case 'tambola':
       return tambolaWords(user, text, language);
+    case 'ftambola':
+      return familyTambolaWords(user, text, language);
     default:
       return null;
   }
@@ -82,6 +95,8 @@ export async function gameButton(
   }
   if (!hasActiveGame(user)) return null;
   const game = user.activeGame!.game;
+  // Family Tambola has its own buttons (familyTambolaButton).
+  if (game === 'ftambola') return null;
 
   if (buttonId === 'game:stop') return stopGame(user, language);
   if (buttonId === 'game:reveal' && (game === 'kodi' || game === 'mhani')) {

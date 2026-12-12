@@ -17,18 +17,18 @@ import { endGame, stopButton } from './common';
 // Voice Tambola, one player against the caller. Each "Next numbers" calls 5 numbers, read
 // aloud when the player uses voice. Called numbers are cut on the ticket automatically;
 // the player still has to claim each prize. A wrong claim costs nothing (no "bogey").
-// Ticket images and family games with one shared caller come in a later stage.
+// Ticket images come in a later stage. Family games: see familyTambola.ts.
 
 const NUMBERS_PER_CALL = 5;
 
-const CLAIM_NAME: Record<Claim, MessageKey> = {
+export const CLAIM_NAME: Record<Claim, MessageKey> = {
   jaldi5: 'claimJaldi5',
   top: 'tambolaRowTop',
   middle: 'tambolaRowMiddle',
   bottom: 'tambolaRowBottom',
   full: 'claimFull',
 };
-const CLAIM_DESC: Partial<Record<Claim, MessageKey>> = {
+export const CLAIM_DESC: Partial<Record<Claim, MessageKey>> = {
   jaldi5: 'claimJaldi5Desc',
   full: 'claimFullDesc',
 };
@@ -80,10 +80,13 @@ function state(user: UserDoc): TambolaState {
   };
 }
 
-const calledSet = (s: TambolaState) => new Set(s.calls.slice(0, s.called));
+const calledSet = (s: { calls: number[]; called: number }) => new Set(s.calls.slice(0, s.called));
 
 /** The ticket as three rows; called numbers are struck through (cut). */
-function ticketText(s: TambolaState, language: Language): string {
+export function ticketText(
+  s: { ticket: number[]; calls: number[]; called: number },
+  language: Language,
+): string {
   const called = calledSet(s);
   const rows = (['tambolaRowTop', 'tambolaRowMiddle', 'tambolaRowBottom'] as const).map(
     (label, row) =>
@@ -197,16 +200,26 @@ export async function claimPrize(
   return [{ text: ok, buttons: buttons(language), speak: true }];
 }
 
+export type TambolaWord = { kind: 'next' } | { kind: 'ticket' } | { kind: 'claim'; claim: Claim };
+
+/** What typed or spoken words during Tambola ask for, or null when it is just chat. */
+export function tambolaWord(text: string): TambolaWord | null {
+  if (inWords(NEXT_WORDS, text)) return { kind: 'next' };
+  if (inWords(TICKET_WORDS, text)) return { kind: 'ticket' };
+  const claim = CLAIMS.find((c) => inWords(CLAIM_WORDS[c], text));
+  return claim ? { kind: 'claim', claim } : null;
+}
+
 /** Typed or spoken words during Tambola; null when it is just chat. */
 export function tambolaWords(
   user: UserDoc,
   text: string,
   language: Language,
 ): Promise<Reply[]> | null {
-  if (inWords(NEXT_WORDS, text)) return callNumbers(user, language);
-  if (inWords(TICKET_WORDS, text)) return Promise.resolve(showTicket(user, language));
-  const claim = CLAIMS.find((c) => inWords(CLAIM_WORDS[c], text));
-  return claim ? claimPrize(user, claim, language) : null;
+  const word = tambolaWord(text);
+  if (word?.kind === 'next') return callNumbers(user, language);
+  if (word?.kind === 'ticket') return Promise.resolve(showTicket(user, language));
+  return word ? claimPrize(user, word.claim, language) : null;
 }
 
 function endTambola(

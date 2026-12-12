@@ -3,6 +3,10 @@ import { ChatTurn } from '../models/ChatTurn';
 import { Family } from '../models/Family';
 import { GameResult } from '../models/GameResult';
 import { MoodNote } from '../models/MoodNote';
+import { Alert } from '../models/Alert';
+import { FamilyTambola } from '../models/FamilyTambola';
+import { Story } from '../models/Story';
+import { Ukhana } from '../models/Ukhana';
 import { User, type UserDoc } from '../models/User';
 import type { Reply } from './reply';
 
@@ -33,6 +37,15 @@ export async function confirmDelete(user: UserDoc, language: Language): Promise<
     ChatTurn.deleteMany({ waId: user.waId }),
     GameResult.deleteMany({ waId: user.waId }),
     MoodNote.deleteMany({ waId: user.waId }),
+    Story.deleteMany({ waId: user.waId }),
+    Alert.deleteMany({ waId: user.waId }),
+    Ukhana.deleteMany({ waId: user.waId }),
+    // Their votes on others' ukhane, and their place in any family Tambola.
+    Ukhana.updateMany({ 'votes.waId': user.waId }, { $pull: { votes: { waId: user.waId } } }),
+    FamilyTambola.updateMany(
+      { 'players.waId': user.waId },
+      { $pull: { players: { waId: user.waId }, winners: { waId: user.waId } } },
+    ),
   ]);
   await User.deleteOne({ _id: user._id });
   // Remove the family too if nobody is left in it.

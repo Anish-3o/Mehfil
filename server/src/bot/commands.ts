@@ -15,6 +15,15 @@ const WORDS = {
   message: ['message', 'msg', 'संदेश', 'मेसेज', 'संदेश पाठवा', 'संदेश भेजें', 'message family'],
   points: ['points', 'score', 'leaderboard', 'गुण', 'अंक', 'स्कोर'],
   question: ['question', 'प्रश्न', 'सवाल', 'आठवण', 'याद'],
+  birthday: [
+    'birthday',
+    'my birthday',
+    'वाढदिवस',
+    'माझा वाढदिवस',
+    'जन्मदिन',
+    'मेरा जन्मदिन',
+    'जन्मदिवस',
+  ],
   sos: [
     'sos',
     'emergency',

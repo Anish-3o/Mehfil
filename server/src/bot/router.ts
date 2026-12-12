@@ -1,5 +1,11 @@
 import { env } from '../config/env';
 import { chat } from '../features/chat';
+import {
+  answerBirthday,
+  birthdayActive,
+  birthdayButton,
+  birthdayCommand,
+} from '../features/family/birthday';
 import { leaderboard } from '../features/family/leaderboard';
 import {
   answerQuestion,
@@ -9,7 +15,9 @@ import {
 } from '../features/family/question';
 import { deliverRelay, messageFamily, relayActive, relayButton } from '../features/family/relay';
 import { sendSos } from '../features/family/sos';
+import { voteButton } from '../features/family/ukhaneVotes';
 import { gameButton, hasActiveGame, playTurn, startGame } from '../features/games';
+import { familyTambolaButton, tambolaCommand } from '../features/games/familyTambola';
 import { t, type Language } from '../i18n/messages';
 import type { UserDoc } from '../models/User';
 import { matchCommand, type Command } from './commands';
@@ -22,8 +30,8 @@ import type { Reply } from './reply';
 /**
  * Decides what to do with one message (already turned into text if it was a voice note).
  * Order matters: delete and setup first, then SOS and other commands, then buttons, then a
- * message being passed to family, a move in the game being played, an answer to the family
- * question, and finally the friendly chat.
+ * message being passed to family, a birthday being given, a move in the game being played,
+ * an answer to the family question, and finally the friendly chat.
  */
 export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
   const language: Language = (user.language as Language | undefined) ?? env.DEFAULT_LANGUAGE;
@@ -60,18 +68,24 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
   }
 
   if (command) {
-    // Asking for something else cancels a family message that was about to be written.
-    if (user.relay) {
+    // Asking for something else cancels a family message that was about to be written,
+    // or a birthday that was about to be given.
+    if (user.relay || user.pendingBirthday) {
       user.set('relay', undefined);
+      user.set('pendingBirthday', undefined);
       await user.save();
     }
     return runCommand(user, command, language);
   }
 
   if (input.buttonId) {
+    const id = input.buttonId;
     const fromButton =
-      (await relayButton(user, input.buttonId, language)) ??
-      (await gameButton(user, input.buttonId, language));
+      (await relayButton(user, id, language)) ??
+      (await birthdayButton(user, id, language)) ??
+      (await voteButton(user, id, language)) ??
+      (await familyTambolaButton(user, id, language)) ??
+      (await gameButton(user, id, language));
     // An old button (from setup, or a finished game) is not an answer or a chat.
     return fromButton ?? [menuReply(user, language)];
   }
@@ -79,7 +93,11 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
   const text = input.text?.trim();
   if (text) {
     if (relayActive(user)) return deliverRelay(user, { text, voice: input.voice }, language);
-    const turn = hasActiveGame(user) ? playTurn(user, text, language) : null;
+    if (birthdayActive(user)) {
+      const saved = await answerBirthday(user, text, language);
+      if (saved) return saved;
+    }
+    const turn = hasActiveGame(user) ? playTurn(user, text, language, input.voice) : null;
     const played = await turn;
     if (played) return played;
     if (hasPendingQuestion(user) && looksLikeAnswer(text, Boolean(input.voice))) {
@@ -102,11 +120,14 @@ async function runCommand(user: UserDoc, command: Command, language: Language): 
       return leaderboard(user, language);
     case 'question':
       return questionCommand(user, language);
+    case 'birthday':
+      return birthdayCommand(user, language);
+    case 'tambola':
+      return tambolaCommand(user, language); // alone, or with the family
     case 'kodi':
     case 'mhani':
     case 'antakshari':
     case 'ukhane':
-    case 'tambola':
       return startGame(user, command.kind, language);
     case 'family':
       return [{ text: await familyCodeText(user, language) }];

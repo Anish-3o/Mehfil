@@ -13,7 +13,8 @@ export const STEPS = [
 ] as const;
 export type Step = (typeof STEPS)[number];
 
-export const GAMES = ['kodi', 'mhani', 'antakshari', 'ukhane', 'tambola'] as const;
+// 'ftambola' is family Tambola: one caller for the whole family (features/games/familyTambola.ts).
+export const GAMES = ['kodi', 'mhani', 'antakshari', 'ukhane', 'tambola', 'ftambola'] as const;
 export type GameKind = (typeof GAMES)[number];
 
 // The game in progress. Each game uses only some of the fields.
@@ -38,6 +39,8 @@ const activeGameSchema = new Schema(
     calls: { type: [Number], default: undefined },
     called: Number,
     claims: { type: [String], default: undefined },
+    // ftambola: the family game this person is playing in (models/FamilyTambola.ts).
+    roomId: { type: Schema.Types.ObjectId, ref: 'FamilyTambola' },
   },
   { _id: false },
 );
@@ -79,6 +82,25 @@ const userSchema = new Schema(
     askedQuestions: { type: [String], default: [] },
     // Elders: when the family last got the evening Family Pulse card about them.
     lastPulseAt: Date,
+    // Day and month of birth (no year), for birthday reminders.
+    birthday: {
+      type: new Schema({ day: Number, month: Number }, { _id: false }),
+      default: undefined,
+    },
+    // "My birthday": the next message is taken as the birthday of `for` (this person, or an
+    // elder in their family), until `until`. `tries` counts replies that were not a date.
+    pendingBirthday: {
+      type: new Schema({ for: String, until: Date, tries: Number }, { _id: false }),
+      default: undefined,
+    },
+    // IST day ("2026-12-12") of the last birthday notice about this person, so a job that
+    // runs twice does not send it twice.
+    birthdayNoticeOn: String,
+    // IST day this person last got the riddle of the day.
+    dailyRiddleOn: String,
+    // Elders: how far the "no message for days" alerts to family have gone (0, 1 or 2; see
+    // domain/inactivity.ts). Back to 0 when they write again.
+    inactivityLevel: { type: Number, default: 0 },
     // Set when the person asked to delete their data and must confirm.
     deleteRequestedAt: Date,
   },

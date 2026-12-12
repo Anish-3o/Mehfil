@@ -80,6 +80,9 @@ const envSchema = z.object({
   RAZORPAY_KEY_SECRET: optional(z.string().min(1)),
   RAZORPAY_WEBHOOK_SECRET: optional(z.string().min(1)),
 
+  // The site's address (e.g. https://mehfil.vercel.app), for links such as the privacy policy.
+  PUBLIC_URL: optional(z.string().url()),
+
   // Friendly chat replies (Claude) per person per day; after that, a nudge to play a game.
   DAILY_AI_LIMIT: z.coerce.number().int().min(1).default(80),
 

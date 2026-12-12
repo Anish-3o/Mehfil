@@ -53,10 +53,19 @@ export function moreReply(user: UserDoc, language: Language): Reply {
     // The Family plan, once payments are switched on.
     ...(env.BILLING_ENABLED ? [row('plan', 'menuPlan', 'menuPlanDesc', language)] : []),
     row('feedback', 'menuFeedback', 'menuFeedbackDesc', language),
+    row('privacy', 'menuPrivacy', null, language),
     row('language', 'menuLanguage', null, language),
     row('help', 'menuHelp', null, language),
   ];
   return { text: t(language, 'moreBody'), list: { button: t(language, 'menuButton'), rows } };
+}
+
+/** "गोपनीयता": what is kept and who sees it, in plain words, with a link to the full policy. */
+export function privacyReply(language: Language): Reply {
+  const link = env.PUBLIC_URL
+    ? `\n\n${t(language, 'privacyLink', { url: `${env.PUBLIC_URL.replace(/\/$/, '')}/privacy` })}`
+    : '';
+  return { text: t(language, 'privacySummary') + link };
 }
 
 /** "💚 तब्येत आणि वारी": medicines, doctor visits, the Virtual Wari, yoga and the scam check. */

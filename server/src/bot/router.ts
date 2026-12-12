@@ -45,7 +45,7 @@ import type { UserDoc } from '../models/User';
 import { matchCommand, type Command } from './commands';
 import { askDelete, cancelDelete, confirmDelete } from './deleteData';
 import { familyCodeText, joinFamily } from './family';
-import { careReply, languageReply, menuReply, moreReply } from './menu';
+import { careReply, languageReply, menuReply, moreReply, privacyReply } from './menu';
 import { chosenLanguage, onboard, type Input } from './onboarding';
 import type { Reply } from './reply';
 
@@ -67,6 +67,8 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
   if (command?.kind === 'delete') return askDelete(user, language);
   if (input.buttonId === 'delete:yes') return (await confirmDelete(user, language)) ?? [];
   if (input.buttonId === 'delete:no') return cancelDelete(user, language);
+  // What we keep can be asked at any time, also before agreeing to it during setup.
+  if (command?.kind === 'privacy') return [privacyReply(language)];
   // The pilot team asks for the report.
   if (isAdmin(user) && isReportRequest(input.text)) return reportReply();
 
@@ -183,6 +185,8 @@ async function runCommand(user: UserDoc, command: Command, language: Language): 
       return [careReply(language)];
     case 'plan':
       return planCommand(user, language);
+    case 'privacy':
+      return [privacyReply(language)];
     case 'medicine':
       return medicineCommand(user, language);
     case 'doctor':

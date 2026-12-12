@@ -2,6 +2,7 @@ import { Router, type Request, type Response } from 'express';
 import { runRenewalReminders } from '../features/billing/subscribe';
 import { runReminders } from '../features/care/reminders';
 import { runBirthdays } from '../features/family/birthday';
+import { runFestivals } from '../features/family/festivals';
 import { runInactivityCheck } from '../features/family/inactivity';
 import { runEveningPulse } from '../features/family/pulse';
 import { runWeeklyQuestion } from '../features/family/question';
@@ -40,7 +41,7 @@ async function part<T extends object>(
   }
 }
 
-// Every morning: birthdays, time capsules that open today, the riddle of the day (and on
+// Every morning: birthdays, time capsules that open today, a festival greeting (on festivals), the riddle of the day (and on
 // Wednesdays the "share your voice" nudge), alerts about elders gone quiet, and the pilot
 // feedback question for people at 1 or 3 weeks, and (with payments on) plans ending soon.
 cronRouter.all(
@@ -48,6 +49,7 @@ cronRouter.all(
   job(async () => ({
     birthdays: await part('birthdays', () => runBirthdays()),
     capsules: await part('capsules', () => runCapsules()),
+    festival: await part('festival', () => runFestivals()),
     riddle: await part('riddle', () => runDailyRiddle()),
     voicePrompt: await part('voicePrompt', () => runVoicePrompt()),
     inactivity: await part('inactivity', () => runInactivityCheck()),

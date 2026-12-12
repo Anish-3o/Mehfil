@@ -6,7 +6,7 @@ Elders play, share and laugh every day, families feel close, and care happens qu
 - **The full plan:** [MEHFIL_PLAN.md](MEHFIL_PLAN.md)
 - **Old Python code** (Doctor Ki Baat, kept as a reference while porting): [legacy/python/](legacy/python/)
 
-## Status: Stage 6 part A done (Family plan payments, daily AI limit)
+## Status: Stage 6 code done (launch): next is your launch checklist
 
 The bot on WhatsApp:
 
@@ -89,10 +89,16 @@ The bot on WhatsApp:
   Tambola, the evening card, quiet-day alerts, medicine reminders, doctor's advice. Always free: solo
   games, chat, the voice corner, Mehfil Radio, **SOS** and the **scam check**. Families are reminded 3 days
   before the plan ends. See [Family plan and payments](#family-plan-and-payments).
+- **🪔 Festivals (Stage 6):** on Makar Sankranti, Gudi Padwa, Ashadhi Ekadashi, Ganeshotsav and Diwali,
+  everyone gets a greeting with something to do together (an ukhana, a recipe, an Abhang or aarti, the
+  Wari, a wish to send). Dates for 2027–2028 are in `server/src/culture/festivals.ts`; add each new year.
+- **🔒 Privacy:** `गोपनीयता` / `privacy` (also in More, and allowed before agreeing during setup) gives a
+  plain-words summary and a link to the full policy (`PUBLIC_URL/privacy`). Public pages: `/privacy`
+  and `/terms` (with the refund policy Razorpay asks for).
 - **Daily AI limit:** after `DAILY_AI_LIMIT` chat replies in a day (80), Mehfil suggests a game instead.
 - **Words that always work:** `मेनू` / menu, `कोडे`, `म्हण`, `अंताक्षरी`, `उखाणा`, `तंबोला`,
   `संदेश`, `गुण`, `प्रश्न`, `वाढदिवस`, `आवाज`, `ओवी`, `अभंग`, `गोष्ट`, `कविता`, `रेसिपी`,
-  `सल्ला`, `कॅप्सूल`, `खजिना`, `रेडिओ`, `फर्माईश`, `तब्येत`, `औषध`, `घेतली`, `डॉक्टर`, `वारी`, `योग`, `खरं की फसवं?`, `प्लॅन`, `अभिप्राय`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
+  `सल्ला`, `कॅप्सूल`, `खजिना`, `रेडिओ`, `फर्माईश`, `तब्येत`, `औषध`, `घेतली`, `डॉक्टर`, `वारी`, `योग`, `खरं की फसवं?`, `प्लॅन`, `गोपनीयता`, `अभिप्राय`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
   and `माहिती पुसा` / `delete my data` (erases everything after a confirmation).
 
 - **Pilot tools (Stage 3):** a daily activity count per person (no content), a pilot report for the
@@ -100,7 +106,7 @@ The bot on WhatsApp:
   after 1 and 3 weeks, or any time with `अभिप्राय` / `feedback`. The report also shows how many elders
   shared their voice each week (Stage 4's goal). See [Pilot](#pilot).
 
-Next: Stage 6 part B (festival calendar, privacy policy page), and the Pune pilot (see [Pilot](#pilot)).
+Next: the Pune pilot (see [Pilot](#pilot)) and the [launch checklist](#launch-checklist). Stage 7 (grow) comes after.
 
 ## Tech stack
 
@@ -154,7 +160,7 @@ mehfil/
 │   │   │                     Visit, Exercise, Payment, ProcessedMessage
 │   │   └── middleware/, utils/
 │   └── tests/
-├── public/                   placeholder home page
+├── public/                   home page, privacy policy, terms of use
 ├── docker-compose.yml        local MongoDB
 └── legacy/python/            the old Doctor Ki Baat code
 ```
@@ -306,6 +312,26 @@ saying who paid. To change what is paid, see `server/src/features/billing/access
 
 Before charging, also: move to paid hosting (Vercel's free plan is non-commercial only), publish a
 privacy policy and terms, and make sure Razorpay's checkout shows the business name you registered.
+
+## Launch checklist
+
+The code for launch is done; these steps are yours:
+
+1. **Fill in the pages:** replace every `[...]` in `public/privacy.html`, `public/terms.html` and
+   `public/index.html` (business name, address, contact email, grievance officer, prices, trial days,
+   date). Have a lawyer check them against India's DPDP Act before charging anyone.
+2. **Set `PUBLIC_URL`** to your site's address, so the bot links to the policy.
+3. **Meta:** business verification, the WhatsApp display name, the privacy policy URL in the app
+   settings, and the two templates approved in mr, hi and en (see [Templates](#templates)); then
+   `USE_TEMPLATES=true`.
+4. **Paid hosting:** Vercel Pro (the free plan is non-commercial), a paid MongoDB Atlas tier with
+   backups, the reminders scheduler (every 15 minutes) and the Radio worker.
+5. **Razorpay:** website verification uses the home, privacy, terms (refunds) and contact pages; then
+   live keys and the webhook (see [Family plan and payments](#family-plan-and-payments)), and
+   `BILLING_ENABLED=true`.
+6. **Content checks:** a native speaker for all Marathi and Hindi text (`messages.ts`, `culture/`),
+   a yoga teacher for the routines, and the festival dates against Kalnirnay each year.
+7. **Launch near a festival** (Ganeshotsav or Diwali) and aim for the first 100 paying families.
 
 ## Pilot
 

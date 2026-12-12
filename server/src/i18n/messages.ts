@@ -1687,6 +1687,19 @@ const MESSAGES = {
     en: "We've chatted a lot today! 😊 Let's talk again tomorrow. How about a game meanwhile?",
   },
 
+  // --- privacy (Stage 6) ---
+  menuPrivacy: { mr: '🔒 गोपनीयता', hi: '🔒 गोपनीयता', en: '🔒 Privacy' },
+  privacySummary: {
+    mr: '🔒 तुमची माहिती, सोप्या शब्दांत:\n• आम्ही ठेवतो: नाव, नंबर, भाषा, कुटुंब, गप्पा (30 दिवस), खेळांचे गुण, मूड, तुम्ही जपलेले आवाज, औषधं आणि डॉक्टरांचे सारांश.\n• कुटुंबाला दिसतं: मूड, छोट्या नोंदी, तुम्ही शेअर केलेलं. तुमच्या गप्पा कधीच नाहीत.\n• मदतीसाठी वापरतो: WhatsApp (Meta), Claude (Anthropic), Sarvam (आवाज), पेमेंटसाठी Razorpay.\n• माहिती विकत नाही, जाहिराती नाहीत.\n• सगळं पुसायचं असेल तर "माहिती पुसा" पाठवा.',
+    hi: '🔒 आपकी जानकारी, आसान शब्दों में:\n• हम रखते हैं: नाम, नंबर, भाषा, परिवार, बातें (30 दिन), खेलों के अंक, मूड, आपकी सहेजी आवाज़ें, दवाइयाँ और डॉक्टर के सारांश।\n• परिवार देखता है: मूड, छोटे नोट, जो आपने शेयर किया। आपकी बातें कभी नहीं।\n• मदद के लिए: WhatsApp (Meta), Claude (Anthropic), Sarvam (आवाज़), भुगतान के लिए Razorpay।\n• जानकारी बेचते नहीं, विज्ञापन नहीं।\n• सब मिटाना हो तो "डेटा हटाओ" भेजें।',
+    en: '🔒 Your data, in plain words:\n• We keep: your name, number, language, family, chats (30 days), game scores, mood, recordings you keep, medicines and doctor summaries.\n• Your family sees: your mood, short notes and what you share. Never your chats.\n• We use: WhatsApp (Meta), Claude (Anthropic), Sarvam (voice), and Razorpay for payments.\n• We never sell data and show no ads.\n• Send "DELETE MY DATA" to erase everything.',
+  },
+  privacyLink: {
+    mr: 'पूर्ण धोरण: {url}',
+    hi: 'पूरी नीति: {url}',
+    en: 'Full policy: {url}',
+  },
+
   // --- delete my data ---
   deleteConfirm: {
     mr: 'नक्की? तुमचं नाव, संदेश, गुण आणि मूडच्या नोंदी कायमच्या पुसल्या जातील.',

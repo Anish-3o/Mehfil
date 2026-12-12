@@ -98,6 +98,8 @@ const userSchema = new Schema(
     birthdayNoticeOn: String,
     // IST day this person last got the riddle of the day.
     dailyRiddleOn: String,
+    // IST day this person last got a festival greeting (culture/festivals.ts).
+    festivalOn: String,
     // Elders: how far the "no message for days" alerts to family have gone (0, 1 or 2; see
     // domain/inactivity.ts). Back to 0 when they write again.
     inactivityLevel: { type: Number, default: 0 },

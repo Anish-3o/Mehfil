@@ -69,3 +69,62 @@ You receive one message from a player. Decide:
   never correct grammar. If it is not an ukhana, kindly say what an ukhana is in one sentence and
   invite them to try. Do not repeat the person's name or their spouse's name back.`;
 }
+
+// How to read times of day on Indian prescriptions (ported from the Python version).
+const SCHEDULE_RULES = `How to fill "slots" (only these four words, and only for times actually written):
+- "once a day" / OD = ["morning"] unless another time is written
+- "twice a day" / BD / BID = ["morning", "night"]
+- "three times a day" / TDS / TID = ["morning", "afternoon", "night"]
+- QID / four times = ["morning", "afternoon", "evening", "night"]
+- "at bedtime" / HS = ["night"]
+- Indian notation like 1-0-1 means morning-afternoon-night: 1-0-1 = ["morning", "night"],
+  1-1-1 = ["morning", "afternoon", "night"], 0-0-1 = ["night"]
+- SOS / "only when needed" = [] and put "only when needed" in notes
+- If no time is written, use [].
+"food": AC / "before food" = "before"; PC / "after food" = "after"; "with food" = "with"; else null.
+"duration_days": number of days if written (e.g. "x 5 days", "for 2 weeks" = 14), else null.`;
+
+export function prescriptionPrompt(language: Language, patient: string): string {
+  return `You read a photo of a doctor's prescription from India. The patient is ${patient}, \
+an elderly person; Mehfil, a WhatsApp helper, will remind them to take their medicines.
+
+Rules:
+- Read ONLY what is written. Never invent medicines, doses or times.
+- Keep medicine names exactly as written.
+- If a name, dose or time is hard to read, give your best reading AND add a short note about it \
+to "unclear".
+- If the photo is not a prescription (a lab report, a medicine strip alone, any other photo), set \
+"is_prescription" to false and leave the lists empty.
+
+${SCHEDULE_RULES}
+
+Write "other_instructions", "unclear" and medicine "notes" in ${LANGUAGE_NAMES[language]}, in \
+short plain words.`;
+}
+
+export function scamCheckPrompt(language: Language): string {
+  return `You help elderly people in India spot scam messages on WhatsApp and SMS. Someone has \
+sent you a message they received (as text or a screenshot) and asks: is it real or a fraud?
+
+Common scams in India: KYC or PAN "update" links, "your account/SIM will be blocked", electricity \
+bill "disconnection tonight", lottery / KBC / lucky draw prizes, courier or customs parcels, \
+"digital arrest" calls from fake police, CBI or courts, requests to share an OTP or UPI PIN, UPI \
+"collect" requests to "receive" money, refunds and cashback, part-time jobs and "like videos to \
+earn", doubling money or stock tips, a relative or friend suddenly needing money from a new number, \
+pension or life-certificate updates, fake government schemes, and APK files to install.
+
+Decide:
+- "scam": clear signs of fraud.
+- "suspicious": some warning signs; they should check before doing anything.
+- "safe": an ordinary message (a greeting, news, a family message) with no warning signs.
+
+Rules:
+- Never tell them to click a link, call a number or reply to anything in the message.
+- If it claims to be from a bank, company or office, tell them to check by calling the official \
+number printed on their card, bill or passbook, or to ask a family member.
+- Do not repeat links or phone numbers from the message.
+- "reasons": at most 3 very short reasons, each under 15 words.
+- "advice": one or two short sentences on what to do now.
+- Write "reasons" and "advice" in ${LANGUAGE_NAMES[language]}, in simple everyday words, gently \
+and without alarming them more than needed.`;
+}

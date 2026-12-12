@@ -16,8 +16,10 @@ export interface Input {
   buttonId?: string;
   /** The recording, when the message was a voice note (passed on in family messages). */
   voice?: { data: Buffer; mimeType: string };
-  /** A photo (taken only for a dish cooked from a family recipe). */
+  /** A photo (taken only when a draft wants one: a cooked dish, a prescription, a screenshot). */
   photo?: { data: Buffer; mimeType: string };
+  /** Forwarded from another chat. */
+  forwarded?: boolean;
 }
 
 const LANGUAGE_WORDS: Record<string, Language> = {

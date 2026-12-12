@@ -1,4 +1,7 @@
 import { env } from '../config/env';
+import { medicineButton, medicineCommand } from '../features/care/medicines';
+import { takenButton, takenReply } from '../features/care/reminders';
+import { autoScamCheck, scamCommand, shouldAutoCheck } from '../features/care/scam';
 import { chat } from '../features/chat';
 import {
   answerBirthday,
@@ -45,7 +48,8 @@ import type { Reply } from './reply';
  * Decides what to do with one message (already turned into text if it was a voice note).
  * Order matters: delete and setup first, then SOS and other commands, then buttons, then a
  * message being passed to family, a voice feature's next message (a recording, a recipe, a
- * question for Aaji), a birthday being given, a move in the game being played, an answer to
+ * question for Aaji, a medicine's name), a birthday being given, a forwarded message that
+ * may be a scam, a move in the game being played, an answer to
  * the family question, and finally the friendly chat.
  */
 export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
@@ -104,6 +108,8 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
       (await birthdayButton(user, id, language)) ??
       (await feedbackButton(user, id, language)) ??
       (await voiceButton(user, id, language)) ??
+      (await medicineButton(user, id, language)) ??
+      (await takenButton(user, id, language)) ??
       (await voteButton(user, id, language)) ??
       (await familyTambolaButton(user, id, language)) ??
       (await gameButton(user, id, language));
@@ -122,6 +128,8 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
       const saved = await answerBirthday(user, text, language);
       if (saved) return saved;
     }
+    // A forwarded message with a link, or about money, OTPs or the police: check it for a scam.
+    if (shouldAutoCheck(text, input.forwarded)) return autoScamCheck(text, language);
     const turn = hasActiveGame(user) ? playTurn(user, text, language, input.voice) : null;
     const played = await turn;
     if (played) return played;
@@ -149,6 +157,12 @@ async function runCommand(user: UserDoc, command: Command, language: Language): 
       return birthdayCommand(user, language);
     case 'feedback':
       return [feedbackQuestion(language)];
+    case 'medicine':
+      return medicineCommand(user, language);
+    case 'taken':
+      return takenReply(user, language);
+    case 'scam':
+      return scamCommand(user, language);
     case 'voice':
       return [voiceMenu(user, language)];
     case 'ovi':

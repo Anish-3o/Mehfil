@@ -22,7 +22,16 @@ export interface VoiceInput {
 }
 
 export type DraftKind =
-  'heritage' | 'recipe' | 'ask' | 'answer' | 'capsule' | 'cooked' | 'dedication';
+  | 'heritage'
+  | 'recipe'
+  | 'ask'
+  | 'answer'
+  | 'capsule'
+  | 'cooked'
+  | 'dedication'
+  | 'medicine'
+  | 'prescription'
+  | 'scam';
 export interface Draft {
   kind: DraftKind;
   step?: string;

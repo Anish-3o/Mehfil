@@ -48,6 +48,8 @@ export function moreReply(user: UserDoc, language: Language): Reply {
     // Adding a parent is for family members; it would only confuse an elder's menu.
     ...(user.role === 'family' ? [row('add', 'menuAdd', 'menuAddDesc', language)] : []),
     row('birthday', 'menuBirthday', 'menuBirthdayDesc', language),
+    row('medicine', 'menuMedicine', 'menuMedicineDesc', language),
+    row('scam', 'menuScam', 'menuScamDesc', language),
     row('feedback', 'menuFeedback', 'menuFeedbackDesc', language),
     row('language', 'menuLanguage', null, language),
     row('help', 'menuHelp', null, language),

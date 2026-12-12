@@ -35,3 +35,14 @@ export function istDay(now = Date.now()): IstDay {
 
 /** The IST day `days` after the one containing `now` (negative for days before). */
 export const istDayAfter = (now: number, days: number): IstDay => istDay(now + days * DAY_MS);
+
+/** Minutes since midnight in India (0–1439), for "is it 8:00 yet?" checks. */
+export const istMinutes = (now = Date.now()): number =>
+  Math.floor(((now + IST_OFFSET_MS) % DAY_MS) / 60000);
+
+/** The IST day key `days` after a day key ("2026-12-12" + 3 = "2026-12-15"). */
+export function addDays(key: string, days: number): string {
+  const [year, month, day] = key.split('-').map(Number);
+  // UTC midnight of that date is 05:30 the same date in India.
+  return istDay(Date.UTC(year, month - 1, day + days)).key;
+}

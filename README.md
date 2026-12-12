@@ -6,7 +6,7 @@ Elders play, share and laugh every day, families feel close, and care happens qu
 - **The full plan:** [MEHFIL_PLAN.md](MEHFIL_PLAN.md)
 - **Old Python code** (Doctor Ki Baat, kept as a reference while porting): [legacy/python/](legacy/python/)
 
-## Status: Stage 4 done (voice and heritage)
+## Status: Stage 5 part A done (medicine reminders, scam check)
 
 The bot on WhatsApp:
 
@@ -59,9 +59,22 @@ The bot on WhatsApp:
     dedications (`फर्माईश`), the family's best recordings (most ❤️ first), each introduced by the radio
     voice, and a goodbye. `रेडिओ` plays the latest show again. Only the family's own voices are used.
     The show is made by a separate worker with ffmpeg (see [Mehfil Radio worker](#mehfil-radio-worker)).
+- **💚 Care (Stage 5), kept quiet in the background:**
+  - 💊 **Medicine reminders:** `औषध` (or More → Medicines). An elder adds their own; a son or daughter
+    can add a parent's (the parent hears it from Mehfil). Type or say the name and dose, then tap the
+    times (morning, afternoon, evening, night, or a mix). Or send a **prescription photo**: Claude
+    reads it, shows what it read with "please check with the doctor or chemist", and reminders start
+    only after "✅ Correct". Each person can change their four reminder times.
+  - At the time, the elder gets one reminder with a **✅ Taken** button (or replies `घेतली`). If it is
+    not marked taken after an hour, the family is told gently, with a button to message them; if the
+    elder takes it later, the family hears that too. The evening card shows "medicines: 2 of 2 taken".
+  - 🚨 **Real or scam?** `खरं की फसवं?` then forward the message or send a screenshot. Claude says
+    🚨 scam, ⚠️ suspicious or ✅ safe, with short reasons, and always the rule "never share an OTP or PIN;
+    call 1930 if cheated". A forwarded message with a link, or words about money, OTPs, prizes or the
+    police, is checked without asking. Without the AI, the warning signs alone decide (never "safe").
 - **Words that always work:** `मेनू` / menu, `कोडे`, `म्हण`, `अंताक्षरी`, `उखाणा`, `तंबोला`,
   `संदेश`, `गुण`, `प्रश्न`, `वाढदिवस`, `आवाज`, `ओवी`, `अभंग`, `गोष्ट`, `कविता`, `रेसिपी`,
-  `सल्ला`, `कॅप्सूल`, `खजिना`, `रेडिओ`, `फर्माईश`, `अभिप्राय`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
+  `सल्ला`, `कॅप्सूल`, `खजिना`, `रेडिओ`, `फर्माईश`, `औषध`, `घेतली`, `खरं की फसवं?`, `अभिप्राय`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
   and `माहिती पुसा` / `delete my data` (erases everything after a confirmation).
 
 - **Pilot tools (Stage 3):** a daily activity count per person (no content), a pilot report for the
@@ -69,7 +82,7 @@ The bot on WhatsApp:
   after 1 and 3 weeks, or any time with `अभिप्राय` / `feedback`. The report also shows how many elders
   shared their voice each week (Stage 4's goal). See [Pilot](#pilot).
 
-Next: run the Pune pilot (see [Pilot](#pilot)), then Stage 5 (care + Wari).
+Next: Stage 5 part B (Virtual Wari, yoga, doctor-visit summaries), and the Pune pilot (see [Pilot](#pilot)).
 
 ## Tech stack
 
@@ -93,7 +106,8 @@ mehfil/
 │   │   ├── app.ts            Express app (webhook mounted before the JSON parser)
 │   │   ├── server.ts         local server   ·  vercel.ts  serverless entry
 │   │   ├── config/           env.ts (Zod-checked settings), db.ts
-│   │   ├── routes/           webhook (GET verify, POST messages), cron (morning, evening, weekly),
+│   │   ├── routes/           webhook (GET verify, POST messages), cron (morning, evening, weekly,
+│   │   │                     reminders),
 │   │   │                     admin (pilot report), health
 │   │   ├── whatsapp/         signature check, webhook parser, Cloud API client
 │   │   ├── bot/              handleMessage → router → onboarding, commands, family, menu, delete,
@@ -103,16 +117,19 @@ mehfil/
 │   │   │                     leaderboard, sos, birthday, inactivity, ukhane votes),
 │   │   │                     pilot/ (activity counts, report, feedback), voice/ (heritage,
 │   │   │                     rasoi, ask, capsule, treasure), radio/ (weekly show, listen,
-│   │   │                     dedications)
+│   │   │                     dedications), care/ (medicines, reminders, scam check)
 │   │   ├── worker/radio.ts   the Mehfil Radio worker (runs outside Vercel, with ffmpeg)
 │   │   ├── culture/          riddles, proverbs, songs, ukhane examples, family questions
 │   │   ├── domain/           answer matching, antakshari letters, tambola tickets, pulse colours,
-│   │   │                     birthday dates, capsule dates, quiet-day levels
-│   │   ├── ai/               claude, sarvam, companion reply, ukhana judge, prompts
+│   │   │                     birthday dates, capsule dates, quiet-day levels, medicine
+│   │   │                     schedules, scam signs
+│   │   ├── ai/               claude, sarvam, companion reply, ukhana judge, care (prescription,
+│   │   │                     scam), prompts
 │   │   ├── i18n/             fixed messages in Marathi, Hindi, English
 │   │   ├── models/           User, Family, ChatTurn, GameResult, MoodNote, Story, Alert,
 │   │   │                     Ukhana, FamilyTambola, DailyActivity, Feedback, Keepsake,
-│   │   │                     Recording, Capsule, RadioShow, Dedication, ProcessedMessage
+│   │   │                     Recording, Capsule, RadioShow, Dedication, Medicine, DoseLog,
+│   │   │                     ProcessedMessage
 │   │   └── middleware/, utils/
 │   └── tests/
 ├── public/                   placeholder home page
@@ -191,6 +208,8 @@ In Meta's dashboard → **WhatsApp → Configuration**:
    `/api/cron/morning`; the best ukhana of the week comes with `/api/cron/weekly`.
 7. Voice corner: from the elder's phone send **ओवी** and sing a voice note, send **रेसिपी**, and try
    **कॅप्सूल**; from the other phone send **सल्ला**, tap "👩‍🍳 I cooked it!" and send a photo, then **खजिना**.
+8. Care: send **औषध**, add a medicine with a time a few minutes ahead (⏰ Reminder times), then call
+   `/api/cron/reminders` after that time. Tap ✅ Taken. Forward a fake "KYC update" SMS to the bot.
 
 **Also test with elderly voices:** ask 3–5 Aaji/Ajoba to send a voice note (slow speech, dialect, background TV).
 Note how often Sarvam hears them correctly. This decides whether voice works for real users.
@@ -214,6 +233,11 @@ npm run typecheck
    birthdays, the riddle of the day and quiet-day alerts every day at 8 am IST, the Family Pulse every
    day at 8:30 pm IST, and the family question (and best ukhana) on Sundays at 11 am IST.
    On the Hobby plan a job may run up to an hour late.
+5. **Medicine reminders need a job every 15 minutes,** which the Hobby plan cannot run (its crons run
+   once a day). Use a free outside scheduler such as cron-job.org: call
+   `https://<your-project>.vercel.app/api/cron/reminders` every 15 minutes with the header
+   `Authorization: Bearer <CRON_SECRET>`. (On Vercel Pro you can add it to `vercel.json` instead.)
+   A reminder goes out up to 30 minutes after its time, and never twice.
 
 Vercel's free Hobby plan is for non-commercial use only. Move to a paid plan before charging users.
 
@@ -270,7 +294,7 @@ The goal (MEHFIL_PLAN.md): 20–30 elders through one Jyeshtha Nagrik Sangh and 
 
 WhatsApp lets the bot message someone freely only within 24 hours of their last message to it.
 Outside that window, messages the bot starts (the evening card, a family message, the weekly question,
-a birthday, the riddle of the day for elders, an SOS or quiet-day alert) need a **template** approved by Meta, and Meta charges for each one. Until templates are approved,
+a birthday, the riddle of the day for elders, a medicine reminder, an SOS or quiet-day alert) need a **template** approved by Meta, and Meta charges for each one. Until templates are approved,
 keep `USE_TEMPLATES=false`: those messages are then skipped, and the sender is told honestly.
 
 Create two templates in **WhatsApp Manager → Message templates**, each in Marathi (`mr`), Hindi (`hi`)
@@ -291,7 +315,11 @@ Design tip: elders who play daily keep their window open, so most messages to th
   is small, so the bot often runs out of songs (and you win). Sung voice notes may be transcribed poorly: test with real singing.
 - **Recordings are stored in MongoDB** (fine for a pilot: a voice note is usually 50–500 KB). Before
   launch, move them to a file store such as S3 or Cloudflare R2. Photos are taken only for a dish cooked
-  from a family recipe, and are passed on, not kept.
+  from a family recipe, and are passed on, not kept. Prescription photos and scam screenshots are read
+  by Claude and not kept.
+- **Medicine reminders outside the 24-hour window** go as the `mehfil_update` template, which has no
+  ✅ button: the elder replies `घेतली` instead. A reminder skipped (templates off) is not reported to
+  the family as missed. Reminders are for remembering only: Mehfil never suggests a medicine or a dose.
 - **Tambola tickets are text,** with called numbers struck through. Ticket images come later. In family
   Tambola, players whose 24-hour window has closed miss the numbers (no templates mid-game).
 - **The bot cannot write first** without templates (see Templates): a parent added by family is greeted

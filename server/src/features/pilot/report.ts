@@ -7,7 +7,9 @@ import { DailyActivity } from '../../models/DailyActivity';
 import { FamilyTambola } from '../../models/FamilyTambola';
 import { Capsule } from '../../models/Capsule';
 import { Feedback } from '../../models/Feedback';
+import { DoseLog } from '../../models/DoseLog';
 import { Keepsake } from '../../models/Keepsake';
+import { Medicine } from '../../models/Medicine';
 import { GameResult } from '../../models/GameResult';
 import { Story } from '../../models/Story';
 import { Ukhana } from '../../models/Ukhana';
@@ -50,6 +52,14 @@ export interface PilotReport {
     questionsAsked7d: number;
     questionsAnswered7d: number;
     capsulesSealed7d: number;
+  };
+  /** Stage 5: medicine reminders. */
+  care: {
+    /** People with at least one medicine being reminded. */
+    peopleWithMedicines: number;
+    reminders7d: number;
+    taken7d: number;
+    missedAlerts7d: number;
   };
   feedback: {
     love: number;
@@ -141,6 +151,13 @@ export async function pilotReport(now = Date.now()): Promise<PilotReport> {
       Feedback.find().sort({ createdAt: -1 }).limit(5).lean(),
     ]);
 
+  const [medicinePeople, reminders7d, taken7d, missedAlerts7d] = await Promise.all([
+    Medicine.distinct('waId', { active: true }),
+    DoseLog.countDocuments({ sentAt: since, result: { $in: ['sent', 'templated'] } }),
+    DoseLog.countDocuments({ sentAt: since, takenAt: { $ne: null } }),
+    DoseLog.countDocuments({ familyNotifiedAt: since }),
+  ]);
+
   const nameOf = new Map(people.map((p) => [p.waId, p.name ?? p.waId]));
   const ratingCount = (r: string) => ratings.find((x) => x._id === r)?.n ?? 0;
 
@@ -174,6 +191,12 @@ export async function pilotReport(now = Date.now()): Promise<PilotReport> {
       questionsAsked7d: questionsAsked,
       questionsAnswered7d: questionsAnswered,
       capsulesSealed7d: capsulesSealed,
+    },
+    care: {
+      peopleWithMedicines: medicinePeople.length,
+      reminders7d,
+      taken7d,
+      missedAlerts7d,
     },
     feedback: {
       love: ratingCount('love'),
@@ -226,6 +249,9 @@ export function reportText(r: PilotReport): string {
         .join(', ') || 'nothing new'
     }`,
     `🙋 Ask Aaji: ${r.voice.questionsAsked7d} asked, ${r.voice.questionsAnswered7d} answered · ⏳ capsules sealed: ${r.voice.capsulesSealed7d}`,
+    '',
+    '*Care (last 7 days)*',
+    `💊 People with medicine reminders: ${r.care.peopleWithMedicines} · reminders sent: ${r.care.reminders7d}, marked taken: ${r.care.taken7d} (${pct(r.care.taken7d, r.care.reminders7d)}) · missed, family told: ${r.care.missedAlerts7d}`,
     '',
     `*Feedback* (all time): 😍 ${r.feedback.love} · 🙂 ${r.feedback.ok} · 🙁 ${r.feedback.dislike}`,
     ...r.feedback.latest.map(

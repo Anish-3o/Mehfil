@@ -6,6 +6,8 @@ import { MoodNote } from '../models/MoodNote';
 import { Alert } from '../models/Alert';
 import { Capsule } from '../models/Capsule';
 import { Dedication } from '../models/Dedication';
+import { DoseLog } from '../models/DoseLog';
+import { Medicine } from '../models/Medicine';
 import { RadioShow } from '../models/RadioShow';
 import { Keepsake } from '../models/Keepsake';
 import { Recording } from '../models/Recording';
@@ -56,6 +58,10 @@ export async function confirmDelete(user: UserDoc, language: Language): Promise<
     Capsule.deleteMany(capsules),
     RadioShow.deleteMany(shows),
     Dedication.deleteMany({ waId: user.waId }),
+    // Their medicines and reminders. Medicines they added for a parent stay with the parent.
+    Medicine.deleteMany({ waId: user.waId }),
+    DoseLog.deleteMany({ waId: user.waId }),
+    Medicine.updateMany({ addedBy: user.waId }, { $unset: { addedBy: 1 } }),
     Recording.deleteMany({ $or: [{ waId: user.waId }, { _id: { $in: recordingIds } }] }),
     Keepsake.updateMany(
       { $or: [{ hearts: user.waId }, { 'cooks.waId': user.waId }] },

@@ -1,4 +1,5 @@
 import { Router, type Request, type Response } from 'express';
+import { runReminders } from '../features/care/reminders';
 import { runBirthdays } from '../features/family/birthday';
 import { runInactivityCheck } from '../features/family/inactivity';
 import { runEveningPulse } from '../features/family/pulse';
@@ -51,6 +52,12 @@ cronRouter.all(
     inactivity: await part('inactivity', () => runInactivityCheck()),
     feedback: await part('feedback', () => runFeedbackAsks()),
   })),
+);
+// Every 15 minutes (from an outside scheduler such as cron-job.org; Vercel's Hobby plan runs
+// crons only once a day): medicine reminders that are due, and missed ones to family.
+cronRouter.all(
+  '/reminders',
+  job(() => runReminders()),
 );
 // Every evening: the Family Pulse card about each elder, to their family.
 cronRouter.all(

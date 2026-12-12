@@ -53,7 +53,7 @@ export async function handleMessage(msg: IncomingMessage): Promise<void> {
       return;
     }
   } else if (msg.type === 'image' && msg.mediaId && draftWantsPhoto(user)) {
-    // Photos are only taken for a dish cooked from a family recipe.
+    // Photos are only taken when a draft wants one (a cooked dish, a prescription, a scam check).
     photo = await downloadMedia(msg.mediaId);
     text = '';
   } else if (msg.type !== 'text') {
@@ -64,7 +64,13 @@ export async function handleMessage(msg: IncomingMessage): Promise<void> {
   // A time capsule that opened while this person was away arrives now.
   await openWaitingCapsules(user);
 
-  const replies = await route(user, { text, buttonId: msg.buttonId, voice, photo });
+  const replies = await route(user, {
+    text,
+    buttonId: msg.buttonId,
+    voice,
+    photo,
+    forwarded: msg.forwarded,
+  });
   // The language may have just been chosen or changed; speak in the new one.
   const replyLanguage: Language = (user.language as Language | undefined) ?? language;
   await sendReplies(msg.waId, replies, voice ? { language: replyLanguage } : null);

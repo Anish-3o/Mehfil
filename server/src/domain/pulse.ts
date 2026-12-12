@@ -20,6 +20,8 @@ export interface DayActivity {
   concerns: number;
   /** Short notes for the family, e.g. "mentioned knee pain". */
   notes: string[];
+  /** Medicine reminders in the last 24 hours, and how many were marked taken. */
+  doses?: { total: number; taken: number };
   /** When the elder last wrote to us (any time). */
   lastInboundAt?: Date | null;
 }

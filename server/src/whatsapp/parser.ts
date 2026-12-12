@@ -14,6 +14,8 @@ export interface IncomingMessage {
   mediaId?: string;
   mimeType?: string;
   profileName?: string;
+  /** The person forwarded it from another chat (used to offer a scam check). */
+  forwarded?: boolean;
 }
 
 const MEDIA_TYPES = new Set(['audio', 'image', 'document', 'video', 'sticker']);
@@ -41,6 +43,7 @@ interface RawMessage {
     button_reply?: { id?: string; title?: string };
     list_reply?: { id?: string; title?: string };
   };
+  context?: { forwarded?: boolean; frequently_forwarded?: boolean };
   [mediaType: string]: unknown;
 }
 
@@ -65,6 +68,7 @@ export function parseWebhook(payload: unknown): IncomingMessage[] {
 function parseOne(msg: RawMessage, id: string, waId: string, profileName?: string) {
   const type = msg.type ?? 'unknown';
   const parsed: IncomingMessage = { id, waId, type, profileName };
+  if (msg.context?.forwarded || msg.context?.frequently_forwarded) parsed.forwarded = true;
 
   if (type === 'text') {
     parsed.text = msg.text?.body ?? '';

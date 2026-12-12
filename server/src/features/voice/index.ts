@@ -3,6 +3,8 @@ import { languageOf, notify, tally, type NotifyResult } from '../../bot/notify';
 import { t, type Language, type MessageKey } from '../../i18n/messages';
 import { User, type UserDoc } from '../../models/User';
 import { istDay } from '../../utils/istDate';
+import { medicineStep, readPrescriptionPhoto } from '../care/medicines';
+import { finishScamCheck } from '../care/scam';
 import { finishDedication } from '../radio/listen';
 import { answerButtonTapped, askButton, finishAnswer, finishAsk } from './ask';
 import { capsuleButton, capsuleStep } from './capsule';
@@ -74,9 +76,13 @@ export function draftWantsVoice(user: UserDoc): boolean {
   );
 }
 
-/** True when the draft waits for a photo (a dish cooked from a family recipe). */
+// Drafts that take a photo: a dish cooked from a family recipe, a prescription, a screenshot
+// of a message to check for a scam.
+const PHOTO_DRAFTS = new Set(['cooked', 'prescription', 'scam']);
+
+/** True when the draft waits for a photo. */
 export const draftWantsPhoto = (user: UserDoc) =>
-  draftActive(user) && user.draft!.kind === 'cooked';
+  draftActive(user) && PHOTO_DRAFTS.has(user.draft!.kind);
 
 /** The next message for the draft in progress. */
 export async function continueDraft(
@@ -84,8 +90,10 @@ export async function continueDraft(
   input: VoiceInput,
   language: Language,
 ): Promise<Reply[]> {
-  // Only a cooked dish takes a photo; anything else needs words or a recording.
-  if (input.photo && user.draft!.kind !== 'cooked') return [{ text: t(language, 'unsupported') }];
+  // Only some drafts take a photo; the rest need words or a recording.
+  if (input.photo && !PHOTO_DRAFTS.has(user.draft!.kind)) {
+    return [{ text: t(language, 'unsupported') }];
+  }
   if (!input.text.trim() && !input.voice && !input.photo)
     return [{ text: t(language, 'didntHear') }];
   switch (user.draft!.kind) {
@@ -103,6 +111,12 @@ export async function continueDraft(
       return finishCooked(user, input, language);
     case 'dedication':
       return finishDedication(user, input, language);
+    case 'medicine':
+      return medicineStep(user, input, language);
+    case 'prescription':
+      return readPrescriptionPhoto(user, input, language);
+    case 'scam':
+      return finishScamCheck(user, input, language);
   }
 }
 

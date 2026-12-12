@@ -101,21 +101,33 @@ const userSchema = new Schema(
     // Elders: how far the "no message for days" alerts to family have gone (0, 1 or 2; see
     // domain/inactivity.ts). Back to 0 when they write again.
     inactivityLevel: { type: Number, default: 0 },
-    // A voice feature waiting for this person's next message (features/voice/): recording an
-    // Ovi, telling a recipe, asking or answering Aaji, a time capsule, a dish cooked.
+    // A feature waiting for this person's next message: recording an Ovi, telling a recipe,
+    // asking or answering Aaji, a time capsule, a dish cooked (features/voice/); a medicine's
+    // name, a prescription photo, a message to check for a scam (features/care/).
     // `step` says which message comes next; the other fields are what was chosen so far.
     draft: {
       type: new Schema(
         {
           kind: {
             type: String,
-            enum: ['heritage', 'recipe', 'ask', 'answer', 'capsule', 'cooked', 'dedication'],
+            enum: [
+              'heritage',
+              'recipe',
+              'ask',
+              'answer',
+              'capsule',
+              'cooked',
+              'dedication',
+              'medicine',
+              'prescription',
+              'scam',
+            ],
             required: true,
           },
           step: String,
           category: String, // heritage: ovi, abhang, story, poem
-          title: String, // recipe: the dish
-          to: String, // ask, capsule: who it is for
+          title: String, // recipe: the dish; medicine: its name and dose
+          to: String, // ask, capsule: who it is for; medicine, prescription: who takes it
           keepsakeId: String, // answer, cooked
           deliverOn: String, // capsule: IST day
           until: { type: Date, required: true },
@@ -126,6 +138,15 @@ const userSchema = new Schema(
     },
     // Elders: IST day of the last weekly "share your voice" nudge.
     voicePromptOn: String,
+    // Medicine reminder times ("HH:MM", IST) this person chose; the rest are the defaults
+    // in domain/medicines.ts.
+    medTimes: {
+      type: new Schema(
+        { morning: String, afternoon: String, evening: String, night: String },
+        { _id: false },
+      ),
+      default: undefined,
+    },
     // Pilot feedback: which automatic asks were sent ('week1', 'week3'), and, after a rating,
     // the Feedback id that the next message (a comment) belongs to, until `until`.
     feedbackAsked: { type: [String], default: [] },

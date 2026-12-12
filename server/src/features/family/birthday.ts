@@ -65,6 +65,12 @@ const MONTH_NAMES: Record<Language, string[]> = {
 export const formatBirthday = (b: Birthday, language: Language) =>
   `${b.day} ${MONTH_NAMES[language][b.month - 1]}`;
 
+/** "15 ऑगस्ट 2031", from an IST day key ("2031-08-15"). */
+export function formatDayKey(key: string, language: Language): string {
+  const [year, month, day] = key.split('-').map(Number);
+  return `${formatBirthday({ day, month }, language)} ${year}`;
+}
+
 // WhatsApp button titles: at most 20 characters.
 const buttonTitle = (text: string) => (text.length > 20 ? `${text.slice(0, 19)}…` : text);
 

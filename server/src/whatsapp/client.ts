@@ -8,12 +8,15 @@ import { AppError } from '../utils/AppError';
 const MAX_TEXT = 4096; // WhatsApp text message limit
 const TIMEOUT_MS = 30_000;
 
-const AUDIO_EXTENSIONS: Record<string, string> = {
+const MEDIA_EXTENSIONS: Record<string, string> = {
   'audio/ogg': 'ogg',
   'audio/mpeg': 'mp3',
   'audio/mp4': 'm4a',
   'audio/aac': 'aac',
   'audio/amr': 'amr',
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
 };
 
 export const isWhatsAppConfigured = (): boolean =>
@@ -159,7 +162,7 @@ export async function uploadMedia(data: Buffer, mimeType: string): Promise<strin
   form.append(
     'file',
     new Blob([new Uint8Array(data)], { type: base }),
-    `audio.${AUDIO_EXTENSIONS[base] ?? 'bin'}`,
+    `media.${MEDIA_EXTENSIONS[base] ?? 'bin'}`,
   );
   const res = await graph(`${phoneNumberId}/media`, { method: 'POST', body: form });
   const json = (await res.json()) as { id?: string };
@@ -171,6 +174,12 @@ export async function uploadMedia(data: Buffer, mimeType: string): Promise<strin
 export async function sendAudio(to: string, data: Buffer, mimeType: string): Promise<void> {
   const mediaId = await uploadMedia(data, mimeType);
   await send(to, { type: 'audio', audio: { id: mediaId } });
+}
+
+/** Sends a photo (a dish cooked from Aaji's recipe, passed on to her). */
+export async function sendImage(to: string, data: Buffer, mimeType: string): Promise<void> {
+  const mediaId = await uploadMedia(data, mimeType);
+  await send(to, { type: 'image', image: { id: mediaId } });
 }
 
 /** Step 1: ask Meta for the file's URL. Step 2: download it (which also needs the token). */

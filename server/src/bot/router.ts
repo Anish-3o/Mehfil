@@ -25,6 +25,12 @@ import {
   saveFeedbackComment,
 } from '../features/pilot/feedback';
 import { isAdmin, isReportRequest, reportReply } from '../features/pilot/report';
+import { continueDraft, draftActive, voiceButton, voiceMenu } from '../features/voice';
+import { askCommand } from '../features/voice/ask';
+import { capsuleCommand } from '../features/voice/capsule';
+import { treasureCommand } from '../features/voice/common';
+import { startHeritage } from '../features/voice/heritage';
+import { startRecipe } from '../features/voice/rasoi';
 import { t, type Language } from '../i18n/messages';
 import type { UserDoc } from '../models/User';
 import { matchCommand, type Command } from './commands';
@@ -37,8 +43,9 @@ import type { Reply } from './reply';
 /**
  * Decides what to do with one message (already turned into text if it was a voice note).
  * Order matters: delete and setup first, then SOS and other commands, then buttons, then a
- * message being passed to family, a birthday being given, a move in the game being played,
- * an answer to the family question, and finally the friendly chat.
+ * message being passed to family, a voice feature's next message (a recording, a recipe, a
+ * question for Aaji), a birthday being given, a move in the game being played, an answer to
+ * the family question, and finally the friendly chat.
  */
 export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
   const language: Language = (user.language as Language | undefined) ?? env.DEFAULT_LANGUAGE;
@@ -78,11 +85,12 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
 
   if (command) {
     // Asking for something else cancels a family message that was about to be written,
-    // a birthday that was about to be given, or a feedback comment.
-    if (user.relay || user.pendingBirthday || user.pendingFeedback) {
+    // a birthday that was about to be given, a feedback comment, or a voice draft.
+    if (user.relay || user.pendingBirthday || user.pendingFeedback || user.draft) {
       user.set('relay', undefined);
       user.set('pendingBirthday', undefined);
       user.set('pendingFeedback', undefined);
+      user.set('draft', undefined);
       await user.save();
     }
     return runCommand(user, command, language);
@@ -94,6 +102,7 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
       (await relayButton(user, id, language)) ??
       (await birthdayButton(user, id, language)) ??
       (await feedbackButton(user, id, language)) ??
+      (await voiceButton(user, id, language)) ??
       (await voteButton(user, id, language)) ??
       (await familyTambolaButton(user, id, language)) ??
       (await gameButton(user, id, language));
@@ -101,7 +110,10 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
     return fromButton ?? [menuReply(user, language)];
   }
 
-  const text = input.text?.trim();
+  const text = input.text?.trim() ?? '';
+  if (draftActive(user) && (text || input.voice || input.photo) && !relayActive(user)) {
+    return continueDraft(user, { text, voice: input.voice, photo: input.photo }, language);
+  }
   if (text) {
     if (relayActive(user)) return deliverRelay(user, { text, voice: input.voice }, language);
     if (feedbackActive(user)) return saveFeedbackComment(user, text, language);
@@ -136,6 +148,23 @@ async function runCommand(user: UserDoc, command: Command, language: Language): 
       return birthdayCommand(user, language);
     case 'feedback':
       return [feedbackQuestion(language)];
+    case 'voice':
+      return [voiceMenu(user, language)];
+    case 'ovi':
+    case 'abhang':
+      return startHeritage(user, command.kind, language);
+    case 'katha':
+      return startHeritage(user, 'story', language);
+    case 'kavita':
+      return startHeritage(user, 'poem', language);
+    case 'recipe':
+      return startRecipe(user, language);
+    case 'ask':
+      return askCommand(user, language);
+    case 'capsule':
+      return capsuleCommand(user, language);
+    case 'treasure':
+      return treasureCommand(user, language);
     case 'tambola':
       return tambolaCommand(user, language); // alone, or with the family
     case 'kodi':

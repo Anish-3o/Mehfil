@@ -10,6 +10,8 @@ import { runWeeklyQuestion } from '../src/features/family/question';
 import { runUkhaneAward } from '../src/features/family/ukhaneVotes';
 import { runDailyRiddle } from '../src/features/games/dailyRiddle';
 import { runFeedbackAsks } from '../src/features/pilot/feedback';
+import { runVoicePrompt } from '../src/features/voice';
+import { runCapsules } from '../src/features/voice/capsule';
 import { LANGUAGES } from '../src/i18n/messages';
 import type { UserDoc } from '../src/models/User';
 import { sendTemplate } from '../src/whatsapp/client';
@@ -21,6 +23,8 @@ jest.mock('../src/features/family/inactivity', () => ({ runInactivityCheck: jest
 jest.mock('../src/features/family/ukhaneVotes', () => ({ runUkhaneAward: jest.fn() }));
 jest.mock('../src/features/games/dailyRiddle', () => ({ runDailyRiddle: jest.fn() }));
 jest.mock('../src/features/pilot/feedback', () => ({ runFeedbackAsks: jest.fn() }));
+jest.mock('../src/features/voice', () => ({ runVoicePrompt: jest.fn() }));
+jest.mock('../src/features/voice/capsule', () => ({ runCapsules: jest.fn() }));
 
 const HOUR = 60 * 60 * 1000;
 const now = Date.UTC(2026, 11, 11, 15);
@@ -165,6 +169,8 @@ describe('cron routes', () => {
     jest.mocked(runDailyRiddle).mockResolvedValue({ people: 3, busy: 0, ...counts });
     jest.mocked(runInactivityCheck).mockResolvedValue({ elders: 1, alerted: 0, ...counts });
     jest.mocked(runFeedbackAsks).mockResolvedValue({ due: 0, ...counts });
+    jest.mocked(runCapsules).mockResolvedValue({ due: 0, opened: 0, ...counts });
+    jest.mocked(runVoicePrompt).mockResolvedValue({ elders: 0 });
 
     const morning = await request(app)
       .get('/api/cron/morning')
@@ -173,6 +179,8 @@ describe('cron routes', () => {
     expect(morning.body).toEqual({
       ok: true,
       birthdays: { error: 'database down' },
+      capsules: { due: 0, opened: 0, ...counts },
+      voicePrompt: { elders: 0 },
       riddle: { people: 3, busy: 0, ...counts },
       inactivity: { elders: 1, alerted: 0, ...counts },
       feedback: { due: 0, ...counts },

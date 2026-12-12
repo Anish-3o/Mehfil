@@ -12,6 +12,8 @@ export interface IstDay {
   key: string;
   /** Days since 1 January 1970 (IST): the same all day, one more each day. */
   index: number;
+  /** 0 = Sunday … 6 = Saturday. */
+  weekday: number;
 }
 
 export function istDay(now = Date.now()): IstDay {
@@ -27,6 +29,7 @@ export function istDay(now = Date.now()): IstDay {
     day,
     key: `${year}-${pad(month)}-${pad(day)}`,
     index: Math.floor(shifted / DAY_MS),
+    weekday: date.getUTCDay(),
   };
 }
 

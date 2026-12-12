@@ -2,6 +2,8 @@ import { isSarvamConfigured, transcribe } from '../ai/sarvam';
 import { env } from '../config/env';
 import { welcomeBack } from '../features/family/inactivity';
 import { recordActivity } from '../features/pilot/activity';
+import { draftWantsPhoto, draftWantsVoice } from '../features/voice';
+import { openWaitingCapsules } from '../features/voice/capsule';
 import { t, type Language } from '../i18n/messages';
 import { User } from '../models/User';
 import { downloadMedia, sendText } from '../whatsapp/client';
@@ -33,23 +35,36 @@ export async function handleMessage(msg: IncomingMessage): Promise<void> {
 
   let text = msg.text;
   let voice: { data: Buffer; mimeType: string } | undefined;
+  let photo: { data: Buffer; mimeType: string } | undefined;
+  // A recording being kept (an Ovi, a recipe, an answer) is worth keeping even when
+  // speech-to-text is off or cannot follow it (singing often defeats it).
+  const keepRecording = draftWantsVoice(user);
   if (msg.type === 'audio' && msg.mediaId) {
-    if (!isSarvamConfigured()) {
+    if (!isSarvamConfigured() && !keepRecording) {
       await sendText(msg.waId, t(language, 'voiceNotSetUp'));
       return;
     }
     voice = await downloadMedia(msg.mediaId);
-    text = await transcribe({ audio: voice.data, mimeType: voice.mimeType, language });
-    if (!text) {
+    text = isSarvamConfigured()
+      ? await transcribe({ audio: voice.data, mimeType: voice.mimeType, language })
+      : '';
+    if (!text && !keepRecording) {
       await sendText(msg.waId, t(language, 'didntHear'));
       return;
     }
+  } else if (msg.type === 'image' && msg.mediaId && draftWantsPhoto(user)) {
+    // Photos are only taken for a dish cooked from a family recipe.
+    photo = await downloadMedia(msg.mediaId);
+    text = '';
   } else if (msg.type !== 'text') {
     await sendText(msg.waId, t(language, 'unsupported'));
     return;
   }
 
-  const replies = await route(user, { text, buttonId: msg.buttonId, voice });
+  // A time capsule that opened while this person was away arrives now.
+  await openWaitingCapsules(user);
+
+  const replies = await route(user, { text, buttonId: msg.buttonId, voice, photo });
   // The language may have just been chosen or changed; speak in the new one.
   const replyLanguage: Language = (user.language as Language | undefined) ?? language;
   await sendReplies(msg.waId, replies, voice ? { language: replyLanguage } : null);

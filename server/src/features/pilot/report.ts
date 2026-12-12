@@ -5,7 +5,9 @@ import { normalize } from '../../domain/matching';
 import { Alert } from '../../models/Alert';
 import { DailyActivity } from '../../models/DailyActivity';
 import { FamilyTambola } from '../../models/FamilyTambola';
+import { Capsule } from '../../models/Capsule';
 import { Feedback } from '../../models/Feedback';
+import { Keepsake } from '../../models/Keepsake';
 import { GameResult } from '../../models/GameResult';
 import { Story } from '../../models/Story';
 import { Ukhana } from '../../models/Ukhana';
@@ -37,6 +39,17 @@ export interface PilotReport {
     familyTambola: number;
     sos: number;
     quietAlerts: number;
+  };
+  /** Stage 4: elders sharing their voice. */
+  voice: {
+    /** Elders who sent at least one voice note in the last 7 days. */
+    elders7d: number;
+    /** Elders who added a recording to the family treasure in the last 7 days. */
+    sharingElders7d: number;
+    keepsakes7d: Record<string, number>;
+    questionsAsked7d: number;
+    questionsAnswered7d: number;
+    capsulesSealed7d: number;
   };
   feedback: {
     love: number;
@@ -91,6 +104,21 @@ export async function pilotReport(now = Date.now()): Promise<PilotReport> {
   const elderVoice = elderRows.reduce((sum, a) => sum + (a.voice ?? 0), 0);
 
   const since = { $gte: weekAgo };
+  const voiceElders = new Set(
+    recent.filter((a) => elderIds.has(a.waId) && (a.voice ?? 0) > 0).map((a) => a.waId),
+  );
+  const [keepsakes, questionsAsked, questionsAnswered, capsulesSealed] = await Promise.all([
+    Keepsake.find({ createdAt: since, kind: { $ne: 'advice' } }).lean(),
+    Keepsake.countDocuments({ kind: 'advice', createdAt: since }),
+    Keepsake.countDocuments({ kind: 'advice', answeredAt: since }),
+    Capsule.countDocuments({ createdAt: since }),
+  ]);
+  const keepsakes7d: Record<string, number> = {};
+  for (const k of keepsakes) keepsakes7d[k.kind] = (keepsakes7d[k.kind] ?? 0) + 1;
+  const answeredElders = await Keepsake.distinct('waId', { kind: 'advice', answeredAt: since });
+  const sharingElders = new Set(
+    [...keepsakes.map((k) => k.waId), ...answeredElders].filter((w) => elderIds.has(w)),
+  );
   const [gameRows, stories, ukhane, voteRows, familyTambola, sos, quietAlerts, ratings, latest] =
     await Promise.all([
       GameResult.aggregate<{ _id: string; n: number }>([
@@ -139,6 +167,14 @@ export async function pilotReport(now = Date.now()): Promise<PilotReport> {
       sos,
       quietAlerts,
     },
+    voice: {
+      elders7d: voiceElders.size,
+      sharingElders7d: sharingElders.size,
+      keepsakes7d,
+      questionsAsked7d: questionsAsked,
+      questionsAnswered7d: questionsAnswered,
+      capsulesSealed7d: capsulesSealed,
+    },
     feedback: {
       love: ratingCount('love'),
       ok: ratingCount('ok'),
@@ -181,6 +217,15 @@ export function reportText(r: PilotReport): string {
     `🎮 Games: ${games || 'none'}`,
     `🗣️ Stories: ${r.last7d.stories} · 💍 ukhane: ${r.last7d.ukhane} (⭐ votes: ${r.last7d.votes}) · 🎱 family Tambola: ${r.last7d.familyTambola}`,
     `🚨 SOS: ${r.last7d.sos} · 🔔 quiet-day alerts: ${r.last7d.quietAlerts}`,
+    '',
+    '*Voice (last 7 days)*',
+    `🎙️ Elders who shared a recording: ${r.voice.sharingElders7d}/${r.people.elders} (${pct(r.voice.sharingElders7d, r.people.elders)}) · sent any voice note: ${r.voice.elders7d}`,
+    `🧰 Treasure: ${
+      Object.entries(r.voice.keepsakes7d)
+        .map(([kind, n]) => `${kind} ${n}`)
+        .join(', ') || 'nothing new'
+    }`,
+    `🙋 Ask Aaji: ${r.voice.questionsAsked7d} asked, ${r.voice.questionsAnswered7d} answered · ⏳ capsules sealed: ${r.voice.capsulesSealed7d}`,
     '',
     `*Feedback* (all time): 😍 ${r.feedback.love} · 🙂 ${r.feedback.ok} · 🙁 ${r.feedback.dislike}`,
     ...r.feedback.latest.map(

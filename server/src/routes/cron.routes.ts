@@ -7,6 +7,8 @@ import { runUkhaneAward } from '../features/family/ukhaneVotes';
 import { runDailyRiddle } from '../features/games/dailyRiddle';
 import { runFeedbackAsks } from '../features/pilot/feedback';
 import { sendReportToAdmins } from '../features/pilot/report';
+import { runVoicePrompt } from '../features/voice';
+import { runCapsules } from '../features/voice/capsule';
 import { cronAuth } from '../middleware/cronAuth';
 
 // Scheduled jobs. Vercel Cron calls them with GET (schedules in /vercel.json); other
@@ -36,13 +38,16 @@ async function part<T extends object>(
   }
 }
 
-// Every morning: birthdays, the riddle of the day, alerts about elders gone quiet, and the
-// pilot feedback question for people at 1 or 3 weeks.
+// Every morning: birthdays, time capsules that open today, the riddle of the day (and on
+// Wednesdays the "share your voice" nudge), alerts about elders gone quiet, and the pilot
+// feedback question for people at 1 or 3 weeks.
 cronRouter.all(
   '/morning',
   job(async () => ({
     birthdays: await part('birthdays', () => runBirthdays()),
+    capsules: await part('capsules', () => runCapsules()),
     riddle: await part('riddle', () => runDailyRiddle()),
+    voicePrompt: await part('voicePrompt', () => runVoicePrompt()),
     inactivity: await part('inactivity', () => runInactivityCheck()),
     feedback: await part('feedback', () => runFeedbackAsks()),
   })),

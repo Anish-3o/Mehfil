@@ -30,6 +30,7 @@ export function menuReply(user: UserDoc, language: Language): Reply {
     row('antakshari', 'menuAntakshari', 'menuAntakshariDesc', language),
     row('ukhane', 'menuUkhane', 'menuUkhaneDesc', language),
     row('tambola', 'menuTambola', 'menuTambolaDesc', language),
+    row('voice', 'menuVoice', 'menuVoiceDesc', language),
     row('message', 'menuMessage', 'menuMessageDesc', language),
     row('points', 'menuPoints', 'menuPointsDesc', language),
     // The family question is answered by elders.

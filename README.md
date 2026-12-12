@@ -6,7 +6,7 @@ Elders play, share and laugh every day, families feel close, and care happens qu
 - **The full plan:** [MEHFIL_PLAN.md](MEHFIL_PLAN.md)
 - **Old Python code** (Doctor Ki Baat, kept as a reference while porting): [legacy/python/](legacy/python/)
 
-## Status: Stage 3 (Pune pilot tools ready)
+## Status: Stage 4, part A (voice and heritage)
 
 The bot on WhatsApp:
 
@@ -44,15 +44,29 @@ The bot on WhatsApp:
 - **SOS:** `वाचवा` / `बचाओ` / `SOS` alerts every family member at once with the number to call,
   and tells the elder to call 112 if it is serious.
 - **Voice:** speak to it and it speaks back (text + audio).
+- **🎙️ Voice corner (Stage 4):** everything an elder says here is kept, with the recording, in the
+  **family treasure** (`खजिना`), where anyone in the family can play it again and tap ❤️.
+  - 🌾 **Ovi, Abhang, stories, poems:** sing or tell it as a voice note. A song is kept even when
+    speech-to-text cannot follow the singing.
+  - 🍲 **Aajichi Rasoi:** the elder names a dish and tells how to make it. A family member taps
+    "👩‍🍳 I cooked it!" and sends a photo; Aaji gives it 1–3 ⭐, and the cook hears the rating.
+  - 🙋 **Ask Aaji / Ask Ajoba:** a family member asks for advice; the elder answers by voice, and the
+    answer goes back to them. Elders send `सल्ला` to see questions still waiting.
+  - ⏳ **Time capsule:** a message for someone in the family, sealed until their next birthday, 1, 5 or
+    10 years from now, or a chosen date. They know one is waiting; it opens on the day.
+  - Every Wednesday morning elders get a nudge to share one thing (an Ovi, a story, a recipe, an Abhang).
 - **Words that always work:** `मेनू` / menu, `कोडे`, `म्हण`, `अंताक्षरी`, `उखाणा`, `तंबोला`,
-  `संदेश`, `गुण`, `प्रश्न`, `वाढदिवस`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
+  `संदेश`, `गुण`, `प्रश्न`, `वाढदिवस`, `आवाज`, `ओवी`, `अभंग`, `गोष्ट`, `कविता`, `रेसिपी`,
+  `सल्ला`, `कॅप्सूल`, `खजिना`, `अभिप्राय`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
   and `माहिती पुसा` / `delete my data` (erases everything after a confirmation).
 
 - **Pilot tools (Stage 3):** a daily activity count per person (no content), a pilot report for the
   pilot team (send `report` to the bot, or every Sunday), and a feedback question (😍 🙂 🙁 plus a comment)
-  after 1 and 3 weeks, or any time with `अभिप्राय` / `feedback`. See [Pilot](#pilot).
+  after 1 and 3 weeks, or any time with `अभिप्राय` / `feedback`. The report also shows how many elders
+  shared their voice each week (Stage 4's goal). See [Pilot](#pilot).
 
-Next: run the Pune pilot with 20–30 elders (see [Pilot](#pilot)).
+Next: run the Pune pilot (see [Pilot](#pilot)). Stage 4, part B: Mehfil Radio, the week's best voice
+notes joined into one Sunday show (needs an ffmpeg worker outside Vercel).
 
 ## Tech stack
 
@@ -84,14 +98,16 @@ mehfil/
 │   │   ├── features/         games/ (quiz, daily riddle, antakshari, ukhane, tambola, family
 │   │   │                     tambola), chat (memory + mood), family/ (pulse, relay, question,
 │   │   │                     leaderboard, sos, birthday, inactivity, ukhane votes),
-│   │   │                     pilot/ (activity counts, report, feedback)
+│   │   │                     pilot/ (activity counts, report, feedback), voice/ (heritage,
+│   │   │                     rasoi, ask, capsule, treasure)
 │   │   ├── culture/          riddles, proverbs, songs, ukhane examples, family questions
 │   │   ├── domain/           answer matching, antakshari letters, tambola tickets, pulse colours,
-│   │   │                     birthday dates, quiet-day levels
+│   │   │                     birthday dates, capsule dates, quiet-day levels
 │   │   ├── ai/               claude, sarvam, companion reply, ukhana judge, prompts
 │   │   ├── i18n/             fixed messages in Marathi, Hindi, English
 │   │   ├── models/           User, Family, ChatTurn, GameResult, MoodNote, Story, Alert,
-│   │   │                     Ukhana, FamilyTambola, DailyActivity, Feedback, ProcessedMessage
+│   │   │                     Ukhana, FamilyTambola, DailyActivity, Feedback, Keepsake,
+│   │   │                     Recording, Capsule, ProcessedMessage
 │   │   └── middleware/, utils/
 │   └── tests/
 ├── public/                   placeholder home page
@@ -168,6 +184,8 @@ In Meta's dashboard → **WhatsApp → Configuration**:
 6. Also with both phones: send **तंबोला** and choose "With family"; send **उखाणा** and vote from the other
    phone; send **वाढदिवस**. The morning job (birthdays, riddle of the day, quiet-day alerts) is
    `/api/cron/morning`; the best ukhana of the week comes with `/api/cron/weekly`.
+7. Voice corner: from the elder's phone send **ओवी** and sing a voice note, send **रेसिपी**, and try
+   **कॅप्सूल**; from the other phone send **सल्ला**, tap "👩‍🍳 I cooked it!" and send a photo, then **खजिना**.
 
 **Also test with elderly voices:** ask 3–5 Aaji/Ajoba to send a voice note (slow speech, dialect, background TV).
 Note how often Sarvam hears them correctly. This decides whether voice works for real users.
@@ -249,6 +267,9 @@ Design tip: elders who play daily keep their window open, so most messages to th
 - **Memory is short:** the last 10 messages, kept for 30 days.
 - **Most games are one player against the bot;** only Tambola has a family mode. The Antakshari song list
   is small, so the bot often runs out of songs (and you win). Sung voice notes may be transcribed poorly: test with real singing.
+- **Recordings are stored in MongoDB** (fine for a pilot: a voice note is usually 50–500 KB). Before
+  launch, move them to a file store such as S3 or Cloudflare R2. Photos are taken only for a dish cooked
+  from a family recipe, and are passed on, not kept.
 - **Tambola tickets are text,** with called numbers struck through. Ticket images come later. In family
   Tambola, players whose 24-hour window has closed miss the numbers (no templates mid-game).
 - **The bot cannot write first** without templates (see Templates): a parent added by family is greeted

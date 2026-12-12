@@ -741,6 +741,326 @@ const MESSAGES = {
   ftEndRow: { mr: '⏹️ सगळ्यांसाठी खेळ संपवा', hi: '⏹️ सबके लिए खेल ख़त्म', en: '⏹️ End game for all' },
   ftLeaveRow: { mr: '🚪 खेळातून बाहेर पडा', hi: '🚪 खेल छोड़ें', en: '🚪 Leave the game' },
 
+  // --- voice and heritage (Stage 4) ---
+  menuVoice: { mr: '🎙️ आवाज', hi: '🎙️ आवाज़', en: '🎙️ Voice corner' },
+  menuVoiceDesc: {
+    mr: 'ओवी, अभंग, गोष्टी, रेसिपी, आठवणी',
+    hi: 'ओवी, अभंग, कहानियाँ, रेसिपी, यादें',
+    en: 'Songs, stories, recipes, memories',
+  },
+  voiceMenuBody: {
+    mr: '🎙️ तुमचा आवाज, तुमच्या कुटुंबासाठी कायमचा. काय करूया?',
+    hi: '🎙️ आपकी आवाज़, आपके परिवार के लिए हमेशा के लिए। क्या करें?',
+    en: '🎙️ Your voice, kept for your family forever. What shall we do?',
+  },
+  menuOvi: { mr: '🌾 ओवी गा', hi: '🌾 ओवी गाइए', en: '🌾 Sing an Ovi' },
+  menuAbhang: { mr: '🙏 अभंग गा', hi: '🙏 अभंग/भजन गाइए', en: '🙏 Sing an Abhang' },
+  menuKatha: { mr: '📖 गोष्ट सांगा', hi: '📖 कहानी सुनाइए', en: '📖 Tell a story' },
+  menuKavita: { mr: '✍️ कविता', hi: '✍️ कविता', en: '✍️ A poem' },
+  menuRecipe: { mr: '🍲 आजीची रसोई', hi: '🍲 दादी की रसोई', en: "🍲 Aaji's kitchen" },
+  menuAsk: { mr: '🙋 आजी-आजोबांना विचारा', hi: '🙋 दादा-दादी से पूछें', en: '🙋 Ask Aaji / Ajoba' },
+  menuAskElder: { mr: '🙋 तुम्हाला प्रश्न', hi: '🙋 आपके लिए सवाल', en: '🙋 Questions for you' },
+  menuCapsule: { mr: '⏳ टाइम कॅप्सूल', hi: '⏳ टाइम कैप्सूल', en: '⏳ Time capsule' },
+  menuTreasure: { mr: '🧰 कुटुंबाचा खजिना', hi: '🧰 परिवार का खज़ाना', en: '🧰 Family treasure' },
+  draftCancelled: {
+    mr: 'ठीक आहे, रद्द केलं.',
+    hi: 'ठीक है, रद्द कर दिया।',
+    en: 'Okay, cancelled.',
+  },
+  btnHeart: { mr: '❤️ आवडलं', hi: '❤️ पसंद आया', en: '❤️ Loved it' },
+  kindOvi: { mr: 'ओवी', hi: 'ओवी', en: 'Ovi' },
+  kindAbhang: { mr: 'अभंग', hi: 'अभंग', en: 'Abhang' },
+  kindStory: { mr: 'गोष्ट', hi: 'कहानी', en: 'Story' },
+  kindPoem: { mr: 'कविता', hi: 'कविता', en: 'Poem' },
+  kindRecipe: { mr: 'रेसिपी', hi: 'रेसिपी', en: 'Recipe' },
+  kindAdvice: { mr: 'सल्ला', hi: 'सलाह', en: 'Advice' },
+  keepsakeShow: {
+    mr: '{icon} {name} यांची {kind}: {title}\n\n{text}',
+    hi: '{icon} {name} की {kind}: {title}\n\n{text}',
+    en: "{icon} {name}'s {kind}: {title}\n\n{text}",
+  },
+  keepsakeSummary: {
+    mr: '{name} यांनी {kind} पाठवली आहे: {title}. ऐकायला उत्तर द्या.',
+    hi: '{name} ने {kind} भेजी है: {title}। सुनने के लिए जवाब दें।',
+    en: '{name} shared a {kind}: {title}. Reply to hear it.',
+  },
+  treasureEmpty: {
+    mr: '🧰 खजिना अजून रिकामा आहे. "ओवी", "गोष्ट" किंवा "रेसिपी" पाठवून पहिली आठवण जपूया!',
+    hi: '🧰 खज़ाना अभी खाली है। "कहानी" या "रेसिपी" भेजकर पहली याद सहेजें!',
+    en: '🧰 The treasure is empty so far. Send "story" or "recipe" to keep the first memory!',
+  },
+  treasureBody: {
+    mr: '🧰 कुटुंबाचा खजिना: पुन्हा ऐकण्यासाठी एक निवडा.',
+    hi: '🧰 परिवार का खज़ाना: फिर से सुनने के लिए एक चुनें।',
+    en: '🧰 Family treasure: pick one to hear it again.',
+  },
+  treasureButton: { mr: 'खजिना', hi: 'खज़ाना', en: 'Treasure' },
+  heartOwn: {
+    mr: 'हे तर तुमचंच आहे 🙂 कुटुंबाला आवडलं की तुम्हाला कळवू.',
+    hi: 'यह तो आपका ही है 🙂 परिवार को पसंद आएगा तो आपको बताएँगे।',
+    en: 'That one is yours 🙂 We will tell you when the family loves it.',
+  },
+  heartReceived: {
+    mr: '❤️ {name} यांना तुमची {kind} खूप आवडली: {title}',
+    hi: '❤️ {name} को आपकी {kind} बहुत पसंद आई: {title}',
+    en: '❤️ {name} loved your {kind}: {title}',
+  },
+  heartSent: {
+    mr: '❤️ {name} यांना कळवलं!',
+    hi: '❤️ {name} को बता दिया!',
+    en: '❤️ {name} will know!',
+  },
+
+  heritageAskOvi: {
+    mr: '🌾 जात्यावरची एखादी ओवी आठवते? व्हॉइस नोटमध्ये गाऊन पाठवा 🎤 (किंवा शब्द लिहा). ती कुटुंबाच्या खजिन्यात कायमची राहील.',
+    hi: '🌾 चक्की पर गाई जाने वाली कोई ओवी या लोकगीत याद है? वॉइस नोट में गाकर भेजें 🎤 (या शब्द लिखें)। यह परिवार के खज़ाने में हमेशा रहेगा।',
+    en: '🌾 Do you remember an Ovi, a grinding-stone song, or any folk song? Sing it in a voice note 🎤 (or type the words). It stays in the family treasure forever.',
+  },
+  heritageAskAbhang: {
+    mr: '🙏 तुमचा आवडता अभंग गाऊन पाठवा 🎤 (किंवा शब्द लिहा).',
+    hi: '🙏 अपना पसंदीदा अभंग या भजन गाकर भेजें 🎤 (या शब्द लिखें)।',
+    en: '🙏 Sing your favourite Abhang or bhajan in a voice note 🎤 (or type the words).',
+  },
+  heritageAskStory: {
+    mr: '📖 एखादी गोष्ट सांगा: गावाकडची, लहानपणीची, किंवा आजीने सांगितलेली. व्हॉइस नोटमध्ये बोला 🎤',
+    hi: '📖 कोई कहानी सुनाइए: गाँव की, बचपन की, या जो आपकी दादी सुनाती थीं। वॉइस नोट में बोलिए 🎤',
+    en: '📖 Tell us a story: from your village, your childhood, or one your grandmother told. Speak it in a voice note 🎤',
+  },
+  heritageAskPoem: {
+    mr: '✍️ आवडती कविता (बहिणाबाई, कुसुमाग्रज, किंवा तुमची स्वतःची) म्हणून दाखवा 🎤 किंवा लिहा.',
+    hi: '✍️ अपनी पसंदीदा कविता (या अपनी लिखी हुई) सुनाइए 🎤 या लिखिए।',
+    en: '✍️ Recite a favourite poem (or one of your own) in a voice note 🎤, or type it.',
+  },
+  heritageShared: {
+    mr: '🌼 सुंदर! तुमची {kind} खजिन्यात जपली आणि कुटुंबाला पाठवली.',
+    hi: '🌼 बहुत सुंदर! आपकी {kind} खज़ाने में सहेज ली और परिवार को भेज दी।',
+    en: '🌼 Beautiful! Your {kind} is kept in the treasure and shared with your family.',
+  },
+  heritageSaved: {
+    mr: '🌼 सुंदर! तुमची {kind} खजिन्यात जपली आहे. कुटुंब मैफलवर आलं की त्यांनाही ऐकता येईल.',
+    hi: '🌼 बहुत सुंदर! आपकी {kind} खज़ाने में सहेज ली है। परिवार महफ़िल पर आएगा तो वे भी सुन सकेंगे।',
+    en: '🌼 Beautiful! Your {kind} is kept in the treasure. Your family can hear it once they join Mehfil.',
+  },
+
+  recipeAskDish: {
+    mr: '🍲 आजीची रसोई! कोणता पदार्थ शिकवणार? नाव सांगा (उदा. पुरणपोळी).',
+    hi: '🍲 दादी की रसोई! कौन-सा व्यंजन सिखाएँगी? नाम बताइए (जैसे पूरनपोली)।',
+    en: "🍲 Aaji's kitchen! Which dish will you teach? Tell us its name (e.g. puran poli).",
+  },
+  recipeAskHow: {
+    mr: '😋 {dish}! आता कसं बनवायचं ते सांगा: साहित्य आणि कृती. व्हॉइस नोट सगळ्यात छान 🎤',
+    hi: '😋 {dish}! अब बताइए कैसे बनाते हैं: सामग्री और विधि। वॉइस नोट सबसे अच्छा 🎤',
+    en: '😋 {dish}! Now tell us how to make it: what goes in, and how. A voice note is best 🎤',
+  },
+  btnCooked: { mr: '👩‍🍳 मी बनवलं!', hi: '👩‍🍳 मैंने बनाया!', en: '👩‍🍳 I cooked it!' },
+  recipeShared: {
+    mr: '🍲 {dish} ची रेसिपी खजिन्यात जपली आणि कुटुंबाला पाठवली. कोणी बनवलं की तुम्हाला फोटो येईल!',
+    hi: '🍲 {dish} की रेसिपी खज़ाने में सहेज ली और परिवार को भेज दी। कोई बनाएगा तो आपको फ़ोटो आएगी!',
+    en: '🍲 Your {dish} recipe is kept in the treasure and shared. When someone cooks it, you will get a photo!',
+  },
+  recipeSaved: {
+    mr: '🍲 {dish} ची रेसिपी खजिन्यात जपली आहे.',
+    hi: '🍲 {dish} की रेसिपी खज़ाने में सहेज ली है।',
+    en: '🍲 Your {dish} recipe is kept in the treasure.',
+  },
+  cookOwn: {
+    mr: 'ही तर तुमचीच रेसिपी आहे 🙂',
+    hi: 'यह तो आपकी ही रेसिपी है 🙂',
+    en: 'That is your own recipe 🙂',
+  },
+  cookAskPhoto: {
+    mr: '👩‍🍳 वा! तुमच्या {dish} चा फोटो पाठवा (किंवा कसं झालं ते सांगा). {name} यांना पाठवू, आणि त्या गुण देतील!',
+    hi: '👩‍🍳 वाह! अपने {dish} की फ़ोटो भेजें (या बताएँ कैसा बना)। {name} को भेजेंगे, और वे अंक देंगी!',
+    en: '👩‍🍳 Wonderful! Send a photo of your {dish} (or tell us how it went). We will send it to {name}, who will rate it!',
+  },
+  cookedReport: {
+    mr: '👩‍🍳 {name} यांनी तुमच्या रेसिपीने {dish} बनवलं! कसं झालंय? गुण द्या:\n\n{text}',
+    hi: '👩‍🍳 {name} ने आपकी रेसिपी से {dish} बनाया! कैसा बना है? अंक दीजिए:\n\n{text}',
+    en: '👩‍🍳 {name} cooked {dish} from your recipe! How does it look? Give it stars:\n\n{text}',
+  },
+  cookedSummary: {
+    mr: '{name} यांनी तुमच्या रेसिपीने {dish} बनवलं! पाहायला उत्तर द्या.',
+    hi: '{name} ने आपकी रेसिपी से {dish} बनाया! देखने के लिए जवाब दें।',
+    en: '{name} cooked {dish} from your recipe! Reply to see it.',
+  },
+  cookSent: {
+    mr: '📸 {name} यांना पाठवलं! त्यांनी गुण दिले की तुम्हाला कळवू.',
+    hi: '📸 {name} को भेज दिया! वे अंक देंगी तो आपको बताएँगे।',
+    en: '📸 Sent to {name}! We will tell you their rating.',
+  },
+  cookRated: {
+    mr: '🎉 {name} यांनी तुमच्या {dish} ला {stars} दिले!',
+    hi: '🎉 {name} ने आपके {dish} को {stars} दिए!',
+    en: '🎉 {name} gave your {dish} {stars}!',
+  },
+  rateThanks: {
+    mr: 'धन्यवाद! {name} यांना कळवलं 🌼',
+    hi: 'धन्यवाद! {name} को बता दिया 🌼',
+    en: 'Thank you! {name} will hear it 🌼',
+  },
+
+  askWhom: {
+    mr: '🙋 कोणाला विचारायचं आहे?',
+    hi: '🙋 किससे पूछना है?',
+    en: '🙋 Whom would you like to ask?',
+  },
+  askWhat: {
+    mr: '🙋 {name} यांना काय विचारायचं आहे? सल्ला, आठवण, काहीही. लिहा किंवा बोलून पाठवा. त्यांचं उत्तर कुटुंबाच्या खजिन्यात जपलं जाईल.',
+    hi: '🙋 {name} से क्या पूछना है? सलाह, कोई याद, कुछ भी। लिखें या बोलकर भेजें। उनका जवाब परिवार के खज़ाने में सहेजा जाएगा।',
+    en: '🙋 What would you like to ask {name}? Advice, a memory, anything. Type it or say it. Their answer will be kept in the family treasure.',
+  },
+  askNoElder: {
+    mr: 'कुटुंबात अजून आजी-आजोबा नाहीत. "जोडा" पाठवून त्यांना जोडा.',
+    hi: 'परिवार में अभी कोई बुज़ुर्ग नहीं हैं। "जोड़ें" भेजकर उन्हें जोड़िए।',
+    en: 'There is no elder in your family yet. Send "add" to add a parent.',
+  },
+  askForElder: {
+    mr: '🙋 कुटुंबातले लोक तुम्हाला सल्ला विचारू शकतात. प्रश्न आला की इथे कळवू, आणि तुम्ही बोलून उत्तर द्या.',
+    hi: '🙋 परिवार वाले आपसे सलाह माँग सकते हैं। सवाल आएगा तो यहीं बताएँगे, और आप बोलकर जवाब दीजिए।',
+    en: '🙋 Your family can ask you for advice. When a question comes, you will get it here, and can answer by voice.',
+  },
+  askWaiting: {
+    mr: '🙋 तुमच्यासाठी {count} प्रश्न वाट पाहत आहेत. उत्तर द्यायला एक निवडा.',
+    hi: '🙋 आपके लिए {count} सवाल इंतज़ार कर रहे हैं। जवाब देने के लिए एक चुनें।',
+    en: '🙋 {count} questions are waiting for you. Pick one to answer.',
+  },
+  btnAnswer: { mr: '🎤 उत्तर द्या', hi: '🎤 जवाब दें', en: '🎤 Answer' },
+  askReceived: {
+    mr: '🙋 {name} यांचा तुम्हाला प्रश्न:\n\n"{question}"\n\nबटण दाबा आणि बोलून उत्तर द्या 🎤',
+    hi: '🙋 {name} का आपसे सवाल:\n\n"{question}"\n\nबटन दबाइए और बोलकर जवाब दीजिए 🎤',
+    en: '🙋 {name} asks you:\n\n"{question}"\n\nTap the button and answer by voice 🎤',
+  },
+  askSummary: {
+    mr: '{name} यांचा तुम्हाला प्रश्न: {question}',
+    hi: '{name} का आपसे सवाल: {question}',
+    en: '{name} asks you: {question}',
+  },
+  askSent: {
+    mr: '✅ {name} यांना विचारलं! त्यांचं उत्तर इथेच येईल.',
+    hi: '✅ {name} से पूछ लिया! उनका जवाब यहीं आएगा।',
+    en: '✅ Asked {name}! Their answer will come here.',
+  },
+  askQueued: {
+    mr: '✅ प्रश्न जपला. {name} पुढच्या वेळी मैफलवर आले की त्यांना दिसेल.',
+    hi: '✅ सवाल सहेज लिया। {name} अगली बार महफ़िल पर आएँगे तो उन्हें दिखेगा।',
+    en: '✅ Question saved. {name} will see it the next time they use Mehfil.',
+  },
+  answerAlready: {
+    mr: 'या प्रश्नाचं उत्तर आधीच दिलं आहे 🙂',
+    hi: 'इस सवाल का जवाब पहले ही दे दिया है 🙂',
+    en: 'This question has already been answered 🙂',
+  },
+  answerGo: {
+    mr: '🎤 {name} यांनी विचारलं: "{question}"\n\nआता तुमचं उत्तर बोलून पाठवा (किंवा लिहा).',
+    hi: '🎤 {name} ने पूछा: "{question}"\n\nअब अपना जवाब बोलकर भेजिए (या लिखिए)।',
+    en: '🎤 {name} asked: "{question}"\n\nNow send your answer as a voice note (or type it).',
+  },
+  answerReceived: {
+    mr: '💬 {name} यांचं उत्तर, तुमच्या प्रश्नावर "{question}":\n\n{answer}',
+    hi: '💬 {name} का जवाब, आपके सवाल "{question}" पर:\n\n{answer}',
+    en: '💬 {name}\'s answer to "{question}":\n\n{answer}',
+  },
+  answerSummary: {
+    mr: '{name} यांनी तुमच्या प्रश्नाचं उत्तर दिलं आहे. ऐकायला उत्तर द्या.',
+    hi: '{name} ने आपके सवाल का जवाब दिया है। सुनने के लिए जवाब दें।',
+    en: '{name} answered your question. Reply to hear it.',
+  },
+  answerThanksElder: {
+    mr: '🌼 धन्यवाद! तुमचं उत्तर {name} यांना पाठवलं आणि खजिन्यात जपलं.',
+    hi: '🌼 धन्यवाद! आपका जवाब {name} को भेज दिया और खज़ाने में सहेज लिया।',
+    en: '🌼 Thank you! Your answer went to {name} and is kept in the treasure.',
+  },
+
+  capsuleNoFamily: {
+    mr: 'टाइम कॅप्सूलसाठी कुटुंबातलं कोणीतरी मैफलवर हवं. "कोड" पाठवून कुटुंबाला बोलवा.',
+    hi: 'टाइम कैप्सूल के लिए परिवार का कोई सदस्य महफ़िल पर होना चाहिए। "कोड" भेजकर परिवार को बुलाइए।',
+    en: 'A time capsule needs someone from your family on Mehfil. Send "code" to invite them.',
+  },
+  capsuleWho: {
+    mr: '⏳ टाइम कॅप्सूल: आज एक संदेश रेकॉर्ड करा, तो ठरलेल्या दिवशी उघडेल. कोणासाठी?',
+    hi: '⏳ टाइम कैप्सूल: आज एक संदेश रिकॉर्ड करें, वह तय दिन पर खुलेगा। किसके लिए?',
+    en: '⏳ Time capsule: record a message today, and it opens on the day you choose. Who is it for?',
+  },
+  capsuleWhoButton: { mr: 'कोणासाठी', hi: 'किसके लिए', en: 'Choose' },
+  capsuleWhen: {
+    mr: '⏳ {name} यांच्यासाठी. कधी उघडायचा?',
+    hi: '⏳ {name} के लिए। कब खुले?',
+    en: '⏳ For {name}. When should it open?',
+  },
+  capsuleWhenButton: { mr: 'कधी', hi: 'कब', en: 'When' },
+  capsuleWhen_birthday: {
+    mr: '🎂 पुढच्या वाढदिवसाला',
+    hi: '🎂 अगले जन्मदिन पर',
+    en: '🎂 Next birthday',
+  },
+  capsuleWhen_1y: { mr: '📅 एका वर्षाने', hi: '📅 एक साल बाद', en: '📅 In 1 year' },
+  capsuleWhen_5y: { mr: '📅 ५ वर्षांनी', hi: '📅 5 साल बाद', en: '📅 In 5 years' },
+  capsuleWhen_10y: { mr: '📅 १० वर्षांनी', hi: '📅 10 साल बाद', en: '📅 In 10 years' },
+  capsuleWhen_date: { mr: '🗓️ तारीख मी सांगेन', hi: '🗓️ तारीख मैं बताऊँगा', en: '🗓️ A date I choose' },
+  capsuleAskDate: {
+    mr: '🗓️ कोणत्या तारखेला उघडायचा? दिवस/महिना/वर्ष पाठवा, उदा. 15/8/2031.',
+    hi: '🗓️ किस तारीख़ को खुले? दिन/महीना/साल भेजें, जैसे 15/8/2031।',
+    en: '🗓️ Which date should it open? Send day/month/year, e.g. 15/8/2031.',
+  },
+  capsuleBadDate: {
+    mr: 'माफ करा, तारीख समजली नाही. पुढची एखादी तारीख अशी पाठवा: 15/8/2031.',
+    hi: 'माफ़ कीजिए, तारीख़ समझ नहीं आई। आगे की कोई तारीख़ ऐसे भेजें: 15/8/2031।',
+    en: "Sorry, I couldn't read that. Send a future date like 15/8/2031.",
+  },
+  capsuleRecord: {
+    mr: '🎤 आता {name} यांच्यासाठी संदेश बोलून पाठवा. तो {date} पर्यंत बंद राहील 🔒',
+    hi: '🎤 अब {name} के लिए संदेश बोलकर भेजिए। यह {date} तक बंद रहेगा 🔒',
+    en: '🎤 Now say your message for {name}. It stays sealed until {date} 🔒',
+  },
+  capsuleSealed: {
+    mr: '🔒 बंद केला! {name} यांना {date} ला मिळेल.',
+    hi: '🔒 बंद कर दिया! {name} को {date} को मिलेगा।',
+    en: '🔒 Sealed! {name} will get it on {date}.',
+  },
+  capsuleWaiting: {
+    mr: '⏳ {name} यांनी तुमच्यासाठी एक टाइम कॅप्सूल ठेवला आहे. तो {date} ला उघडेल 🎁',
+    hi: '⏳ {name} ने आपके लिए एक टाइम कैप्सूल रखा है। यह {date} को खुलेगा 🎁',
+    en: '⏳ {name} has left you a time capsule. It opens on {date} 🎁',
+  },
+  capsuleOpen: {
+    mr: '🎁 टाइम कॅप्सूल उघडला! {name} यांनी {recorded} ला तुमच्यासाठी हा संदेश ठेवला होता:\n\n{text}',
+    hi: '🎁 टाइम कैप्सूल खुल गया! {name} ने {recorded} को आपके लिए यह संदेश रखा था:\n\n{text}',
+    en: '🎁 Your time capsule has opened! {name} recorded this for you on {recorded}:\n\n{text}',
+  },
+  capsuleDelivered: {
+    mr: '🎁 तुमचा टाइम कॅप्सूल आज {name} यांच्यासाठी उघडला.',
+    hi: '🎁 आपका टाइम कैप्सूल आज {name} के लिए खुल गया।',
+    en: '🎁 Your time capsule for {name} opened today.',
+  },
+  capsuleOpenedSummary: {
+    mr: '{name} यांचा टाइम कॅप्सूल आज उघडला! ऐकायला उत्तर द्या.',
+    hi: '{name} का टाइम कैप्सूल आज खुल गया! सुनने के लिए जवाब दें।',
+    en: 'Your time capsule from {name} opened today! Reply to hear it.',
+  },
+
+  voicePromptOvi: {
+    mr: '🌾 या आठवड्यात: जात्यावरची एखादी ओवी आठवते? गाऊन पाठवा, नातवंडं ऐकतील!',
+    hi: '🌾 इस हफ़्ते: कोई लोकगीत या ओवी याद है? गाकर भेजिए, पोते-पोतियाँ सुनेंगे!',
+    en: '🌾 This week: do you remember an Ovi or folk song? Sing it, and the grandchildren will hear it!',
+  },
+  voicePromptStory: {
+    mr: '📖 या आठवड्यात: लहानपणीची एखादी गोष्ट सांगा. कुटुंबासाठी कायमची जपू.',
+    hi: '📖 इस हफ़्ते: बचपन की कोई कहानी सुनाइए। परिवार के लिए हमेशा सहेजेंगे।',
+    en: '📖 This week: tell a story from your childhood. We will keep it for the family forever.',
+  },
+  voicePromptRecipe: {
+    mr: '🍲 या आठवड्यात: तुमचा खास पदार्थ शिकवा. कोणी बनवला की फोटो तुम्हाला येईल!',
+    hi: '🍲 इस हफ़्ते: अपना ख़ास व्यंजन सिखाइए। कोई बनाएगा तो फ़ोटो आपको आएगी!',
+    en: '🍲 This week: teach your special dish. When someone cooks it, you get the photo!',
+  },
+  voicePromptAbhang: {
+    mr: '🙏 या आठवड्यात: तुमचा आवडता अभंग गाऊन पाठवा.',
+    hi: '🙏 इस हफ़्ते: अपना पसंदीदा भजन गाकर भेजिए।',
+    en: '🙏 This week: sing your favourite Abhang or bhajan.',
+  },
+  btnRecordNow: { mr: '🎤 आत्ता पाठवते', hi: '🎤 अभी भेजती हूँ', en: '🎤 Record now' },
+  btnTreasure: { mr: '🧰 खजिना', hi: '🧰 खज़ाना', en: '🧰 Treasure' },
+
   // --- pilot feedback (Stage 3) ---
   menuFeedback: { mr: '📝 तुमचं मत', hi: '📝 आपकी राय', en: '📝 Your feedback' },
   menuFeedbackDesc: {

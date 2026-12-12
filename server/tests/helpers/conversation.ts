@@ -6,6 +6,7 @@ import {
   downloadMedia,
   sendAudio,
   sendButtons,
+  sendImage,
   sendList,
   sendTemplate,
   sendText,
@@ -37,7 +38,7 @@ export function useConversationMocks(): void {
 }
 
 export interface Sent {
-  kind: 'text' | 'buttons' | 'list' | 'audio' | 'template';
+  kind: 'text' | 'buttons' | 'list' | 'audio' | 'image' | 'template';
   to: string;
   /** For a template: its parameters, joined with " | ". */
   text: string;
@@ -82,6 +83,12 @@ export function outbox(): Sent[] {
     text: '',
     ids: [],
   }));
+  add(jest.mocked(sendImage) as never, ([to]: [string]) => ({
+    kind: 'image',
+    to,
+    text: '',
+    ids: [],
+  }));
   add(
     jest.mocked(sendTemplate) as never,
     ([to, name, , params]: [string, string, string, string[]]) => ({
@@ -114,6 +121,9 @@ export const say = (waId: string, text: string) =>
 
 export const tap = (waId: string, buttonId: string, title = 'button') =>
   deliver({ id: `wamid.${++messageNo}`, waId, type: 'text', text: title, buttonId });
+
+export const photo = (waId: string) =>
+  deliver({ id: `wamid.${++messageNo}`, waId, type: 'image', mediaId: 'MEDIA_2' });
 
 export const speak = (waId: string, transcript: string) => {
   jest.mocked(transcribe).mockResolvedValueOnce(transcript);

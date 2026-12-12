@@ -4,6 +4,9 @@ import { Family } from '../models/Family';
 import { GameResult } from '../models/GameResult';
 import { MoodNote } from '../models/MoodNote';
 import { Alert } from '../models/Alert';
+import { Capsule } from '../models/Capsule';
+import { Keepsake } from '../models/Keepsake';
+import { Recording } from '../models/Recording';
 import { DailyActivity } from '../models/DailyActivity';
 import { Feedback } from '../models/Feedback';
 import { FamilyTambola } from '../models/FamilyTambola';
@@ -35,7 +38,22 @@ export async function confirmDelete(user: UserDoc, language: Language): Promise<
   const asked = user.deleteRequestedAt?.getTime() ?? 0;
   if (Date.now() - asked > CONFIRM_WINDOW_MS) return null; // old button: ignore
 
+  // Keepsakes they said or asked, and time capsules they sent or were to get, with the
+  // recordings that belong to them.
+  const keepsakes = { $or: [{ waId: user.waId }, { askedBy: user.waId }] };
+  const capsules = { $or: [{ from: user.waId }, { to: user.waId }] };
+  const recordingIds = [
+    ...(await Keepsake.find(keepsakes).distinct('recordingId')),
+    ...(await Capsule.find(capsules).distinct('recordingId')),
+  ].filter(Boolean);
   await Promise.all([
+    Keepsake.deleteMany(keepsakes),
+    Capsule.deleteMany(capsules),
+    Recording.deleteMany({ $or: [{ waId: user.waId }, { _id: { $in: recordingIds } }] }),
+    Keepsake.updateMany(
+      { $or: [{ hearts: user.waId }, { 'cooks.waId': user.waId }] },
+      { $pull: { hearts: user.waId, cooks: { waId: user.waId } } },
+    ),
     ChatTurn.deleteMany({ waId: user.waId }),
     GameResult.deleteMany({ waId: user.waId }),
     MoodNote.deleteMany({ waId: user.waId }),

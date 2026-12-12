@@ -31,7 +31,7 @@ const MONTH_OF = new Map(
 );
 
 const DEVANAGARI_DIGITS = /[०-९]/g;
-const toAsciiDigits = (text: string) =>
+export const toAsciiDigits = (text: string) =>
   text.replace(DEVANAGARI_DIGITS, (d) => String(d.charCodeAt(0) - 0x0966));
 
 const valid = (day: number, month: number): Birthday | null =>
@@ -58,7 +58,8 @@ export function parseBirthday(text: string): Birthday | null {
   return null;
 }
 
-const isLeapYear = (year: number) => (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+export const isLeapYear = (year: number) =>
+  (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
 
 /** True when `day` is this birthday. A 29 February birthday is kept on 28 February in
  *  other years. */

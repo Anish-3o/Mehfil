@@ -1,6 +1,6 @@
 import { isSarvamConfigured, synthesize } from '../ai/sarvam';
 import type { Language } from '../i18n/messages';
-import { sendAudio, sendButtons, sendList, sendText } from '../whatsapp/client';
+import { sendAudio, sendButtons, sendImage, sendList, sendText } from '../whatsapp/client';
 
 /** One message the bot wants to send. */
 export interface Reply {
@@ -13,6 +13,8 @@ export interface Reply {
   speak?: boolean;
   /** A recording to send after the text (a family member's voice message, passed on). */
   audio?: { data: Buffer; mimeType: string };
+  /** A photo to send before the text (a dish cooked from a family recipe). */
+  image?: { data: Buffer; mimeType: string };
 }
 
 /**
@@ -25,6 +27,7 @@ export async function sendReplies(
   voice: { language: Language } | null,
 ): Promise<void> {
   for (const reply of replies) {
+    if (reply.image) await sendImage(to, reply.image.data, reply.image.mimeType);
     await sendOne(to, reply);
     if (reply.audio) {
       await sendAudio(to, reply.audio.data, reply.audio.mimeType);

@@ -4,6 +4,8 @@ import { Family } from '../models/Family';
 import { GameResult } from '../models/GameResult';
 import { MoodNote } from '../models/MoodNote';
 import { Alert } from '../models/Alert';
+import { DailyActivity } from '../models/DailyActivity';
+import { Feedback } from '../models/Feedback';
 import { FamilyTambola } from '../models/FamilyTambola';
 import { Story } from '../models/Story';
 import { Ukhana } from '../models/Ukhana';
@@ -40,6 +42,8 @@ export async function confirmDelete(user: UserDoc, language: Language): Promise<
     Story.deleteMany({ waId: user.waId }),
     Alert.deleteMany({ waId: user.waId }),
     Ukhana.deleteMany({ waId: user.waId }),
+    DailyActivity.deleteMany({ waId: user.waId }),
+    Feedback.deleteMany({ waId: user.waId }),
     // Their votes on others' ukhane, and their place in any family Tambola.
     Ukhana.updateMany({ 'votes.waId': user.waId }, { $pull: { votes: { waId: user.waId } } }),
     FamilyTambola.updateMany(

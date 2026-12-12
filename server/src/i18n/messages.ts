@@ -741,6 +741,38 @@ const MESSAGES = {
   ftEndRow: { mr: '⏹️ सगळ्यांसाठी खेळ संपवा', hi: '⏹️ सबके लिए खेल ख़त्म', en: '⏹️ End game for all' },
   ftLeaveRow: { mr: '🚪 खेळातून बाहेर पडा', hi: '🚪 खेल छोड़ें', en: '🚪 Leave the game' },
 
+  // --- pilot feedback (Stage 3) ---
+  menuFeedback: { mr: '📝 तुमचं मत', hi: '📝 आपकी राय', en: '📝 Your feedback' },
+  menuFeedbackDesc: {
+    mr: 'मैफल कशी वाटते ते सांगा',
+    hi: 'महफ़िल कैसी लगी, बताइए',
+    en: 'Tell us how you like Mehfil',
+  },
+  feedbackAsk: {
+    mr: '🙏 एक छोटा प्रश्न: तुम्हाला मैफल कशी वाटते?',
+    hi: '🙏 एक छोटा सा सवाल: आपको महफ़िल कैसी लग रही है?',
+    en: '🙏 A quick question: how do you like Mehfil?',
+  },
+  btnLove: { mr: '😍 खूप आवडते', hi: '😍 बहुत पसंद है', en: '😍 Love it' },
+  btnOk: { mr: '🙂 ठीक आहे', hi: '🙂 ठीक है', en: '🙂 It is okay' },
+  btnDislike: { mr: '🙁 आवडत नाही', hi: '🙁 पसंद नहीं', en: '🙁 Not for me' },
+  feedbackThanks: {
+    mr: 'धन्यवाद! 🌼 आणखी काही सांगायचं आहे का? काय आवडलं, काय बदलायला हवं? लिहा किंवा बोलून पाठवा 🎤',
+    hi: 'धन्यवाद! 🌼 कुछ और बताना चाहेंगे? क्या अच्छा लगा, क्या बदलना चाहिए? लिखें या बोलकर भेजें 🎤',
+    en: 'Thank you! 🌼 Anything else to tell us? What you like, what we should change? Type it or send a voice note 🎤',
+  },
+  feedbackSorry: {
+    mr: 'सांगितल्याबद्दल धन्यवाद 🙏 काय आवडलं नाही ते सांगाल का? लिहा किंवा बोलून पाठवा 🎤 आम्ही नक्की सुधारणा करू.',
+    hi: 'बताने के लिए धन्यवाद 🙏 क्या पसंद नहीं आया, बताएँगे? लिखें या बोलकर भेजें 🎤 हम ज़रूर सुधार करेंगे।',
+    en: 'Thank you for telling us 🙏 What did you not like? Type it or send a voice note 🎤 We will make it better.',
+  },
+  btnNoThanks: { mr: 'नाही, धन्यवाद', hi: 'नहीं, धन्यवाद', en: 'No, thanks' },
+  feedbackDone: {
+    mr: 'तुमचं मत आमच्यापर्यंत पोहोचलं. खूप खूप धन्यवाद! 🙏',
+    hi: 'आपकी राय हम तक पहुँच गई। बहुत-बहुत धन्यवाद! 🙏',
+    en: 'Your feedback has reached us. Thank you so much! 🙏',
+  },
+
   // --- delete my data ---
   deleteConfirm: {
     mr: 'नक्की? तुमचं नाव, संदेश, गुण आणि मूडच्या नोंदी कायमच्या पुसल्या जातील.',

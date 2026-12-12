@@ -6,7 +6,7 @@ Elders play, share and laugh every day, families feel close, and care happens qu
 - **The full plan:** [MEHFIL_PLAN.md](MEHFIL_PLAN.md)
 - **Old Python code** (Doctor Ki Baat, kept as a reference while porting): [legacy/python/](legacy/python/)
 
-## Status: Stage 2 done (family)
+## Status: Stage 3 (Pune pilot tools ready)
 
 The bot on WhatsApp:
 
@@ -48,8 +48,11 @@ The bot on WhatsApp:
   `संदेश`, `गुण`, `प्रश्न`, `वाढदिवस`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
   and `माहिती पुसा` / `delete my data` (erases everything after a confirmation).
 
-Next (Stage 3): a pilot with 20–30 elders. Before that: real keys, approved templates, and a native
-speaker's check of every Marathi and Hindi message.
+- **Pilot tools (Stage 3):** a daily activity count per person (no content), a pilot report for the
+  pilot team (send `report` to the bot, or every Sunday), and a feedback question (😍 🙂 🙁 plus a comment)
+  after 1 and 3 weeks, or any time with `अभिप्राय` / `feedback`. See [Pilot](#pilot).
+
+Next: run the Pune pilot with 20–30 elders (see [Pilot](#pilot)).
 
 ## Tech stack
 
@@ -73,20 +76,22 @@ mehfil/
 │   │   ├── app.ts            Express app (webhook mounted before the JSON parser)
 │   │   ├── server.ts         local server   ·  vercel.ts  serverless entry
 │   │   ├── config/           env.ts (Zod-checked settings), db.ts
-│   │   ├── routes/           webhook (GET verify, POST messages), cron (morning, evening, weekly), health
+│   │   ├── routes/           webhook (GET verify, POST messages), cron (morning, evening, weekly),
+│   │   │                     admin (pilot report), health
 │   │   ├── whatsapp/         signature check, webhook parser, Cloud API client
 │   │   ├── bot/              handleMessage → router → onboarding, commands, family, menu, delete,
 │   │   │                     notify (messages the bot starts: 24-hour window or template)
 │   │   ├── features/         games/ (quiz, daily riddle, antakshari, ukhane, tambola, family
 │   │   │                     tambola), chat (memory + mood), family/ (pulse, relay, question,
-│   │   │                     leaderboard, sos, birthday, inactivity, ukhane votes)
+│   │   │                     leaderboard, sos, birthday, inactivity, ukhane votes),
+│   │   │                     pilot/ (activity counts, report, feedback)
 │   │   ├── culture/          riddles, proverbs, songs, ukhane examples, family questions
 │   │   ├── domain/           answer matching, antakshari letters, tambola tickets, pulse colours,
 │   │   │                     birthday dates, quiet-day levels
 │   │   ├── ai/               claude, sarvam, companion reply, ukhana judge, prompts
 │   │   ├── i18n/             fixed messages in Marathi, Hindi, English
 │   │   ├── models/           User, Family, ChatTurn, GameResult, MoodNote, Story, Alert,
-│   │   │                     Ukhana, FamilyTambola, ProcessedMessage
+│   │   │                     Ukhana, FamilyTambola, DailyActivity, Feedback, ProcessedMessage
 │   │   └── middleware/, utils/
 │   └── tests/
 ├── public/                   placeholder home page
@@ -188,6 +193,38 @@ npm run typecheck
    On the Hobby plan a job may run up to an hour late.
 
 Vercel's free Hobby plan is for non-commercial use only. Move to a paid plan before charging users.
+
+## Pilot
+
+The goal (MEHFIL_PLAN.md): 20–30 elders through one Jyeshtha Nagrik Sangh and one housing society, and
+**most elders still active after 3 weeks**.
+
+**Set up**
+
+1. Put the pilot team's WhatsApp numbers in `ADMIN_NUMBERS` (comma-separated, with country code).
+   Each of them sends any message to the bot once, so it knows them.
+2. Send `report` to the bot to see the report. It also comes every Sunday (with the weekly job), and
+   `GET /api/admin/report` (with `Authorization: Bearer $CRON_SECRET`) gives the same as JSON.
+
+**What the report shows**
+
+- Elders, family members, and families with both.
+- Active elders today and in the last 7 days.
+- **Still coming back:** of the elders who joined at least 1, 2 or 3 weeks ago, how many wrote during
+  that week after joining. Week 3 is the pilot's main number.
+- Last 7 days: elder messages (and the share sent as voice), games by type, stories, ukhane and votes,
+  family Tambola games, SOS and quiet-day alerts.
+- Feedback ratings and the latest comments. The pilot team also gets each rating and comment as it arrives.
+
+**Before the first elder joins**
+
+- [ ] Real keys on Vercel, MongoDB Atlas, Meta webhook connected (see Deploy on Vercel)
+- [ ] `mehfil_update` and `mehfil_alert` approved, then `USE_TEMPLATES=true`
+- [ ] A native speaker has checked `server/src/i18n/messages.ts` and `server/src/culture/`
+- [ ] Voice tested with 3–5 elders (slow speech, dialect, background TV)
+- [ ] `BOT_PHONE_NUMBER` set, so families get a working link to send their parents
+- [ ] At the first meeting, help each elder send **नमस्कार** and finish setup on their own phone, and
+      ask one family member each to join with the family code
 
 ## Templates
 

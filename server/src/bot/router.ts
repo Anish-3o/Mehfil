@@ -18,6 +18,13 @@ import { sendSos } from '../features/family/sos';
 import { voteButton } from '../features/family/ukhaneVotes';
 import { gameButton, hasActiveGame, playTurn, startGame } from '../features/games';
 import { familyTambolaButton, tambolaCommand } from '../features/games/familyTambola';
+import {
+  feedbackActive,
+  feedbackButton,
+  feedbackQuestion,
+  saveFeedbackComment,
+} from '../features/pilot/feedback';
+import { isAdmin, isReportRequest, reportReply } from '../features/pilot/report';
 import { t, type Language } from '../i18n/messages';
 import type { UserDoc } from '../models/User';
 import { matchCommand, type Command } from './commands';
@@ -43,6 +50,8 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
   if (command?.kind === 'delete') return askDelete(user, language);
   if (input.buttonId === 'delete:yes') return (await confirmDelete(user, language)) ?? [];
   if (input.buttonId === 'delete:no') return cancelDelete(user, language);
+  // The pilot team asks for the report.
+  if (isAdmin(user) && isReportRequest(input.text)) return reportReply();
 
   if (user.step !== 'done') {
     // "JOIN <code>" before setup is finished: remember it and use it at the end of setup.
@@ -69,10 +78,11 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
 
   if (command) {
     // Asking for something else cancels a family message that was about to be written,
-    // or a birthday that was about to be given.
-    if (user.relay || user.pendingBirthday) {
+    // a birthday that was about to be given, or a feedback comment.
+    if (user.relay || user.pendingBirthday || user.pendingFeedback) {
       user.set('relay', undefined);
       user.set('pendingBirthday', undefined);
+      user.set('pendingFeedback', undefined);
       await user.save();
     }
     return runCommand(user, command, language);
@@ -83,6 +93,7 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
     const fromButton =
       (await relayButton(user, id, language)) ??
       (await birthdayButton(user, id, language)) ??
+      (await feedbackButton(user, id, language)) ??
       (await voteButton(user, id, language)) ??
       (await familyTambolaButton(user, id, language)) ??
       (await gameButton(user, id, language));
@@ -93,6 +104,7 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
   const text = input.text?.trim();
   if (text) {
     if (relayActive(user)) return deliverRelay(user, { text, voice: input.voice }, language);
+    if (feedbackActive(user)) return saveFeedbackComment(user, text, language);
     if (birthdayActive(user)) {
       const saved = await answerBirthday(user, text, language);
       if (saved) return saved;
@@ -122,6 +134,8 @@ async function runCommand(user: UserDoc, command: Command, language: Language): 
       return questionCommand(user, language);
     case 'birthday':
       return birthdayCommand(user, language);
+    case 'feedback':
+      return [feedbackQuestion(language)];
     case 'tambola':
       return tambolaCommand(user, language); // alone, or with the family
     case 'kodi':

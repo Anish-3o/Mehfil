@@ -24,6 +24,7 @@ const WORDS = {
     'मेरा जन्मदिन',
     'जन्मदिवस',
   ],
+  feedback: ['feedback', 'suggestion', 'अभिप्राय', 'प्रतिक्रिया', 'राय', 'सुझाव', 'सूचना'],
   sos: [
     'sos',
     'emergency',

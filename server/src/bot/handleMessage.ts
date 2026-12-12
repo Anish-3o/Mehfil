@@ -1,6 +1,7 @@
 import { isSarvamConfigured, transcribe } from '../ai/sarvam';
 import { env } from '../config/env';
 import { welcomeBack } from '../features/family/inactivity';
+import { recordActivity } from '../features/pilot/activity';
 import { t, type Language } from '../i18n/messages';
 import { User } from '../models/User';
 import { downloadMedia, sendText } from '../whatsapp/client';
@@ -25,6 +26,8 @@ export async function handleMessage(msg: IncomingMessage): Promise<void> {
     { upsert: true, new: true },
   );
   const language: Language = (user.language as Language | undefined) ?? env.DEFAULT_LANGUAGE;
+  // For the pilot report: who wrote today (counts only, no content).
+  await recordActivity(user, msg.type === 'audio');
   // An elder whose family was told "no message for days" is back: tell them too.
   if (user.role === 'elder' && user.inactivityLevel > 0) await welcomeBack(user);
 

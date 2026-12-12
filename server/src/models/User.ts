@@ -101,6 +101,13 @@ const userSchema = new Schema(
     // Elders: how far the "no message for days" alerts to family have gone (0, 1 or 2; see
     // domain/inactivity.ts). Back to 0 when they write again.
     inactivityLevel: { type: Number, default: 0 },
+    // Pilot feedback: which automatic asks were sent ('week1', 'week3'), and, after a rating,
+    // the Feedback id that the next message (a comment) belongs to, until `until`.
+    feedbackAsked: { type: [String], default: [] },
+    pendingFeedback: {
+      type: new Schema({ id: String, until: Date }, { _id: false }),
+      default: undefined,
+    },
     // Set when the person asked to delete their data and must confirm.
     deleteRequestedAt: Date,
   },

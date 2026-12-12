@@ -4,6 +4,7 @@ import morgan from 'morgan';
 import { env } from './config/env';
 import { errorHandler } from './middleware/errorHandler';
 import { notFound } from './middleware/notFound';
+import { adminRouter } from './routes/admin.routes';
 import { cronRouter } from './routes/cron.routes';
 import { healthRouter } from './routes/health.routes';
 import { webhookRouter } from './routes/webhook.routes';
@@ -24,6 +25,7 @@ export function createApp() {
   app.use(express.json({ limit: '1mb' }));
   app.use('/api/health', healthRouter);
   app.use('/api/cron', cronRouter);
+  app.use('/api/admin', adminRouter);
 
   app.use(notFound);
   app.use(errorHandler);

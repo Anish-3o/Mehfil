@@ -60,6 +60,19 @@ const envSchema = z.object({
     .enum(['true', 'false'])
     .default('false')
     .transform((v) => v === 'true'),
+
+  // Pilot team: WhatsApp numbers (country code + number, comma-separated) that may ask the bot
+  // for the pilot report ("report") and get it every Sunday. Empty = nobody.
+  ADMIN_NUMBERS: z
+    .string()
+    .default('')
+    .transform((v) =>
+      v
+        .split(',')
+        .map((n) => n.trim())
+        .filter(Boolean),
+    )
+    .pipe(z.array(z.string().regex(/^\d{10,15}$/, 'digits only, with country code'))),
 });
 
 const parsed = envSchema.safeParse(process.env);

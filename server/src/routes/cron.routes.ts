@@ -5,6 +5,8 @@ import { runEveningPulse } from '../features/family/pulse';
 import { runWeeklyQuestion } from '../features/family/question';
 import { runUkhaneAward } from '../features/family/ukhaneVotes';
 import { runDailyRiddle } from '../features/games/dailyRiddle';
+import { runFeedbackAsks } from '../features/pilot/feedback';
+import { sendReportToAdmins } from '../features/pilot/report';
 import { cronAuth } from '../middleware/cronAuth';
 
 // Scheduled jobs. Vercel Cron calls them with GET (schedules in /vercel.json); other
@@ -34,13 +36,15 @@ async function part<T extends object>(
   }
 }
 
-// Every morning: birthdays, the riddle of the day, and alerts about elders gone quiet.
+// Every morning: birthdays, the riddle of the day, alerts about elders gone quiet, and the
+// pilot feedback question for people at 1 or 3 weeks.
 cronRouter.all(
   '/morning',
   job(async () => ({
     birthdays: await part('birthdays', () => runBirthdays()),
     riddle: await part('riddle', () => runDailyRiddle()),
     inactivity: await part('inactivity', () => runInactivityCheck()),
+    feedback: await part('feedback', () => runFeedbackAsks()),
   })),
 );
 // Every evening: the Family Pulse card about each elder, to their family.
@@ -48,11 +52,13 @@ cronRouter.all(
   '/evening',
   job(() => runEveningPulse()),
 );
-// Every Sunday morning: the family question, to each elder, and the best ukhana of the week.
+// Every Sunday morning: the family question, to each elder, the best ukhana of the week, and
+// the pilot report to the pilot team.
 cronRouter.all(
   '/weekly',
   job(async () => ({
     ...(await runWeeklyQuestion()),
     ukhane: await part('ukhane', () => runUkhaneAward()),
+    report: await part('report', () => sendReportToAdmins()),
   })),
 );

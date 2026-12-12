@@ -9,6 +9,7 @@ import { Dedication } from '../models/Dedication';
 import { DoseLog } from '../models/DoseLog';
 import { Exercise } from '../models/Exercise';
 import { Medicine } from '../models/Medicine';
+import { Payment } from '../models/Payment';
 import { Visit } from '../models/Visit';
 import { RadioShow } from '../models/RadioShow';
 import { Keepsake } from '../models/Keepsake';
@@ -68,6 +69,8 @@ export async function confirmDelete(user: UserDoc, language: Language): Promise<
     DoseLog.deleteMany({ waId: user.waId }),
     Visit.deleteMany(visits),
     Exercise.deleteMany({ waId: user.waId }),
+    // Payments are kept for the accounts, but no longer say who paid.
+    Payment.updateMany({ waId: user.waId }, { $set: { waId: 'deleted' } }),
     Medicine.updateMany({ addedBy: user.waId }, { $unset: { addedBy: 1 } }),
     Recording.deleteMany({ $or: [{ waId: user.waId }, { _id: { $in: recordingIds } }] }),
     Keepsake.updateMany(

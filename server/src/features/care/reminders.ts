@@ -7,6 +7,7 @@ import { DoseLog } from '../../models/DoseLog';
 import { Medicine } from '../../models/Medicine';
 import { User, type UserDoc } from '../../models/User';
 import { istDay, istMinutes } from '../../utils/istDate';
+import { allowedFamily, familiesWithPlan } from '../billing/access';
 import { familyMembers } from '../family/members';
 import { medicineLabel, SLOT_KEY } from './medicines';
 
@@ -41,7 +42,10 @@ export async function runReminders(now = Date.now()) {
 
   const byPerson = new Map<string, typeof meds>();
   for (const med of meds) byPerson.set(med.waId, [...(byPerson.get(med.waId) ?? []), med]);
-  const people = await User.find({ waId: { $in: [...byPerson.keys()] }, step: 'done' });
+  const found = await User.find({ waId: { $in: [...byPerson.keys()] }, step: 'done' });
+  // Medicine reminders are a Family plan feature.
+  const allowed = await familiesWithPlan(found.map((p) => p.familyId));
+  const people = found.filter((p) => allowedFamily(allowed, p.familyId));
 
   let reminded = 0;
   const results: NotifyResult[] = [];

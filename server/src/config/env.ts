@@ -65,6 +65,24 @@ const envSchema = z.object({
   // Not needed on Vercel. Empty = "ffmpeg" on the PATH.
   FFMPEG_PATH: optional(z.string().min(1)),
 
+  // Family plan (Stage 6). Off by default: everything is free (the pilot). When true, the
+  // family features (see features/billing/access.ts) need a free trial or a paid plan.
+  // SOS and the scam check are always free.
+  BILLING_ENABLED: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
+  TRIAL_DAYS: z.coerce.number().int().min(0).max(365).default(30),
+  PRICE_INR_MONTH: z.coerce.number().int().positive().default(199),
+  PRICE_USD_MONTH: z.coerce.number().int().positive().default(5),
+  // Razorpay (payment links + webhook). Optional: without them "Pay" says payments are not set up.
+  RAZORPAY_KEY_ID: optional(z.string().min(1)),
+  RAZORPAY_KEY_SECRET: optional(z.string().min(1)),
+  RAZORPAY_WEBHOOK_SECRET: optional(z.string().min(1)),
+
+  // Friendly chat replies (Claude) per person per day; after that, a nudge to play a game.
+  DAILY_AI_LIMIT: z.coerce.number().int().min(1).default(80),
+
   // Pilot team: WhatsApp numbers (country code + number, comma-separated) that may ask the bot
   // for the pilot report ("report") and get it every Sunday. Empty = nobody.
   ADMIN_NUMBERS: z

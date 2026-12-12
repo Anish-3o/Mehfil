@@ -6,7 +6,7 @@ Elders play, share and laugh every day, families feel close, and care happens qu
 - **The full plan:** [MEHFIL_PLAN.md](MEHFIL_PLAN.md)
 - **Old Python code** (Doctor Ki Baat, kept as a reference while porting): [legacy/python/](legacy/python/)
 
-## Status: Stage 5 done (care + Wari)
+## Status: Stage 6 part A done (Family plan payments, daily AI limit)
 
 The bot on WhatsApp:
 
@@ -83,9 +83,16 @@ The bot on WhatsApp:
   - 🧘 **5-minute yoga:** `योग`. One gentle chair routine a day (wake-up, pranayam, stretch, strong
     legs), sent as text and read aloud, with a safety note. "✅ Done" notes it.
   - The evening card also shows the elder's walk and yoga.
+- **⭐ Family plan (Stage 6):** off until you switch it on (`BILLING_ENABLED`). Then each family gets a
+  free trial (30 days), and after it the family features need ₹199 a month (or $5 from abroad), paid
+  with a Razorpay link (UPI, card, net banking) sent in the chat. `प्लॅन` shows the plan. Paid: family
+  Tambola, the evening card, quiet-day alerts, medicine reminders, doctor's advice. Always free: solo
+  games, chat, the voice corner, Mehfil Radio, **SOS** and the **scam check**. Families are reminded 3 days
+  before the plan ends. See [Family plan and payments](#family-plan-and-payments).
+- **Daily AI limit:** after `DAILY_AI_LIMIT` chat replies in a day (80), Mehfil suggests a game instead.
 - **Words that always work:** `मेनू` / menu, `कोडे`, `म्हण`, `अंताक्षरी`, `उखाणा`, `तंबोला`,
   `संदेश`, `गुण`, `प्रश्न`, `वाढदिवस`, `आवाज`, `ओवी`, `अभंग`, `गोष्ट`, `कविता`, `रेसिपी`,
-  `सल्ला`, `कॅप्सूल`, `खजिना`, `रेडिओ`, `फर्माईश`, `तब्येत`, `औषध`, `घेतली`, `डॉक्टर`, `वारी`, `योग`, `खरं की फसवं?`, `अभिप्राय`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
+  `सल्ला`, `कॅप्सूल`, `खजिना`, `रेडिओ`, `फर्माईश`, `तब्येत`, `औषध`, `घेतली`, `डॉक्टर`, `वारी`, `योग`, `खरं की फसवं?`, `प्लॅन`, `अभिप्राय`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
   and `माहिती पुसा` / `delete my data` (erases everything after a confirmation).
 
 - **Pilot tools (Stage 3):** a daily activity count per person (no content), a pilot report for the
@@ -93,7 +100,7 @@ The bot on WhatsApp:
   after 1 and 3 weeks, or any time with `अभिप्राय` / `feedback`. The report also shows how many elders
   shared their voice each week (Stage 4's goal). See [Pilot](#pilot).
 
-Next: the Pune pilot (see [Pilot](#pilot)), then Stage 6 (launch).
+Next: Stage 6 part B (festival calendar, privacy policy page), and the Pune pilot (see [Pilot](#pilot)).
 
 ## Tech stack
 
@@ -118,9 +125,10 @@ mehfil/
 │   │   ├── server.ts         local server   ·  vercel.ts  serverless entry
 │   │   ├── config/           env.ts (Zod-checked settings), db.ts
 │   │   ├── routes/           webhook (GET verify, POST messages), cron (morning, evening, weekly,
-│   │   │                     reminders),
+│   │   │                     reminders), payments (Razorpay webhook),
 │   │   │                     admin (pilot report), health
 │   │   ├── whatsapp/         signature check, webhook parser, Cloud API client
+│   │   ├── payments/         Razorpay payment links and webhook signature
 │   │   ├── bot/              handleMessage → router → onboarding, commands, family, menu, delete,
 │   │   │                     notify (messages the bot starts: 24-hour window or template)
 │   │   ├── features/         games/ (quiz, daily riddle, antakshari, ukhane, tambola, family
@@ -129,7 +137,8 @@ mehfil/
 │   │   │                     pilot/ (activity counts, report, feedback), voice/ (heritage,
 │   │   │                     rasoi, ask, capsule, treasure), radio/ (weekly show, listen,
 │   │   │                     dedications), care/ (medicines, reminders, scam check,
-│   │   │                     doctor visits, Virtual Wari, yoga)
+│   │   │                     doctor visits, Virtual Wari, yoga),
+│   │   │                     billing/ (plan access, subscribe, renewals)
 │   │   ├── worker/radio.ts   the Mehfil Radio worker (runs outside Vercel, with ffmpeg)
 │   │   ├── culture/          riddles, proverbs, songs, ukhane examples, family questions,
 │   │   │                     the Wari route, yoga routines
@@ -142,7 +151,7 @@ mehfil/
 │   │   ├── models/           User, Family, ChatTurn, GameResult, MoodNote, Story, Alert,
 │   │   │                     Ukhana, FamilyTambola, DailyActivity, Feedback, Keepsake,
 │   │   │                     Recording, Capsule, RadioShow, Dedication, Medicine, DoseLog,
-│   │   │                     Visit, Exercise, ProcessedMessage
+│   │   │                     Visit, Exercise, Payment, ProcessedMessage
 │   │   └── middleware/, utils/
 │   └── tests/
 ├── public/                   placeholder home page
@@ -271,6 +280,32 @@ alone. The worker prints a summary (shows planned, made, failed, sent). A failed
 in the `radioshows` collection.
 
 The ffmpeg test (`tests/radio.test.ts`) runs only where ffmpeg is installed; elsewhere it is skipped.
+
+## Family plan and payments
+
+Payments are **off** by default (`BILLING_ENABLED=false`): everything is free, as in the pilot.
+To charge families:
+
+1. Create a Razorpay account and finish its KYC. For payments from abroad ($), ask Razorpay to turn on
+   international payments.
+2. In **test mode** first: Dashboard → Account & Settings → API keys → set `RAZORPAY_KEY_ID` and
+   `RAZORPAY_KEY_SECRET`.
+3. Dashboard → Webhooks → add `https://<your-project>.vercel.app/api/payments/razorpay` with the event
+   **payment_link.paid** and a secret; set the same secret as `RAZORPAY_WEBHOOK_SECRET`.
+4. Set `BILLING_ENABLED=true` (and `TRIAL_DAYS`, `PRICE_INR_MONTH`, `PRICE_USD_MONTH` if you like).
+5. Send `प्लॅन` → pay with a test UPI or card → everyone in the family hears the plan is on.
+   Then switch to live keys.
+
+How it works: each tap on "Pay" makes a one-month Razorpay payment link (valid 7 days). Only the
+amount, a description and our own reference id go to Razorpay. When Razorpay calls the webhook
+(signature checked), the family's plan is extended by 30 days from the later of today, the trial end
+or the time already paid for; the same event twice counts once. Paying is monthly, not an automatic
+subscription: families get a reminder 3 days before the end. The pilot team (`ADMIN_NUMBERS`) always
+has everything. Payment records are kept for the accounts when someone deletes their data, without
+saying who paid. To change what is paid, see `server/src/features/billing/access.ts`.
+
+Before charging, also: move to paid hosting (Vercel's free plan is non-commercial only), publish a
+privacy policy and terms, and make sure Razorpay's checkout shows the business name you registered.
 
 ## Pilot
 

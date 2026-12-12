@@ -3,6 +3,7 @@ import { inactivityLevel, silentDays } from '../../domain/inactivity';
 import { t } from '../../i18n/messages';
 import { Alert } from '../../models/Alert';
 import { User, type UserDoc } from '../../models/User';
+import { allowedFamily, familiesWithPlan } from '../billing/access';
 import { familyMembers } from './members';
 
 // Alerts when an elder has not written for days (levels in domain/inactivity.ts), and a
@@ -17,9 +18,12 @@ export async function runInactivityCheck(now = Date.now()) {
     lastInboundAt: { $exists: true },
   });
 
+  // Quiet-day alerts are a Family plan feature.
+  const allowed = await familiesWithPlan(elders.map((e) => e.familyId));
   let alerted = 0;
   const results: NotifyResult[] = [];
   for (const elder of elders) {
+    if (!allowedFamily(allowed, elder.familyId)) continue;
     const level = inactivityLevel(elder.lastInboundAt, now);
     if (level <= (elder.inactivityLevel ?? 0)) continue;
 

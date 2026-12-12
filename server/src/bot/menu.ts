@@ -1,3 +1,4 @@
+import { env } from '../config/env';
 import {
   CHOOSE_LANGUAGE_ALL,
   LANGUAGE_LABELS,
@@ -49,6 +50,8 @@ export function moreReply(user: UserDoc, language: Language): Reply {
     ...(user.role === 'family' ? [row('add', 'menuAdd', 'menuAddDesc', language)] : []),
     row('birthday', 'menuBirthday', 'menuBirthdayDesc', language),
     row('care', 'menuCare', 'menuCareDesc', language),
+    // The Family plan, once payments are switched on.
+    ...(env.BILLING_ENABLED ? [row('plan', 'menuPlan', 'menuPlanDesc', language)] : []),
     row('feedback', 'menuFeedback', 'menuFeedbackDesc', language),
     row('language', 'menuLanguage', null, language),
     row('help', 'menuHelp', null, language),

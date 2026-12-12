@@ -9,6 +9,8 @@ const dailyActivitySchema = new Schema({
   role: { type: String, enum: ['elder', 'family'] },
   messages: { type: Number, default: 0 },
   voice: { type: Number, default: 0 },
+  // Friendly chat replies from Claude today, for the daily limit (DAILY_AI_LIMIT).
+  aiReplies: Number,
 });
 dailyActivitySchema.index({ waId: 1, day: 1 }, { unique: true });
 dailyActivitySchema.index({ day: 1 });

@@ -59,9 +59,11 @@ describe('activity', () => {
     const row = await DailyActivity.findOne({ waId: ELDER, day: istDay().key }).lean().orFail();
     // Setup took 5 messages, plus the voice note.
     expect(row).toMatchObject({ role: 'elder', messages: 6, voice: 1 });
+    // Only counts (the voice note was chatted about, so it counted an AI reply too).
     expect(Object.keys(row).sort()).toEqual([
       '__v',
       '_id',
+      'aiReplies',
       'day',
       'messages',
       'role',

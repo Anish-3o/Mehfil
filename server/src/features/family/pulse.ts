@@ -6,6 +6,7 @@ import { ChatTurn } from '../../models/ChatTurn';
 import { GameResult } from '../../models/GameResult';
 import { MoodNote, type Mood } from '../../models/MoodNote';
 import { User, type UserDoc } from '../../models/User';
+import { allowedFamily, familiesWithPlan } from '../billing/access';
 import { doseCounts } from '../care/reminders';
 import { exerciseToday } from '../care/wari';
 import { familyMembers } from './members';
@@ -117,7 +118,10 @@ export async function runEveningPulse(now = Date.now()) {
       { lastPulseAt: { $lt: new Date(now - MIN_GAP_MS) } },
     ],
   });
+  // The card is a Family plan feature.
+  const allowed = await familiesWithPlan(elders.map((e) => e.familyId));
+  const withPlan = elders.filter((e) => allowedFamily(allowed, e.familyId));
   const results: NotifyResult[] = [];
-  for (const elder of elders) results.push(...(await sendPulse(elder, now)));
-  return { elders: elders.length, ...tally(results) };
+  for (const elder of withPlan) results.push(...(await sendPulse(elder, now)));
+  return { elders: withPlan.length, ...tally(results) };
 }

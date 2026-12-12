@@ -10,6 +10,7 @@ import { runWeeklyQuestion } from '../src/features/family/question';
 import { runUkhaneAward } from '../src/features/family/ukhaneVotes';
 import { runDailyRiddle } from '../src/features/games/dailyRiddle';
 import { runFeedbackAsks } from '../src/features/pilot/feedback';
+import { runRenewalReminders } from '../src/features/billing/subscribe';
 import { runVoicePrompt } from '../src/features/voice';
 import { runCapsules } from '../src/features/voice/capsule';
 import { LANGUAGES } from '../src/i18n/messages';
@@ -23,6 +24,11 @@ jest.mock('../src/features/family/inactivity', () => ({ runInactivityCheck: jest
 jest.mock('../src/features/family/ukhaneVotes', () => ({ runUkhaneAward: jest.fn() }));
 jest.mock('../src/features/games/dailyRiddle', () => ({ runDailyRiddle: jest.fn() }));
 jest.mock('../src/features/pilot/feedback', () => ({ runFeedbackAsks: jest.fn() }));
+jest.mock('../src/features/billing/subscribe', () => ({
+  runRenewalReminders: jest.fn(),
+  planCommand: jest.fn(),
+  payButton: jest.fn().mockResolvedValue(null),
+}));
 jest.mock('../src/features/voice', () => ({ runVoicePrompt: jest.fn() }));
 jest.mock('../src/features/voice/capsule', () => ({ runCapsules: jest.fn() }));
 
@@ -169,6 +175,7 @@ describe('cron routes', () => {
     jest.mocked(runDailyRiddle).mockResolvedValue({ people: 3, busy: 0, ...counts });
     jest.mocked(runInactivityCheck).mockResolvedValue({ elders: 1, alerted: 0, ...counts });
     jest.mocked(runFeedbackAsks).mockResolvedValue({ due: 0, ...counts });
+    jest.mocked(runRenewalReminders).mockResolvedValue({ families: 0 });
     jest.mocked(runCapsules).mockResolvedValue({ due: 0, opened: 0, ...counts });
     jest.mocked(runVoicePrompt).mockResolvedValue({ elders: 0 });
 
@@ -184,6 +191,7 @@ describe('cron routes', () => {
       riddle: { people: 3, busy: 0, ...counts },
       inactivity: { elders: 1, alerted: 0, ...counts },
       feedback: { due: 0, ...counts },
+      renewals: { families: 0 },
     });
   });
 });

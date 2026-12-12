@@ -1,4 +1,6 @@
 import { env } from '../config/env';
+import { requirePlan } from '../features/billing/access';
+import { payButton, planCommand } from '../features/billing/subscribe';
 import { medicineButton, medicineCommand } from '../features/care/medicines';
 import { doctorCommand, visitButton } from '../features/care/visits';
 import { walkButton, wariCommand } from '../features/care/wari';
@@ -106,6 +108,11 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
 
   if (input.buttonId) {
     const id = input.buttonId;
+    // Starting a family feature from an old button needs the plan too.
+    if (PAID_BUTTONS.some((prefix) => id.startsWith(prefix))) {
+      const gate = await requirePlan(user, language);
+      if (gate) return gate;
+    }
     const fromButton =
       (await relayButton(user, id, language)) ??
       (await birthdayButton(user, id, language)) ??
@@ -113,6 +120,7 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
       (await voiceButton(user, id, language)) ??
       (await medicineButton(user, id, language)) ??
       (await takenButton(user, id, language)) ??
+      (await payButton(user, id, language)) ??
       (await walkButton(user, id, language)) ??
       (await yogaButton(user, id, language)) ??
       (await visitButton(user, id, language)) ??
@@ -147,7 +155,15 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
   return [{ text: t(language, 'unsupported') }];
 }
 
+// Family plan features (see features/billing/access.ts): commands, and buttons that start them.
+const PAID_COMMANDS = new Set<Command['kind']>(['medicine', 'doctor']);
+const PAID_BUTTONS = ['ft:new', 'med:add:', 'med:photo:', 'visit:rec:'];
+
 async function runCommand(user: UserDoc, command: Command, language: Language): Promise<Reply[]> {
+  if (PAID_COMMANDS.has(command.kind)) {
+    const gate = await requirePlan(user, language);
+    if (gate) return gate;
+  }
   switch (command.kind) {
     case 'menu':
       return [menuReply(user, language)];
@@ -165,6 +181,8 @@ async function runCommand(user: UserDoc, command: Command, language: Language): 
       return [feedbackQuestion(language)];
     case 'care':
       return [careReply(language)];
+    case 'plan':
+      return planCommand(user, language);
     case 'medicine':
       return medicineCommand(user, language);
     case 'doctor':

@@ -1611,6 +1611,82 @@ const MESSAGES = {
     en: '📋 Past doctor visits ({name}):',
   },
 
+  // --- Family plan and limits (Stage 6) ---
+  menuPlan: { mr: '⭐ फॅमिली प्लॅन', hi: '⭐ फ़ैमिली प्लान', en: '⭐ Family plan' },
+  menuPlanDesc: { mr: 'प्लॅन आणि पेमेंट', hi: 'प्लान और भुगतान', en: 'Plan and payment' },
+  planFree: {
+    mr: '🎉 सध्या मैफलमधलं सगळं मोफत आहे!',
+    hi: '🎉 अभी महफ़िल में सब कुछ मुफ़्त है!',
+    en: '🎉 Everything in Mehfil is free right now!',
+  },
+  planTrial: {
+    mr: '⭐ तुमच्या कुटुंबाची मोफत ट्रायल {date} पर्यंत आहे. त्यानंतर फॅमिली प्लॅन ₹{inr} महिना.',
+    hi: '⭐ आपके परिवार का मुफ़्त ट्रायल {date} तक है। उसके बाद फ़ैमिली प्लान ₹{inr} महीना।',
+    en: "⭐ Your family's free trial runs until {date}. After that, the Family plan is ₹{inr} a month.",
+  },
+  planPaid: {
+    mr: '⭐ फॅमिली प्लॅन {date} पर्यंत चालू आहे. धन्यवाद! 🙏 पुढच्या महिन्याचे आधीच भरू शकता.',
+    hi: '⭐ फ़ैमिली प्लान {date} तक चालू है। धन्यवाद! 🙏 अगले महीने का पहले से भर सकते हैं।',
+    en: '⭐ The Family plan is on until {date}. Thank you! 🙏 You can pay for the next month early.',
+  },
+  planExpired: {
+    mr: '⭐ फॅमिली प्लॅन {date} ला संपला. पुन्हा सुरू करा: ₹{inr} महिना.',
+    hi: '⭐ फ़ैमिली प्लान {date} को ख़त्म हो गया। फिर शुरू करें: ₹{inr} महीना।',
+    en: '⭐ The Family plan ended on {date}. Start it again: ₹{inr} a month.',
+  },
+  planIncludes: {
+    mr: 'फॅमिली प्लॅनमध्ये: कुटुंबासोबत तंबोला, संध्याकाळचं कुटुंब कार्ड, शांततेचे अलर्ट, औषधांच्या आठवणी, डॉक्टरांच्या सल्ल्याचा सारांश. खेळ, गप्पा, आवाज कोपरा, रेडिओ, SOS आणि फसवणूक तपासणी नेहमी मोफत.',
+    hi: 'फ़ैमिली प्लान में: परिवार के साथ तंबोला, शाम का परिवार कार्ड, चुप्पी के अलर्ट, दवा की याद, डॉक्टर की सलाह का सारांश। खेल, बातें, आवाज़ कोना, रेडियो, SOS और धोखा जाँच हमेशा मुफ़्त।',
+    en: "The Family plan has: Tambola with family, the evening family card, quiet-day alerts, medicine reminders, doctor's advice summaries. Games, chat, the voice corner, radio, SOS and the scam check are always free.",
+  },
+  planChoose: {
+    mr: 'कसं भरायचं?',
+    hi: 'कैसे भरना है?',
+    en: 'How would you like to pay?',
+  },
+  planNeeded: {
+    mr: '⭐ हे मैफल फॅमिली प्लॅनमध्ये आहे, आणि मोफत ट्रायल संपली आहे. ₹{inr} महिना भरून पुन्हा सुरू करा.',
+    hi: '⭐ यह महफ़िल फ़ैमिली प्लान में है, और मुफ़्त ट्रायल ख़त्म हो गया है। ₹{inr} महीना भरकर फिर शुरू करें।',
+    en: '⭐ This is part of the Mehfil Family plan, and the free trial has ended. Start it again for ₹{inr} a month.',
+  },
+  btnPayInr: { mr: '💳 ₹{inr} / महिना', hi: '💳 ₹{inr} / महीना', en: '💳 ₹{inr} / month' },
+  btnPayUsd: { mr: '💳 ${usd} (परदेशातून)', hi: '💳 ${usd} (विदेश से)', en: '💳 ${usd} (abroad)' },
+  payLink: {
+    mr: '💳 हा लिंक उघडून भरा (UPI, कार्ड, नेट बँकिंग):\n{url}\n\nभरल्यावर मी इथे लगेच कळवीन. लिंक {days} दिवस चालेल.',
+    hi: '💳 यह लिंक खोलकर भुगतान करें (UPI, कार्ड, नेट बैंकिंग):\n{url}\n\nभुगतान होते ही मैं यहाँ बताऊँगा। लिंक {days} दिन चलेगा।',
+    en: "💳 Open this link to pay (UPI, card, net banking):\n{url}\n\nI'll tell you here as soon as it is paid. The link works for {days} days.",
+  },
+  payNotSetUp: {
+    mr: 'माफ करा, आत्ता ऑनलाइन पेमेंट चालू नाही. थोड्या वेळाने प्रयत्न करा.',
+    hi: 'माफ़ कीजिए, अभी ऑनलाइन भुगतान चालू नहीं है। थोड़ी देर बाद कोशिश करें।',
+    en: 'Sorry, online payment is not available right now. Please try again later.',
+  },
+  payNoFamily: {
+    mr: 'आधी कुटुंबात सामील व्हा ("कोड" पाठवा), मग प्लॅन घेता येईल.',
+    hi: 'पहले परिवार से जुड़ें ("कोड" भेजें), फिर प्लान ले सकते हैं।',
+    en: 'Join a family first (send "code"), then you can take the plan.',
+  },
+  payThanks: {
+    mr: '🎉 धन्यवाद! पैसे मिळाले. फॅमिली प्लॅन {date} पर्यंत चालू आहे. 🙏',
+    hi: '🎉 धन्यवाद! भुगतान मिल गया। फ़ैमिली प्लान {date} तक चालू है। 🙏',
+    en: '🎉 Thank you! Payment received. The Family plan is on until {date}. 🙏',
+  },
+  payThanksFamily: {
+    mr: '🎉 {name} यांनी मैफल फॅमिली प्लॅन घेतला! {date} पर्यंत सगळ्यांसाठी चालू.',
+    hi: '🎉 {name} ने महफ़िल फ़ैमिली प्लान लिया! {date} तक सबके लिए चालू।',
+    en: '🎉 {name} took the Mehfil Family plan! It is on for everyone until {date}.',
+  },
+  planEndsSoon: {
+    mr: '⭐ मैफल फॅमिली प्लॅन {date} ला संपेल. आठवणी, कुटुंब कार्ड चालू ठेवण्यासाठी आत्ता भरा.',
+    hi: '⭐ महफ़िल फ़ैमिली प्लान {date} को ख़त्म होगा। याद दिलाना और परिवार कार्ड चालू रखने के लिए अभी भरें।',
+    en: '⭐ The Mehfil Family plan ends on {date}. Pay now to keep the reminders and family card going.',
+  },
+  aiLimit: {
+    mr: 'आज आपण खूप गप्पा मारल्या! 😊 उद्या पुन्हा बोलूया. तोपर्यंत एखादा खेळ खेळूया?',
+    hi: 'आज हमने बहुत बातें कीं! 😊 कल फिर बात करेंगे। तब तक कोई खेल खेलें?',
+    en: "We've chatted a lot today! 😊 Let's talk again tomorrow. How about a game meanwhile?",
+  },
+
   // --- delete my data ---
   deleteConfirm: {
     mr: 'नक्की? तुमचं नाव, संदेश, गुण आणि मूडच्या नोंदी कायमच्या पुसल्या जातील.',

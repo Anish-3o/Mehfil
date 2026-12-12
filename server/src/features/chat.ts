@@ -1,15 +1,37 @@
 import { companionReply } from '../ai/companion';
 import type { Reply } from '../bot/reply';
-import type { Language } from '../i18n/messages';
+import { env } from '../config/env';
+import { t, type Language } from '../i18n/messages';
+import { DailyActivity } from '../models/DailyActivity';
 import { ChatTurn } from '../models/ChatTurn';
 import { MoodNote } from '../models/MoodNote';
 import type { UserDoc } from '../models/User';
+import { istDay } from '../utils/istDate';
 
 // Friendly chat with memory of the last few messages, plus the quiet mood check.
 
 const HISTORY_TURNS = 10;
 
 export async function chat(user: UserDoc, text: string, language: Language): Promise<Reply[]> {
+  // A daily limit on AI replies keeps the cost per person predictable (MEHFIL_PLAN.md, costs).
+  const today = await DailyActivity.findOneAndUpdate(
+    { waId: user.waId, day: istDay().key },
+    { $inc: { aiReplies: 1 } },
+    { upsert: true, new: true },
+  );
+  if ((today?.aiReplies ?? 0) > env.DAILY_AI_LIMIT) {
+    return [
+      {
+        text: t(language, 'aiLimit'),
+        buttons: [
+          { id: 'cmd:kodi', title: t(language, 'menuKodi') },
+          { id: 'cmd:mhani', title: t(language, 'menuMhani') },
+        ],
+        speak: true,
+      },
+    ];
+  }
+
   const recent = await ChatTurn.find({ waId: user.waId })
     .sort({ createdAt: -1 })
     .limit(HISTORY_TURNS)

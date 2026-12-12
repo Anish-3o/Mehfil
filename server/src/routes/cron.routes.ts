@@ -1,4 +1,5 @@
 import { Router, type Request, type Response } from 'express';
+import { runRenewalReminders } from '../features/billing/subscribe';
 import { runReminders } from '../features/care/reminders';
 import { runBirthdays } from '../features/family/birthday';
 import { runInactivityCheck } from '../features/family/inactivity';
@@ -41,7 +42,7 @@ async function part<T extends object>(
 
 // Every morning: birthdays, time capsules that open today, the riddle of the day (and on
 // Wednesdays the "share your voice" nudge), alerts about elders gone quiet, and the pilot
-// feedback question for people at 1 or 3 weeks.
+// feedback question for people at 1 or 3 weeks, and (with payments on) plans ending soon.
 cronRouter.all(
   '/morning',
   job(async () => ({
@@ -51,6 +52,7 @@ cronRouter.all(
     voicePrompt: await part('voicePrompt', () => runVoicePrompt()),
     inactivity: await part('inactivity', () => runInactivityCheck()),
     feedback: await part('feedback', () => runFeedbackAsks()),
+    renewals: await part('renewals', () => runRenewalReminders()),
   })),
 );
 // Every 15 minutes (from an outside scheduler such as cron-job.org; Vercel's Hobby plan runs

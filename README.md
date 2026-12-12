@@ -178,7 +178,7 @@ npm run setup
 npm run chat
 ```
 
-This opens a chat in the terminal. You type as Aaji, Mehfil replies right there, and buttons show up as numbered choices. It runs on a throwaway in-memory database, and nothing goes to WhatsApp. Without AI keys, free chat gives simple fallback replies, but games, menus, medicines and the Wari all work.
+This opens a chat in the terminal. You type as Aaji, Mehfil replies right there, and buttons show up as numbered choices. It runs on a throwaway in-memory database, and nothing goes to WhatsApp. Games, menus, medicines and the Wari all work with no keys. Free chat (typing anything that isn't a command) needs `LLM_API_KEY` in `server/.env`; without it you see a "not set up" note.
 
 - `/ravi` and `/aaji` switch phones (Ravi is the son).
 - `/job morning|evening|weekly|reminders` runs a scheduled job.

@@ -103,7 +103,8 @@ const userSchema = new Schema(
     inactivityLevel: { type: Number, default: 0 },
     // A feature waiting for this person's next message: recording an Ovi, telling a recipe,
     // asking or answering Aaji, a time capsule, a dish cooked (features/voice/); a medicine's
-    // name, a prescription photo, a message to check for a scam (features/care/).
+    // name, a prescription photo, a message to check for a scam, a walk, what the doctor said
+    // (features/care/).
     // `step` says which message comes next; the other fields are what was chosen so far.
     draft: {
       type: new Schema(
@@ -121,13 +122,15 @@ const userSchema = new Schema(
               'medicine',
               'prescription',
               'scam',
+              'walk',
+              'visit',
             ],
             required: true,
           },
           step: String,
           category: String, // heritage: ovi, abhang, story, poem
           title: String, // recipe: the dish; medicine: its name and dose
-          to: String, // ask, capsule: who it is for; medicine, prescription: who takes it
+          to: String, // ask, capsule: who it is for; medicine, prescription, visit: the patient
           keepsakeId: String, // answer, cooked
           deliverOn: String, // capsule: IST day
           until: { type: Date, required: true },

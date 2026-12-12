@@ -18,8 +18,8 @@ const medicineSchema = new Schema({
   startOn: String, // IST day reminders start, "2026-12-12"
   endOn: String, // IST day of the last reminder; none = no end
   active: { type: Boolean, default: false },
-  source: { type: String, enum: ['typed', 'prescription'], required: true },
-  batch: String, // prescription: the medicines read from one photo share this id
+  source: { type: String, enum: ['typed', 'prescription', 'visit'], required: true },
+  batch: String, // prescription, visit: the medicines read from one photo or visit share this id
   createdAt: { type: Date, default: Date.now },
 });
 medicineSchema.index({ waId: 1, active: 1 });

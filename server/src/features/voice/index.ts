@@ -5,6 +5,8 @@ import { User, type UserDoc } from '../../models/User';
 import { istDay } from '../../utils/istDate';
 import { medicineStep, readPrescriptionPhoto } from '../care/medicines';
 import { finishScamCheck } from '../care/scam';
+import { visitStep } from '../care/visits';
+import { walkStep } from '../care/wari';
 import { finishDedication } from '../radio/listen';
 import { answerButtonTapped, askButton, finishAnswer, finishAsk } from './ask';
 import { capsuleButton, capsuleStep } from './capsule';
@@ -71,6 +73,7 @@ export function draftWantsVoice(user: UserDoc): boolean {
     kind === 'answer' ||
     kind === 'cooked' ||
     kind === 'dedication' ||
+    kind === 'visit' ||
     (kind === 'recipe' && step === 'how') ||
     (kind === 'capsule' && step === 'record')
   );
@@ -117,6 +120,10 @@ export async function continueDraft(
       return readPrescriptionPhoto(user, input, language);
     case 'scam':
       return finishScamCheck(user, input, language);
+    case 'walk':
+      return walkStep(user, input, language);
+    case 'visit':
+      return visitStep(user, input, language);
   }
 }
 

@@ -6,7 +6,7 @@ Elders play, share and laugh every day, families feel close, and care happens qu
 - **The full plan:** [MEHFIL_PLAN.md](MEHFIL_PLAN.md)
 - **Old Python code** (Doctor Ki Baat, kept as a reference while porting): [legacy/python/](legacy/python/)
 
-## Status: Stage 5 part A done (medicine reminders, scam check)
+## Status: Stage 5 done (care + Wari)
 
 The bot on WhatsApp:
 
@@ -59,7 +59,7 @@ The bot on WhatsApp:
     dedications (`फर्माईश`), the family's best recordings (most ❤️ first), each introduced by the radio
     voice, and a goodbye. `रेडिओ` plays the latest show again. Only the family's own voices are used.
     The show is made by a separate worker with ffmpeg (see [Mehfil Radio worker](#mehfil-radio-worker)).
-- **💚 Care (Stage 5), kept quiet in the background:**
+- **💚 Health & Wari (Stage 5),** under More → `तब्येत आणि वारी`; care stays quiet in the background:
   - 💊 **Medicine reminders:** `औषध` (or More → Medicines). An elder adds their own; a son or daughter
     can add a parent's (the parent hears it from Mehfil). Type or say the name and dose, then tap the
     times (morning, afternoon, evening, night, or a mix). Or send a **prescription photo**: Claude
@@ -72,9 +72,20 @@ The bot on WhatsApp:
     🚨 scam, ⚠️ suspicious or ✅ safe, with short reasons, and always the rule "never share an OTP or PIN;
     call 1930 if cheated". A forwarded message with a link, or words about money, OTPs, prizes or the
     police, is checked without asking. Without the AI, the warning signs alone decide (never "safe").
+  - 🩺 **Doctor's advice:** `डॉक्टर`, then record what the doctor says (or type it). Claude makes a short
+    summary in plain words from the doctor's words only: medicines and when, food, tests, next visit,
+    anything unclear. It goes to the elder and the family, each in their own language, with the
+    recording to hear again; one tap turns the medicines into reminders. Past visits can be looked up.
+  - 🚩 **Virtual Wari:** `वारी`. Everyone's daily walks (15 or 30 minutes with one tap, or "45 मिनिटे",
+    "2 km", "3000 पावलं", typed or said) add up as if the family walked with the palkhi from Alandi to
+    Pandharpur (about 250 km). Each stop reached (Pune, Jejuri, the ringan…) is shared with the family;
+    reaching Pandharpur is celebrated, and the next Wari begins. At most 20 km a person a day count.
+  - 🧘 **5-minute yoga:** `योग`. One gentle chair routine a day (wake-up, pranayam, stretch, strong
+    legs), sent as text and read aloud, with a safety note. "✅ Done" notes it.
+  - The evening card also shows the elder's walk and yoga.
 - **Words that always work:** `मेनू` / menu, `कोडे`, `म्हण`, `अंताक्षरी`, `उखाणा`, `तंबोला`,
   `संदेश`, `गुण`, `प्रश्न`, `वाढदिवस`, `आवाज`, `ओवी`, `अभंग`, `गोष्ट`, `कविता`, `रेसिपी`,
-  `सल्ला`, `कॅप्सूल`, `खजिना`, `रेडिओ`, `फर्माईश`, `औषध`, `घेतली`, `खरं की फसवं?`, `अभिप्राय`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
+  `सल्ला`, `कॅप्सूल`, `खजिना`, `रेडिओ`, `फर्माईश`, `तब्येत`, `औषध`, `घेतली`, `डॉक्टर`, `वारी`, `योग`, `खरं की फसवं?`, `अभिप्राय`, `वाचवा`, `कोड` (family code), `भाषा`, `मदत`,
   and `माहिती पुसा` / `delete my data` (erases everything after a confirmation).
 
 - **Pilot tools (Stage 3):** a daily activity count per person (no content), a pilot report for the
@@ -82,7 +93,7 @@ The bot on WhatsApp:
   after 1 and 3 weeks, or any time with `अभिप्राय` / `feedback`. The report also shows how many elders
   shared their voice each week (Stage 4's goal). See [Pilot](#pilot).
 
-Next: Stage 5 part B (Virtual Wari, yoga, doctor-visit summaries), and the Pune pilot (see [Pilot](#pilot)).
+Next: the Pune pilot (see [Pilot](#pilot)), then Stage 6 (launch).
 
 ## Tech stack
 
@@ -117,19 +128,21 @@ mehfil/
 │   │   │                     leaderboard, sos, birthday, inactivity, ukhane votes),
 │   │   │                     pilot/ (activity counts, report, feedback), voice/ (heritage,
 │   │   │                     rasoi, ask, capsule, treasure), radio/ (weekly show, listen,
-│   │   │                     dedications), care/ (medicines, reminders, scam check)
+│   │   │                     dedications), care/ (medicines, reminders, scam check,
+│   │   │                     doctor visits, Virtual Wari, yoga)
 │   │   ├── worker/radio.ts   the Mehfil Radio worker (runs outside Vercel, with ffmpeg)
-│   │   ├── culture/          riddles, proverbs, songs, ukhane examples, family questions
+│   │   ├── culture/          riddles, proverbs, songs, ukhane examples, family questions,
+│   │   │                     the Wari route, yoga routines
 │   │   ├── domain/           answer matching, antakshari letters, tambola tickets, pulse colours,
 │   │   │                     birthday dates, capsule dates, quiet-day levels, medicine
-│   │   │                     schedules, scam signs
+│   │   │                     schedules, scam signs, walks and the Wari road
 │   │   ├── ai/               claude, sarvam, companion reply, ukhana judge, care (prescription,
-│   │   │                     scam), prompts
+│   │   │                     visit summary, scam), prompts
 │   │   ├── i18n/             fixed messages in Marathi, Hindi, English
 │   │   ├── models/           User, Family, ChatTurn, GameResult, MoodNote, Story, Alert,
 │   │   │                     Ukhana, FamilyTambola, DailyActivity, Feedback, Keepsake,
 │   │   │                     Recording, Capsule, RadioShow, Dedication, Medicine, DoseLog,
-│   │   │                     ProcessedMessage
+│   │   │                     Visit, Exercise, ProcessedMessage
 │   │   └── middleware/, utils/
 │   └── tests/
 ├── public/                   placeholder home page
@@ -210,6 +223,7 @@ In Meta's dashboard → **WhatsApp → Configuration**:
    **कॅप्सूल**; from the other phone send **सल्ला**, tap "👩‍🍳 I cooked it!" and send a photo, then **खजिना**.
 8. Care: send **औषध**, add a medicine with a time a few minutes ahead (⏰ Reminder times), then call
    `/api/cron/reminders` after that time. Tap ✅ Taken. Forward a fake "KYC update" SMS to the bot.
+   Then try **डॉक्टर** (record yourself reading out a prescription), **वारी** and **योग**.
 
 **Also test with elderly voices:** ask 3–5 Aaji/Ajoba to send a voice note (slow speech, dialect, background TV).
 Note how often Sarvam hears them correctly. This decides whether voice works for real users.
@@ -316,7 +330,7 @@ Design tip: elders who play daily keep their window open, so most messages to th
 - **Recordings are stored in MongoDB** (fine for a pilot: a voice note is usually 50–500 KB). Before
   launch, move them to a file store such as S3 or Cloudflare R2. Photos are taken only for a dish cooked
   from a family recipe, and are passed on, not kept. Prescription photos and scam screenshots are read
-  by Claude and not kept.
+  by Claude and not kept. Doctor-visit recordings are kept, like other recordings.
 - **Medicine reminders outside the 24-hour window** go as the `mehfil_update` template, which has no
   ✅ button: the elder replies `घेतली` instead. A reminder skipped (templates off) is not reported to
   the family as missed. Reminders are for remembering only: Mehfil never suggests a medicine or a dose.
@@ -329,5 +343,8 @@ Design tip: elders who play daily keep their window open, so most messages to th
   hundred families; larger numbers will need batching or a queue.
 - **Audio file, not voice-note look:** replies are MP3. A true WhatsApp voice note needs OGG/Opus.
 - **Long voice notes:** very long recordings may be slow or rejected by speech-to-text. Test real lengths.
+- **Care content needs expert checks:** the yoga routines (a yoga teacher) and the Wari stops and
+  distances (approximate; `server/src/culture/wari.ts`). Recording a doctor needs their permission,
+  and long consultations may be too long for speech-to-text: typing the advice also works.
 - **Native speaker check needed:** the Marathi and Hindi messages (`server/src/i18n/messages.ts`) and
   the riddles, proverbs, songs and ukhane (`server/src/culture/`), before real users see them.

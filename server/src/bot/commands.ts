@@ -46,6 +46,18 @@ const WORDS = {
   treasure: ['treasure', 'family treasure', 'खजिना', 'खजाना'],
   radio: ['radio', 'mehfil radio', 'रेडिओ', 'रेडियो', 'मैफल रेडिओ', 'महफिल रेडियो'],
   farmaish: ['farmaish', 'dedication', 'फर्माईश', 'फर्माइश', 'फरमाइश', 'फ़रमाइश'],
+  care: ['care', 'health', 'तब्येत', 'आरोग्य', 'सेहत', 'स्वास्थ्य', 'health and wari'],
+  wari: ['wari', 'virtual wari', 'वारी', 'पंढरपूर वारी', 'walk', 'walking', 'चालणे', 'चालणं', 'पैदल'],
+  yoga: ['yoga', 'योग', 'योगा', 'प्राणायाम', 'pranayam', 'pranayama', 'व्यायाम', 'exercise'],
+  doctor: [
+    'doctor',
+    'doctor visit',
+    'doctors advice',
+    'डॉक्टर',
+    'डॉक्टरांचा सल्ला',
+    'डॉक्टर की सलाह',
+    'दवाखाना',
+  ],
   medicine: [
     'medicine',
     'medicines',

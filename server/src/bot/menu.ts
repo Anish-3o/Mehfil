@@ -48,13 +48,24 @@ export function moreReply(user: UserDoc, language: Language): Reply {
     // Adding a parent is for family members; it would only confuse an elder's menu.
     ...(user.role === 'family' ? [row('add', 'menuAdd', 'menuAddDesc', language)] : []),
     row('birthday', 'menuBirthday', 'menuBirthdayDesc', language),
-    row('medicine', 'menuMedicine', 'menuMedicineDesc', language),
-    row('scam', 'menuScam', 'menuScamDesc', language),
+    row('care', 'menuCare', 'menuCareDesc', language),
     row('feedback', 'menuFeedback', 'menuFeedbackDesc', language),
     row('language', 'menuLanguage', null, language),
     row('help', 'menuHelp', null, language),
   ];
   return { text: t(language, 'moreBody'), list: { button: t(language, 'menuButton'), rows } };
+}
+
+/** "💚 तब्येत आणि वारी": medicines, doctor visits, the Virtual Wari, yoga and the scam check. */
+export function careReply(language: Language): Reply {
+  const rows = [
+    row('medicine', 'menuMedicine', 'menuMedicineDesc', language),
+    row('doctor', 'menuDoctor', 'menuDoctorDesc', language),
+    row('wari', 'menuWari', 'menuWariDesc', language),
+    row('yoga', 'menuYoga', 'menuYogaDesc', language),
+    row('scam', 'menuScam', 'menuScamDesc', language),
+  ];
+  return { text: t(language, 'careMenuBody'), list: { button: t(language, 'menuButton'), rows } };
 }
 
 /** Language choice, labelled in each language's own script. */

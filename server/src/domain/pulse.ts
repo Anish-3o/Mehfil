@@ -22,6 +22,8 @@ export interface DayActivity {
   notes: string[];
   /** Medicine reminders in the last 24 hours, and how many were marked taken. */
   doses?: { total: number; taken: number };
+  /** Km walked and whether yoga was done, in the last 24 hours. */
+  exercise?: { km: number; yoga: boolean };
   /** When the elder last wrote to us (any time). */
   lastInboundAt?: Date | null;
 }

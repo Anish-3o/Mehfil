@@ -128,3 +128,23 @@ number printed on their card, bill or passbook, or to ask a family member.
 - Write "reasons" and "advice" in ${LANGUAGE_NAMES[language]}, in simple everyday words, gently \
 and without alarming them more than needed.`;
 }
+
+export function visitSummaryPrompt(language: Language, patient: string): string {
+  return `You turn what a doctor said into a short, simple summary for a family. The patient is \
+${patient}, an elderly family member. The words come from a voice note recorded at the doctor's \
+(transcribed by a machine, so expect small errors), or were typed by a family member.
+
+Rules:
+- Use ONLY what the doctor actually said. Never add diagnoses, doses, warnings or advice.
+- If something is unclear or cut off, put it in "unclear" instead of guessing.
+- Keep medicine names exactly as said.
+
+${SCHEDULE_RULES}
+
+Write "food_advice", "tests", "next_visit", "unclear" and medicine "notes" in \
+${LANGUAGE_NAMES[language]}. "next_visit" is null if no date or time was given.
+"summary_mr", "summary_hi", "summary_en": the same summary (with the medicines and when to take \
+them) in ${LANGUAGE_NAMES.mr}, ${LANGUAGE_NAMES.hi} and ${LANGUAGE_NAMES.en}. Speak about \
+${patient} in the third person ("${patient} should take the white tablet after breakfast"), in \
+short sentences and plain everyday words, at most 100 words each. They may be read aloud.`;
+}

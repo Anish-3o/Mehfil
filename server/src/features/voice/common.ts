@@ -31,7 +31,9 @@ export type DraftKind =
   | 'dedication'
   | 'medicine'
   | 'prescription'
-  | 'scam';
+  | 'scam'
+  | 'walk'
+  | 'visit';
 export interface Draft {
   kind: DraftKind;
   step?: string;

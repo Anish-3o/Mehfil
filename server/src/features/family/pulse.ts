@@ -7,11 +7,12 @@ import { GameResult } from '../../models/GameResult';
 import { MoodNote, type Mood } from '../../models/MoodNote';
 import { User, type UserDoc } from '../../models/User';
 import { doseCounts } from '../care/reminders';
+import { exerciseToday } from '../care/wari';
 import { familyMembers } from './members';
 
 // Family Pulse: every evening, each family member gets a short card about each elder:
 // 🟢🟡🔴, how much they chatted and played, their mood, any worry they mentioned, and how
-// many medicine reminders they marked taken.
+// many medicine reminders they marked taken, their walk and yoga.
 // Chat content itself is never shared, only the mood and short notes (see the consent text).
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -30,11 +31,12 @@ const MOOD_KEY: Record<Mood, MessageKey> = { good: 'moodGood', okay: 'moodOkay',
 
 export async function dayActivity(elder: UserDoc, now = Date.now()): Promise<DayActivity> {
   const since = new Date(now - DAY_MS);
-  const [chats, games, moods, doses] = await Promise.all([
+  const [chats, games, moods, doses, exercise] = await Promise.all([
     ChatTurn.countDocuments({ waId: elder.waId, role: 'user', createdAt: { $gte: since } }),
     GameResult.find({ waId: elder.waId, createdAt: { $gte: since } }).lean(),
     MoodNote.find({ waId: elder.waId, createdAt: { $gte: since } }).lean(),
     doseCounts(elder.waId, now),
+    exerciseToday(elder.waId, now),
   ]);
   return {
     chats,
@@ -45,6 +47,7 @@ export async function dayActivity(elder: UserDoc, now = Date.now()): Promise<Day
     notes: [...new Set(moods.map((m) => m.note).filter((n): n is string => Boolean(n)))],
     lastInboundAt: elder.lastInboundAt,
     doses,
+    exercise,
   };
 }
 
@@ -70,6 +73,8 @@ export function pulseCard(
       ? [t(language, 'pulseNotes', { notes: day.notes.slice(0, 3).join('; ') })]
       : []),
     ...(day.doses?.total ? [t(language, 'pulseMedicines', day.doses)] : []),
+    ...(day.exercise?.km ? [t(language, 'pulseWalk', { km: day.exercise.km })] : []),
+    ...(day.exercise?.yoga ? [t(language, 'pulseYoga')] : []),
   ];
   return {
     text: lines.join('\n'),

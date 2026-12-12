@@ -121,7 +121,7 @@ export function activeMedicines(waId: string, now = Date.now()) {
 }
 
 /** The person whose medicines `user` may change: themselves, or an elder in their family. */
-async function managed(user: UserDoc, waId: string): Promise<UserDoc | null> {
+export async function managed(user: UserDoc, waId: string): Promise<UserDoc | null> {
   if (waId === user.waId) return user;
   if (!user.familyId) return null;
   return User.findOne({ waId, familyId: user.familyId, role: 'elder', step: 'done' });

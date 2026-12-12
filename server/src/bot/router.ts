@@ -1,5 +1,8 @@
 import { env } from '../config/env';
 import { medicineButton, medicineCommand } from '../features/care/medicines';
+import { doctorCommand, visitButton } from '../features/care/visits';
+import { walkButton, wariCommand } from '../features/care/wari';
+import { yogaButton, yogaCommand } from '../features/care/yoga';
 import { takenButton, takenReply } from '../features/care/reminders';
 import { autoScamCheck, scamCommand, shouldAutoCheck } from '../features/care/scam';
 import { chat } from '../features/chat';
@@ -40,7 +43,7 @@ import type { UserDoc } from '../models/User';
 import { matchCommand, type Command } from './commands';
 import { askDelete, cancelDelete, confirmDelete } from './deleteData';
 import { familyCodeText, joinFamily } from './family';
-import { languageReply, menuReply, moreReply } from './menu';
+import { careReply, languageReply, menuReply, moreReply } from './menu';
 import { chosenLanguage, onboard, type Input } from './onboarding';
 import type { Reply } from './reply';
 
@@ -110,6 +113,9 @@ export async function route(user: UserDoc, input: Input): Promise<Reply[]> {
       (await voiceButton(user, id, language)) ??
       (await medicineButton(user, id, language)) ??
       (await takenButton(user, id, language)) ??
+      (await walkButton(user, id, language)) ??
+      (await yogaButton(user, id, language)) ??
+      (await visitButton(user, id, language)) ??
       (await voteButton(user, id, language)) ??
       (await familyTambolaButton(user, id, language)) ??
       (await gameButton(user, id, language));
@@ -157,8 +163,16 @@ async function runCommand(user: UserDoc, command: Command, language: Language): 
       return birthdayCommand(user, language);
     case 'feedback':
       return [feedbackQuestion(language)];
+    case 'care':
+      return [careReply(language)];
     case 'medicine':
       return medicineCommand(user, language);
+    case 'doctor':
+      return doctorCommand(user, language);
+    case 'wari':
+      return wariCommand(user, language);
+    case 'yoga':
+      return yogaCommand(language);
     case 'taken':
       return takenReply(user, language);
     case 'scam':

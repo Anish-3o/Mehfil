@@ -11,6 +11,8 @@ export interface Reply {
   list?: { button: string; rows: { id: string; title: string; description?: string }[] };
   /** Also read this message aloud when the person spoke to us by voice. */
   speak?: boolean;
+  /** Always read this message aloud, in this language (a yoga session to follow by ear). */
+  readAloud?: Language;
   /** A recording to send after the text (a family member's voice message, passed on). */
   audio?: { data: Buffer; mimeType: string };
   /** A photo to send before the text (a dish cooked from a family recipe). */
@@ -31,6 +33,8 @@ export async function sendReplies(
     await sendOne(to, reply);
     if (reply.audio) {
       await sendAudio(to, reply.audio.data, reply.audio.mimeType);
+    } else if (reply.readAloud && isSarvamConfigured()) {
+      await sendVoice(to, reply.text, reply.readAloud);
     } else if (voice && reply.speak && isSarvamConfigured()) {
       await sendVoice(to, reply.text, voice.language);
     }

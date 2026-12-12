@@ -7,7 +7,9 @@ import { Alert } from '../models/Alert';
 import { Capsule } from '../models/Capsule';
 import { Dedication } from '../models/Dedication';
 import { DoseLog } from '../models/DoseLog';
+import { Exercise } from '../models/Exercise';
 import { Medicine } from '../models/Medicine';
+import { Visit } from '../models/Visit';
 import { RadioShow } from '../models/RadioShow';
 import { Keepsake } from '../models/Keepsake';
 import { Recording } from '../models/Recording';
@@ -48,10 +50,13 @@ export async function confirmDelete(user: UserDoc, language: Language): Promise<
   const capsules = { $or: [{ from: user.waId }, { to: user.waId }] };
   // Radio shows with their voice in them are removed too (the joined audio cannot be cut).
   const shows = { 'segments.waId': user.waId };
+  // Doctor visits about them, or recorded by them.
+  const visits = { $or: [{ waId: user.waId }, { recordedBy: user.waId }] };
   const recordingIds = [
     ...(await Keepsake.find(keepsakes).distinct('recordingId')),
     ...(await Capsule.find(capsules).distinct('recordingId')),
     ...(await RadioShow.find(shows).distinct('recordingId')),
+    ...(await Visit.find(visits).distinct('recordingId')),
   ].filter(Boolean);
   await Promise.all([
     Keepsake.deleteMany(keepsakes),
@@ -61,6 +66,8 @@ export async function confirmDelete(user: UserDoc, language: Language): Promise<
     // Their medicines and reminders. Medicines they added for a parent stay with the parent.
     Medicine.deleteMany({ waId: user.waId }),
     DoseLog.deleteMany({ waId: user.waId }),
+    Visit.deleteMany(visits),
+    Exercise.deleteMany({ waId: user.waId }),
     Medicine.updateMany({ addedBy: user.waId }, { $unset: { addedBy: 1 } }),
     Recording.deleteMany({ $or: [{ waId: user.waId }, { _id: { $in: recordingIds } }] }),
     Keepsake.updateMany(

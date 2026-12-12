@@ -63,9 +63,11 @@ async function elderAddsMedicine(name = 'BP ची गोळी 5 mg', code = 'm
 }
 
 describe('adding medicines', () => {
-  it('is in the More menu', async () => {
+  it('is in the Health menu, under More', async () => {
     const [more] = await tap(ELDER, 'cmd:more');
-    expect(more.ids).toEqual(expect.arrayContaining(['cmd:medicine', 'cmd:scam']));
+    expect(more.ids).toContain('cmd:care');
+    const [care] = await tap(ELDER, 'cmd:care');
+    expect(care.ids).toEqual(['cmd:medicine', 'cmd:doctor', 'cmd:wari', 'cmd:yoga', 'cmd:scam']);
   });
 
   it('lets an elder add one by name and times', async () => {
@@ -278,7 +280,7 @@ describe('reminders', () => {
     const card = pulseCard(elder, await dayActivity(elder, now + MINUTE), 'mr', now + MINUTE);
     expect(card.text).toContain('1 पैकी 1');
     const report = await pilotReport();
-    expect(report.care).toEqual({
+    expect(report.care).toMatchObject({
       peopleWithMedicines: 1,
       reminders7d: 1,
       taken7d: 1,

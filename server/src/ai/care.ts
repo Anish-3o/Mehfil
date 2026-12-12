@@ -5,10 +5,10 @@ import { env } from '../config/env';
 import { FOOD, normalizeMedicines, SLOTS, type MedicineInfo } from '../domain/medicines';
 import type { Language } from '../i18n/messages';
 import { getClaude, supportsFallbacks } from './claude';
-import { prescriptionPrompt, scamCheckPrompt } from './prompts';
+import { prescriptionPrompt, scamCheckPrompt, visitSummaryPrompt } from './prompts';
 
-// Claude for the care features: reading a prescription photo, and checking a message for a
-// scam. Both return null if Claude declines.
+// Claude for the care features: reading a prescription photo, summarising a doctor visit, and
+// checking a message for a scam. Each returns null if Claude declines.
 
 type Media = { data: Buffer; mimeType: string };
 
@@ -35,18 +35,18 @@ const fallbacks = (model: string) =>
     ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const }
     : {};
 
+const MedicineSchema = z.object({
+  name: z.string(),
+  dose: z.string(),
+  slots: z.array(z.enum(SLOTS)),
+  food: z.enum(FOOD).nullable(),
+  duration_days: z.number().nullable(),
+  notes: z.string(),
+});
+
 const PrescriptionSchema = z.object({
   is_prescription: z.boolean(),
-  medicines: z.array(
-    z.object({
-      name: z.string(),
-      dose: z.string(),
-      slots: z.array(z.enum(SLOTS)),
-      food: z.enum(FOOD).nullable(),
-      duration_days: z.number().nullable(),
-      notes: z.string(),
-    }),
-  ),
+  medicines: z.array(MedicineSchema),
   other_instructions: z.array(z.string()),
   unclear: z.array(z.string()),
 });
@@ -135,5 +135,63 @@ export async function checkScam(
     verdict: out.verdict,
     reasons: lines(out.reasons).slice(0, 3),
     advice: out.advice.trim(),
+  };
+}
+
+const VisitSchema = z.object({
+  medicines: z.array(MedicineSchema),
+  food_advice: z.array(z.string()),
+  tests: z.array(z.string()),
+  next_visit: z.string().nullable(),
+  unclear: z.array(z.string()),
+  summary_mr: z.string(),
+  summary_hi: z.string(),
+  summary_en: z.string(),
+});
+
+export interface VisitSummary {
+  medicines: MedicineInfo[];
+  foodAdvice: string[];
+  tests: string[];
+  nextVisit: string | null;
+  unclear: string[];
+  summary: Record<Language, string>;
+}
+
+/** Summarises what the doctor said about `patient`; lists in `language`, summary in all three. */
+export async function summarizeVisit(
+  transcript: string,
+  language: Language,
+  patient: string,
+): Promise<VisitSummary | null> {
+  const model = env.CLAUDE_MODEL;
+  const response = await getClaude().beta.messages.parse({
+    model,
+    max_tokens: 16000,
+    output_config: { effort: 'medium', format: betaZodOutputFormat(VisitSchema) },
+    system: visitSummaryPrompt(language, patient),
+    messages: [
+      {
+        role: 'user',
+        content: `What the doctor said about ${patient}:\n"""\n${transcript.slice(0, 20000)}\n"""`,
+      },
+    ],
+    ...fallbacks(model),
+  });
+  const out = response.parsed_output;
+  if (response.stop_reason === 'refusal' || !out) return null;
+  const summary = {
+    mr: out.summary_mr.trim(),
+    hi: out.summary_hi.trim(),
+    en: out.summary_en.trim(),
+  };
+  if (!summary[language]) return null;
+  return {
+    medicines: normalizeMedicines(out.medicines),
+    foodAdvice: lines(out.food_advice),
+    tests: lines(out.tests),
+    nextVisit: out.next_visit?.trim() || null,
+    unclear: lines(out.unclear),
+    summary,
   };
 }

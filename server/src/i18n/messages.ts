@@ -1421,6 +1421,196 @@ const MESSAGES = {
     en: '🔒 Remember: never share an OTP, PIN or password with anyone, not even the bank. If you are cheated, call 1930 right away.',
   },
 
+  // --- care part B: health menu, Virtual Wari, yoga, doctor visits (Stage 5) ---
+  menuCare: { mr: '💚 तब्येत आणि वारी', hi: '💚 सेहत और वारी', en: '💚 Health & Wari' },
+  menuCareDesc: {
+    mr: 'औषधं, वारी, योग, डॉक्टर, फसवणूक',
+    hi: 'दवा, वारी, योग, डॉक्टर, धोखा',
+    en: 'Medicines, Wari, yoga, doctor, scams',
+  },
+  careMenuBody: {
+    mr: '💚 तब्येतीसाठी आज काय करूया?',
+    hi: '💚 सेहत के लिए आज क्या करें?',
+    en: '💚 What shall we do for your health today?',
+  },
+  menuWari: { mr: '🚩 वारी', hi: '🚩 वारी', en: '🚩 Virtual Wari' },
+  menuWariDesc: {
+    mr: 'रोज चालून पंढरपूरपर्यंत',
+    hi: 'रोज़ चलकर पंढरपुर तक',
+    en: 'Walk daily, all the way to Pandharpur',
+  },
+  menuYoga: { mr: '🧘 ५ मिनिटं योग', hi: '🧘 ५ मिनट योग', en: '🧘 5-minute yoga' },
+  menuYogaDesc: {
+    mr: 'खुर्चीत बसून सोपा योग',
+    hi: 'कुर्सी पर बैठकर आसान योग',
+    en: 'Easy yoga on a chair',
+  },
+  menuDoctor: { mr: '🩺 डॉक्टरांचा सल्ला', hi: '🩺 डॉक्टर की सलाह', en: "🩺 Doctor's advice" },
+  menuDoctorDesc: {
+    mr: 'डॉक्टर काय म्हणाले, सोप्या शब्दांत',
+    hi: 'डॉक्टर ने क्या कहा, आसान शब्दों में',
+    en: 'What the doctor said, in simple words',
+  },
+  wariTitle: {
+    mr: '🚩 आपली वारी: आळंदी ते पंढरपूर',
+    hi: '🚩 हमारी वारी: आलंदी से पंढरपुर',
+    en: '🚩 Our Wari: Alandi to Pandharpur',
+  },
+  wariStatus: {
+    mr: '{bar}\nकुटुंबाने {km} किमी चालून झाले. शेवटचा मुक्काम: {stop}.\nपुढचा मुक्काम: {next}, अजून {left} किमी.',
+    hi: '{bar}\nपरिवार {km} किमी चल चुका है। पिछला पड़ाव: {stop}।\nअगला पड़ाव: {next}, अभी {left} किमी।',
+    en: '{bar}\nThe family has walked {km} km. Last stop: {stop}.\nNext stop: {next}, {left} km to go.',
+  },
+  wariLaps: {
+    mr: '🏅 पूर्ण झालेल्या वाऱ्या: {laps}',
+    hi: '🏅 पूरी हुई वारियाँ: {laps}',
+    en: '🏅 Waris completed: {laps}',
+  },
+  wariWeek: {
+    mr: '👣 या आठवड्यात: {list}',
+    hi: '👣 इस हफ़्ते: {list}',
+    en: '👣 This week: {list}',
+  },
+  wariAskWalk: {
+    mr: 'आज किती चाललात? बटण दाबा, किंवा "दुसरं" दाबून लिहा/बोला. घरात, गच्चीत, बागेत, सगळं चालणं मोजतं! 🙂',
+    hi: 'आज कितना चले? बटन दबाएँ, या "और" दबाकर लिखें/बोलें। घर में, छत पर, बगीचे में, सब चलना गिना जाता है! 🙂',
+    en: 'How much did you walk today? Tap a button, or tap "Other" to type or say it. Indoors, on the terrace, in the park: it all counts! 🙂',
+  },
+  btnWalk15: { mr: '🚶 15 मिनिटं', hi: '🚶 15 मिनट', en: '🚶 15 minutes' },
+  btnWalk30: { mr: '🚶 30 मिनिटं', hi: '🚶 30 मिनट', en: '🚶 30 minutes' },
+  btnWalkOther: { mr: '✍️ दुसरं', hi: '✍️ और', en: '✍️ Other' },
+  wariAskAmount: {
+    mr: 'किती चाललात? लिहा किंवा बोला: "45 मिनिटे", "2 km" किंवा "3000 पावलं".',
+    hi: 'कितना चले? लिखें या बोलें: "45 मिनट", "2 km" या "3000 कदम"।',
+    en: 'How much did you walk? Type or say it: "45 minutes", "2 km" or "3000 steps".',
+  },
+  wariBadAmount: {
+    mr: 'समजलं नाही. असं लिहा: "30 मिनिटे" किंवा "2 km".',
+    hi: 'समझ नहीं आया। ऐसे लिखें: "30 मिनट" या "2 km"।',
+    en: 'I did not get that. Write it like "30 minutes" or "2 km".',
+  },
+  wariLogged: {
+    mr: '👣 छान! {km} किमी जोडले. कुटुंबाची वारी आता {total} किमी.',
+    hi: '👣 बहुत बढ़िया! {km} किमी जुड़े। परिवार की वारी अब {total} किमी।',
+    en: "👣 Well done! {km} km added. The family's Wari is now at {total} km.",
+  },
+  wariDayFull: {
+    mr: '🙂 आज खूप चाललात! एका दिवसात {max} किमीपर्यंतच मोजतो. उद्या पुन्हा!',
+    hi: '🙂 आज बहुत चले! एक दिन में {max} किमी तक ही गिनता हूँ। कल फिर!',
+    en: '🙂 You walked a lot today! I count up to {max} km a day. More tomorrow!',
+  },
+  wariReached: {
+    mr: '🚩 वारी {stop}ला पोहोचली! {note}',
+    hi: '🚩 वारी {stop} पहुँच गई! {note}',
+    en: '🚩 The Wari has reached {stop}! {note}',
+  },
+  wariReachedFamily: {
+    mr: '🚩 {name} यांच्या चालण्याने कुटुंबाची वारी {stop}ला पोहोचली! {note}',
+    hi: '🚩 {name} के चलने से परिवार की वारी {stop} पहुँच गई! {note}',
+    en: "🚩 Thanks to {name}'s walk, the family's Wari has reached {stop}! {note}",
+  },
+  wariNewLap: {
+    mr: 'वारी क्रमांक {lap} पूर्ण! 🏅 पुढची वारी पुन्हा आळंदीहून.',
+    hi: 'वारी नंबर {lap} पूरी! 🏅 अगली वारी फिर आलंदी से।',
+    en: 'Wari number {lap} complete! 🏅 The next one starts again from Alandi.',
+  },
+  btnLogWalk: { mr: '🚶 चालणं नोंदवा', hi: '🚶 चलना दर्ज करें', en: '🚶 Log a walk' },
+  yogaIntro: {
+    mr: '🧘 ५ मिनिटं योग: {title}\nखुर्चीत आरामात बसा. सावकाश करा.',
+    hi: '🧘 ५ मिनट योग: {title}\nकुर्सी पर आराम से बैठें। धीरे-धीरे करें।',
+    en: '🧘 5-minute yoga: {title}\nSit comfortably on a chair. Go slowly.',
+  },
+  yogaSafety: {
+    mr: '⚠️ दुखलं किंवा चक्कर आली तर लगेच थांबा. नुकतीच शस्त्रक्रिया झाली असेल किंवा काही त्रास असेल तर आधी डॉक्टरांना विचारा.',
+    hi: '⚠️ दर्द हो या चक्कर आए तो तुरंत रुक जाएँ। हाल में ऑपरेशन हुआ हो या कोई तकलीफ़ हो तो पहले डॉक्टर से पूछें।',
+    en: '⚠️ Stop at once if anything hurts or you feel dizzy. If you had surgery recently or have a health problem, ask your doctor first.',
+  },
+  btnYogaDone: { mr: '✅ झालं!', hi: '✅ हो गया!', en: '✅ Done!' },
+  yogaDone: {
+    mr: '🌸 शाब्बास! आजचा योग पूर्ण. उद्या नवीन प्रकार.',
+    hi: '🌸 शाबाश! आज का योग पूरा। कल नया तरीका।',
+    en: "🌸 Well done! Today's yoga is done. A new one tomorrow.",
+  },
+  yogaAlready: {
+    mr: '🌸 आजचा योग आधीच नोंदला आहे. शाब्बास!',
+    hi: '🌸 आज का योग पहले ही दर्ज है। शाबाश!',
+    en: "🌸 Today's yoga is already noted. Well done!",
+  },
+  pulseWalk: { mr: '🚶 चालणं: {km} किमी', hi: '🚶 चलना: {km} किमी', en: '🚶 Walked: {km} km' },
+  pulseYoga: { mr: '🧘 योग केला', hi: '🧘 योग किया', en: '🧘 Did yoga' },
+  doctorWhose: {
+    mr: 'कोणाच्या डॉक्टर भेटीबद्दल?',
+    hi: 'किसकी डॉक्टर विज़िट के बारे में?',
+    en: "Whose doctor's visit?",
+  },
+  doctorMenu: {
+    mr: '🩺 डॉक्टरांचा सल्ला — {name}\n\nडॉक्टर जे सांगतात ते व्हॉइस नोटमध्ये रेकॉर्ड करा. मी सोप्या शब्दांत सारांश करून कुटुंबाला पाठवतो, आणि औषधांच्या आठवणी लावू शकतो.',
+    hi: '🩺 डॉक्टर की सलाह — {name}\n\nडॉक्टर जो बताते हैं, उसे वॉइस नोट में रिकॉर्ड करें। मैं आसान शब्दों में सारांश बनाकर परिवार को भेजूँगा, और दवा की याद लगा सकता हूँ।',
+    en: "🩺 Doctor's advice — {name}\n\nRecord what the doctor says as a voice note. I'll send the family a summary in simple words, and can set medicine reminders.",
+  },
+  btnRecordVisit: { mr: '🎙️ सल्ला रेकॉर्ड करा', hi: '🎙️ रिकॉर्ड करें', en: '🎙️ Record advice' },
+  btnPastVisits: { mr: '📋 आधीच्या भेटी', hi: '📋 पिछली विज़िट', en: '📋 Past visits' },
+  doctorAskRecord: {
+    mr: '🎙️ डॉक्टर बोलत असताना व्हॉइस नोट रेकॉर्ड करा (आधी त्यांची परवानगी घ्या), किंवा त्यांनी काय सांगितलं ते लिहा. सारांश {name} यांच्या कुटुंबाला जाईल.',
+    hi: '🎙️ डॉक्टर के बोलते समय वॉइस नोट रिकॉर्ड करें (पहले उनकी अनुमति लें), या उन्होंने जो कहा वह लिखें। सारांश {name} के परिवार को जाएगा।',
+    en: "🎙️ Record a voice note while the doctor speaks (ask their permission first), or type what they said. The summary goes to {name}'s family.",
+  },
+  doctorTooShort: {
+    mr: 'हे खूप छोटं आहे किंवा नीट ऐकू आलं नाही. डॉक्टरांनी काय सांगितलं ते पुन्हा पाठवा.',
+    hi: 'यह बहुत छोटा है या ठीक से सुनाई नहीं दिया। डॉक्टर ने जो कहा, फिर से भेजें।',
+    en: 'That is too short, or I could not hear it well. Please send what the doctor said again.',
+  },
+  doctorAiOff: {
+    mr: 'आत्ता सारांश करण्याची सोय चालू नाही. नंतर पुन्हा प्रयत्न करा.',
+    hi: 'अभी सारांश बनाने की सुविधा चालू नहीं है। बाद में फिर कोशिश करें।',
+    en: 'Summaries are not available right now. Please try again later.',
+  },
+  doctorCardTitle: {
+    mr: '🩺 {name} · डॉक्टरांचा सल्ला · {date}',
+    hi: '🩺 {name} · डॉक्टर की सलाह · {date}',
+    en: "🩺 {name} · doctor's advice · {date}",
+  },
+  doctorMedicines: { mr: '💊 औषधं', hi: '💊 दवाइयाँ', en: '💊 Medicines' },
+  doctorFood: { mr: '🍽️ आहार', hi: '🍽️ खान-पान', en: '🍽️ Food' },
+  doctorTests: { mr: '🧪 तपासण्या', hi: '🧪 जाँचें', en: '🧪 Tests' },
+  doctorNext: {
+    mr: '📅 पुढची भेट: {when}',
+    hi: '📅 अगली विज़िट: {when}',
+    en: '📅 Next visit: {when}',
+  },
+  doctorWarning: {
+    mr: '⚠️ हा सारांश फक्त डॉक्टरांच्या शब्दांवरून आहे; मी चुकू शकतो. शंका असल्यास डॉक्टरांना विचारा.',
+    hi: '⚠️ यह सारांश सिर्फ़ डॉक्टर के शब्दों से है; मुझसे गलती हो सकती है। शक हो तो डॉक्टर से पूछें।',
+    en: "⚠️ This summary is only from the doctor's words, and I can make mistakes. If in doubt, ask the doctor.",
+  },
+  doctorSetReminders: {
+    mr: 'या औषधांच्या आठवणी {name} यांना लावू का?',
+    hi: 'इन दवाइयों की याद {name} को लगाऊँ?',
+    en: 'Shall I set reminders for these medicines for {name}?',
+  },
+  btnSetReminders: { mr: '⏰ आठवण लावा', hi: '⏰ याद लगाएँ', en: '⏰ Set reminders' },
+  doctorShared: {
+    mr: '🩺 {by} यांनी {name} यांच्या डॉक्टर भेटीचा सारांश पाठवला:',
+    hi: '🩺 {by} ने {name} की डॉक्टर विज़िट का सारांश भेजा:',
+    en: "🩺 {by} sent a summary of {name}'s doctor visit:",
+  },
+  doctorSharedLine: {
+    mr: '🩺 {name} यांच्या डॉक्टर भेटीचा सारांश आला आहे.',
+    hi: '🩺 {name} की डॉक्टर विज़िट का सारांश आया है।',
+    en: "🩺 A summary of {name}'s doctor visit has arrived.",
+  },
+  btnListen: { mr: '🎧 ऐका', hi: '🎧 सुनें', en: '🎧 Listen' },
+  doctorNoVisits: {
+    mr: 'अजून एकही भेट नोंदलेली नाही.',
+    hi: 'अभी कोई विज़िट दर्ज नहीं है।',
+    en: 'No visits recorded yet.',
+  },
+  doctorPastTitle: {
+    mr: '📋 आधीच्या डॉक्टर भेटी ({name}):',
+    hi: '📋 पिछली डॉक्टर विज़िट ({name}):',
+    en: '📋 Past doctor visits ({name}):',
+  },
+
   // --- delete my data ---
   deleteConfirm: {
     mr: 'नक्की? तुमचं नाव, संदेश, गुण आणि मूडच्या नोंदी कायमच्या पुसल्या जातील.',

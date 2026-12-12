@@ -9,7 +9,9 @@ import { Capsule } from '../../models/Capsule';
 import { Feedback } from '../../models/Feedback';
 import { DoseLog } from '../../models/DoseLog';
 import { Keepsake } from '../../models/Keepsake';
+import { Exercise } from '../../models/Exercise';
 import { Medicine } from '../../models/Medicine';
+import { Visit } from '../../models/Visit';
 import { GameResult } from '../../models/GameResult';
 import { Story } from '../../models/Story';
 import { Ukhana } from '../../models/Ukhana';
@@ -60,6 +62,11 @@ export interface PilotReport {
     reminders7d: number;
     taken7d: number;
     missedAlerts7d: number;
+    /** Virtual Wari and yoga. */
+    walkers7d: number;
+    walkKm7d: number;
+    yogaSessions7d: number;
+    doctorVisits7d: number;
   };
   feedback: {
     love: number;
@@ -151,11 +158,22 @@ export async function pilotReport(now = Date.now()): Promise<PilotReport> {
       Feedback.find().sort({ createdAt: -1 }).limit(5).lean(),
     ]);
 
-  const [medicinePeople, reminders7d, taken7d, missedAlerts7d] = await Promise.all([
+  const [
+    medicinePeople,
+    reminders7d,
+    taken7d,
+    missedAlerts7d,
+    walks,
+    yogaSessions7d,
+    doctorVisits7d,
+  ] = await Promise.all([
     Medicine.distinct('waId', { active: true }),
     DoseLog.countDocuments({ sentAt: since, result: { $in: ['sent', 'templated'] } }),
     DoseLog.countDocuments({ sentAt: since, takenAt: { $ne: null } }),
     DoseLog.countDocuments({ familyNotifiedAt: since }),
+    Exercise.find({ kind: 'walk', createdAt: since }).lean(),
+    Exercise.countDocuments({ kind: 'yoga', createdAt: since }),
+    Visit.countDocuments({ createdAt: since }),
   ]);
 
   const nameOf = new Map(people.map((p) => [p.waId, p.name ?? p.waId]));
@@ -197,6 +215,10 @@ export async function pilotReport(now = Date.now()): Promise<PilotReport> {
       reminders7d,
       taken7d,
       missedAlerts7d,
+      walkers7d: new Set(walks.map((w) => w.waId)).size,
+      walkKm7d: Math.round(walks.reduce((sum, w) => sum + (w.km ?? 0), 0)),
+      yogaSessions7d,
+      doctorVisits7d,
     },
     feedback: {
       love: ratingCount('love'),
@@ -252,6 +274,7 @@ export function reportText(r: PilotReport): string {
     '',
     '*Care (last 7 days)*',
     `💊 People with medicine reminders: ${r.care.peopleWithMedicines} · reminders sent: ${r.care.reminders7d}, marked taken: ${r.care.taken7d} (${pct(r.care.taken7d, r.care.reminders7d)}) · missed, family told: ${r.care.missedAlerts7d}`,
+    `🚩 Wari walkers: ${r.care.walkers7d} (${r.care.walkKm7d} km) · 🧘 yoga sessions: ${r.care.yogaSessions7d} · 🩺 doctor visits recorded: ${r.care.doctorVisits7d}`,
     '',
     `*Feedback* (all time): 😍 ${r.feedback.love} · 🙂 ${r.feedback.ok} · 🙁 ${r.feedback.dislike}`,
     ...r.feedback.latest.map(
